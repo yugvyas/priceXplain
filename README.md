@@ -10,11 +10,46 @@ PriceXplain is a tool for people buying a home or investing in property in four 
 
 ## Features
 
-- 🔍 **Deal Finder** — Find properties priced below ML-predicted fair value, with map visualization and data-error flags
+- 🔍 **Deal Finder** — Find properties priced below ML-predicted fair value on an ink-drawn site plan, with data-error flags
 - 📊 **Valuation Calculator** — Input any property specs → get predicted fair price + SHAP breakdown
 - 💰 **Yield Estimator** — Calculate rental yield and compare against city benchmarks
 - 🧠 **Explainable AI** — SHAP % breakdowns and natural language explanations for every prediction
 - 🏙 **Real data** — 14,372 listings, 1,027 geocoded localities across Bangalore, Chennai, Delhi NCR and Hyderabad
+
+## Screenshots
+
+The interface is drawn like a sanctioned building plan: blueline paper, title blocks,
+stamps that carry figures, and every price explained as a chain of dimensions.
+The design system is documented in [`DESIGN.md`](DESIGN.md).
+
+**Deal Finder** — listings priced well below fair value, plotted on the city's site plan beside the ranked
+Area Statement. Selecting a row puts that plot in focus (violet); red rings flag gaps so large they're
+likely data errors.
+
+![Deal Finder: Bangalore site plan with deal plots beside the ranked Area Statement](docs/screenshots/deal-finder.png)
+
+**Why it's priced there** — the selected listing's explanation. Each factor scales the running price,
+the chain closes exactly on the fair value, and the listed price is drawn against it.
+
+![Explanation for one deal: statement, stamp, and the factor-by-factor dimension string](docs/screenshots/deal-explanation.png)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/valuation.png" alt="Valuation: specification form, stamped fair asking price, ±15% range and factor breakdown"><br>
+      <b>Valuation</b> — describe a home and get its fair asking price, range and reasons, live as you type.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/rental-yield.png" alt="Rental Yield: costs, returns statement and city benchmark dimensions"><br>
+      <b>Rental Yield</b> — returns after running costs, compared with typical yields by city.
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/mobile-deal-finder.png" width="320" alt="Deal Finder on a phone"><br>
+  <b>On a phone</b> — the same sheets stack into one column.
+</p>
 
 ## Model Performance
 
