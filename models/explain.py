@@ -66,7 +66,7 @@ def global_explanations(explainer, X_test, save_dir):
 
 def local_explanation(explainer, X_single, feature_names):
     """
-    Explain a single prediction.
+    Explain a single prediction (values are in log-price units).
     Returns dict with shap_values, base_value, feature_contributions.
     """
     sv = explainer.shap_values(X_single)
@@ -103,6 +103,11 @@ def _fmt_price(val):
         return f"{sign}₹{abs_val:.0f}"
 
 
+def _fmt_pct(log_effect):
+    """Format a log-price SHAP value as a signed % effect on price."""
+    return f"{(np.exp(log_effect) - 1) * 100:+.0f}%"
+
+
 def generate_explanation_text(shap_data, listing_info):
     """
     Produce a natural-language paragraph explaining the prediction.
@@ -111,6 +116,9 @@ def generate_explanation_text(shap_data, listing_info):
     ----------
     shap_data : dict returned by local_explanation
     listing_info : dict with keys like bhk, locality, city, listed_price, predicted_price
+
+    The model predicts log(price), so each SHAP value is a multiplicative
+    effect: e^v − 1 is the % change it makes to the price.
     """
     bhk = listing_info.get("bhk", "?")
     locality = listing_info.get("locality", "unknown locality")
@@ -134,7 +142,7 @@ def generate_explanation_text(shap_data, listing_info):
         )
     else:
         # Use the full SHAP sum, not just the top-8 contributors shown below.
-        fair = predicted if predicted is not None else shap_data["base_value"] + sum(shap_data["shap_values"])
+        fair = predicted if predicted is not None else np.exp(shap_data["base_value"] + sum(shap_data["shap_values"]))
         parts.append(
             f"This {bhk}BHK{loc_str}{city_str} has a predicted fair value of "
             f"{_fmt_price(fair)}."
@@ -143,13 +151,13 @@ def generate_explanation_text(shap_data, listing_info):
     # Drivers
     if positive:
         drivers = ", ".join(
-            f"{_pretty_feature(n)} (+{_fmt_price(v)})" for n, v in positive[:4]
+            f"{_pretty_feature(n)} ({_fmt_pct(v)})" for n, v in positive[:4]
         )
         parts.append(f"Key factors driving the prediction higher: {drivers}.")
 
     if negative:
         offsets = ", ".join(
-            f"{_pretty_feature(n)} ({_fmt_price(v)})" for n, v in negative[:4]
+            f"{_pretty_feature(n)} ({_fmt_pct(v)})" for n, v in negative[:4]
         )
         parts.append(f"Factors pulling the price down: {offsets}.")
 
@@ -158,6 +166,10 @@ def generate_explanation_text(shap_data, listing_info):
 
 def _pretty_feature(name):
     """Human-readable feature name."""
+    if name.startswith("city_"):
+        return f"city ({name[5:]})"
+    if name.startswith("property_type_"):
+        return f"property type ({name[14:]})"
     mapping = {
         "area_sqft": "floor area",
         "bedrooms": "number of bedrooms",
@@ -182,6 +194,8 @@ def _pretty_feature(name):
         "floor_num": "floor level",
         "amenity_score": "amenities",
         "listing_age_days": "days on market",
+        "lat": "latitude",
+        "lng": "longitude",
         "locality_encoded": "locality premium",
         "builder_encoded": "builder reputation",
         "locality_target_enc": "locality premium",

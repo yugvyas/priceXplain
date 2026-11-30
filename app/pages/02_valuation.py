@@ -9,7 +9,10 @@ import streamlit as st
 from config.settings import CITIES
 from pipeline.feature_engineer import _LOCALITY_COORDS, _haversine
 from models.explain import local_explanation, generate_explanation_text, _fmt_price
+from app.components.artifacts import load_encoder
 from app.components.shap_plots import render_shap_waterfall
+from pipeline.target_encoder import TargetEncoder
+from models.features import predict_price
 
 FURNISHING_MAP = {"Unfurnished": 0, "Semi-Furnished": 1, "Fully Furnished": 2}
 PROPERTY_TYPES = ["Apartment", "Builder Floor", "Villa", "Penthouse"]
@@ -31,6 +34,7 @@ def known_amenities(df: pd.DataFrame) -> list[str]:
 def build_feature_vector(
     df: pd.DataFrame,
     feature_names: list[str],
+    encoder: TargetEncoder,
     *,
     city: str,
     locality: str,
@@ -62,6 +66,10 @@ def build_feature_vector(
     total_floors = max(int(total_floors), 1)
     floor_num = min(int(floor_num), total_floors)
 
+    # Locality/builder averages come from the train-fitted encoder. The
+    # builder isn't asked for, so encode it as "Unknown".
+    encoded = encoder.transform(pd.DataFrame({"locality": [locality], "builder": ["Unknown"]})).iloc[0]
+
     values = {
         "bedrooms": bedrooms,
         "bathrooms": bathrooms,
@@ -69,8 +77,6 @@ def build_feature_vector(
         "age_years": age_years,
         "floor_num": floor_num,
         "total_floors": total_floors,
-        # Listed price is unknown, so use the locality's average rate.
-        "price_per_sqft": float(ref["price_per_sqft"].mean()),
         "amenity_score": len(amenities),
         "floor_ratio": floor_num / total_floors,
         "is_top_floor": int(floor_num == total_floors),
@@ -79,8 +85,7 @@ def build_feature_vector(
         "lat": lat,
         "lng": lng,
         "dist_to_cbd": dist_to_cbd,
-        "locality_encoded": float(ref["locality_encoded"].mean()),
-        "builder_encoded": float(ref["builder_encoded"].mean()),
+        **encoded.to_dict(),
         "furnishing_encoded": FURNISHING_MAP.get(furnishing, -1),
     }
     for name in feature_names:
@@ -128,12 +133,12 @@ def render(df, model, explainer, feature_names):
         st.warning(f"Floor number is above total floors — treating it as the top floor ({total_floors}).")
 
     X = build_feature_vector(
-        df, feature_names,
+        df, feature_names, load_encoder(),
         city=city, locality=locality, bedrooms=bedrooms, area_sqft=area_sqft,
         furnishing=furnishing, age_years=age_years, floor_num=floor_num,
         total_floors=total_floors, amenities=amenities, property_type=property_type,
     )
-    predicted = float(model.predict(X)[0])
+    predicted = float(predict_price(model, X)[0])
     lo, hi = predicted * (1 - CONFIDENCE_BAND), predicted * (1 + CONFIDENCE_BAND)
 
     st.markdown(f"<div class='price-big'>{_fmt_price(predicted)}</div>", unsafe_allow_html=True)

@@ -20,7 +20,8 @@ priceXplain/
 │
 ├── pipeline/
 │   ├── cleaner.py                   # ✅ Parse ₹ prices, areas, BHK, age, floor strings
-│   ├── imputer.py                   # ✅ KNN imputation, mode fill, categorical fills
+│   ├── imputer.py                   # ✅ KNN imputation (never uses price), mode fill, categorical fills
+│   ├── target_encoder.py            # ✅ Leak-free locality/builder encoding (fit on train folds only)
 │   ├── feature_engineer.py          # ✅ 20+ engineered features (geo, encoding, etc.)
 │   └── pipeline.py                  # ✅ Orchestrates: load → clean → impute → engineer → save
 │
@@ -28,11 +29,14 @@ priceXplain/
 │   ├── train.py                     # ✅ Trains 5 models, Optuna tunes XGB+LGBM, saves best
 │   ├── evaluate.py                  # ✅ RMSE/MAE/MAPE/R², residual/city/bracket plots
 │   ├── explain.py                   # ✅ SHAP TreeExplainer, global+local explanations
+│   ├── features.py                  # ✅ Leak-free feature selection + cross-fitted predictions
 │   └── artifacts/                   # ✅ Saved model, explainer, plots, metrics JSON
 │       ├── best_model.pkl           # XGBoost (1.2 MB)
 │       ├── shap_explainer.pkl       # TreeExplainer (2.9 MB)
 │       ├── model_comparison.json    # All 5 model metrics
-│       ├── feature_names.json       # 28 feature names (ordered)
+│       ├── feature_names.json       # 27 feature names (ordered)
+│       ├── target_encoder.json      # Train-fitted locality/builder encoder (Valuation tab)
+│       ├── crossfit.pkl             # 5 fold models + encoders → out-of-fold prices (Deal Finder)
 │       ├── residuals.png            # Residual scatter plot
 │       ├── error_by_city.png        # MAE by city bar chart
 │       ├── error_by_price_bracket.png
@@ -41,13 +45,14 @@ priceXplain/
 │       ├── shap_feature_importance.png
 │       └── shap_dep_*.png           # 5 SHAP dependence plots
 │
-├── app/                             # Streamlit dashboard (PARTIALLY BUILT)
-│   ├── app.py                       # ❌ MISSING — main entry point
+├── app/                             # Streamlit dashboard
+│   ├── app.py                       # ✅ Main entry point
 │   ├── pages/
 │   │   ├── 01_deal_finder.py        # ✅ Deal Finder tab (map + table + SHAP expanders)
-│   │   ├── 02_valuation.py          # ❌ MISSING — Valuation Calculator tab
-│   │   └── 03_yield.py              # ❌ MISSING — Rental Yield Estimator tab
+│   │   ├── 02_valuation.py          # ✅ Valuation Calculator tab
+│   │   └── 03_yield.py              # ✅ Rental Yield Estimator tab
 │   ├── components/
+│   │   ├── artifacts.py             # ✅ Cached loaders for model, encoder, crossfit, data
 │   │   ├── filters.py               # ✅ Sidebar filter widgets + apply logic
 │   │   ├── charts.py                # ✅ Plotly map, deal table, yield benchmark, KPI cards
 │   │   └── shap_plots.py            # ✅ SHAP waterfall + force plot rendering
@@ -58,13 +63,14 @@ priceXplain/
 │   ├── raw/
 │   │   └── synthetic_listings.csv   # ✅ 5,500 rows, 17 columns (raw format)
 │   ├── processed/
-│   │   └── listings_processed.csv   # ✅ 5,500 rows, 44 columns (feature-engineered)
+│   │   └── listings_processed.csv   # ✅ 5,500 rows, 43 columns (feature-engineered)
 │   └── sample/                      # Empty (for small demo datasets)
 │
 ├── notebooks/                       # Empty (for EDA/modeling Jupyter notebooks)
 │
 ├── tests/
-│   └── __init__.py                  # ❌ No tests written yet
+│   ├── test_app.py                  # ✅ App logic + headless app run
+│   └── test_leakage.py              # ✅ Target-leakage guards
 │
 └── docs/                            # ← YOU ARE HERE
     ├── PROJECT_OVERVIEW.md
@@ -94,8 +100,8 @@ priceXplain/
 └──────────┬──────────┘
            ▼
 ┌─────────────────────┐
-│  pipeline/engineer   │  +23 columns: price/sqft, geo, encoding, one-hot, ordinal
-│  21 cols → 44 cols   │
+│  pipeline/engineer   │  +21 columns: price/sqft, geo, one-hot, ordinal; + listing_id
+│  21 cols → 43 cols   │
 └──────────┬──────────┘
            ▼
 ┌─────────────────────┐
@@ -109,7 +115,7 @@ priceXplain/
            ▼
 ┌─────────────────────┐
 │  app/app.py          │  Streamlit: 3 tabs, sidebar filters, SHAP visualizations
-│  (NEEDS BUILDING)    │
+│                      │
 └─────────────────────┘
 ```
 

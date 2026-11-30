@@ -6,15 +6,20 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from app.components.artifacts import load_crossfit, load_fold_explainers
 from app.components.charts import create_deal_map, create_deal_table, create_kpi_cards
 from app.components.shap_plots import render_shap_waterfall, get_top_shap_reason
+from models.features import crossfit_predict
 
 
 def render(df, model, explainer, feature_names):
     """Render the Deal Finder tab."""
 
     st.markdown("### 🔍 Deal Finder")
-    st.caption("Properties priced below our model's predicted fair market value.")
+    st.caption(
+        "Properties priced below our model's fair market value. Each listing is "
+        "priced by a model that never saw it during training."
+    )
 
     # ── Threshold slider ────────────────────────────────────────────────
     threshold = st.slider(
@@ -27,16 +32,14 @@ def render(df, model, explainer, feature_names):
     )
 
     # ── Compute predictions ─────────────────────────────────────────────
-    feature_cols = [c for c in feature_names if c in df.columns]
-    if not feature_cols:
-        st.error("Feature columns not found in data.")
+    # Out-of-fold ("cross-fitted") predictions: a model scoring listings it
+    # was trained on mostly echoes their listed price, hiding real gaps.
+    if df.empty:
+        st.info("No listings match the current filters.")
         return
+    X, predictions, folds = crossfit_predict(df, load_crossfit(), feature_names)
+    fold_explainers = load_fold_explainers() if explainer is not None else None
 
-    X = df[feature_cols].copy()
-    # Fill any NaN to avoid prediction errors
-    X = X.fillna(0)
-
-    predictions = model.predict(X)
     df = df.copy()
     df["predicted_price"] = predictions
     df["gap"] = df["predicted_price"] - df["price"]
@@ -46,13 +49,12 @@ def render(df, model, explainer, feature_names):
     deals = df[df["gap_pct"] >= threshold].sort_values("gap_pct", ascending=False)
 
     # Add top SHAP reason for each deal (sample for performance)
-    if not deals.empty and explainer is not None:
+    if not deals.empty and fold_explainers is not None:
         sample_size = min(100, len(deals))
         sample_idx = deals.head(sample_size).index
         reasons = []
         for idx in sample_idx:
-            row_features = df.loc[idx, feature_cols].values
-            reason = get_top_shap_reason(explainer, row_features, feature_cols)
+            reason = get_top_shap_reason(fold_explainers[folds[idx]], X.loc[idx].values, feature_names)
             reasons.append(reason)
         deals.loc[sample_idx[:len(reasons)], "top_shap_reason"] = reasons
 
@@ -76,7 +78,7 @@ def render(df, model, explainer, feature_names):
         )
 
     # ── Detail expanders for top 5 deals ────────────────────────────────
-    if not deals.empty and explainer is not None:
+    if not deals.empty and fold_explainers is not None:
         st.markdown("### 🔬 Top Deal Breakdowns")
         for i, (idx, row) in enumerate(deals.head(5).iterrows()):
             title = row.get("title", f"Property {i+1}")
@@ -95,5 +97,4 @@ def render(df, model, explainer, feature_names):
                 st.table(pd.DataFrame(detail_data, index=["Value"]).T.astype(str))
 
                 st.markdown("**SHAP Explanation:**")
-                row_features = df.loc[idx, feature_cols].values
-                render_shap_waterfall(explainer, row_features, feature_cols)
+                render_shap_waterfall(fold_explainers[folds[idx]], X.loc[idx].values, feature_names)

@@ -18,7 +18,8 @@ def impute_missing(df: pd.DataFrame) -> pd.DataFrame:
     Strategy
     --------
     1. Drop rows with NaN price (target column — cannot impute).
-    2. KNN imputation (k=5) for ``area_sqft`` and ``age_years``.
+    2. KNN imputation (k=5) for ``area_sqft`` and ``age_years`` (neighbours by
+       BHK and each other — never by price).
     3. Mode imputation for ``bathrooms`` grouped by ``bedrooms`` (BHK).
     4. Fill ``furnishing`` NaN → "Unknown".
     5. Fill ``builder`` NaN → "Unknown".
@@ -34,8 +35,9 @@ def impute_missing(df: pd.DataFrame) -> pd.DataFrame:
     knn_cols = [c for c in ("area_sqft", "age_years") if c in out.columns]
     if knn_cols:
         imputer = KNNImputer(n_neighbors=5)
-        # Need numeric subset; include bedrooms as a useful neighbour signal
-        aux_cols = [c for c in ("bedrooms", "price") if c in out.columns]
+        # Neighbour signals must not include price: it's the target, and
+        # imputing features from it leaks the answer into the inputs.
+        aux_cols = [c for c in ("bedrooms",) if c in out.columns]
         fit_cols = knn_cols + [c for c in aux_cols if c not in knn_cols]
         sub = out[fit_cols].copy()
         imputed = pd.DataFrame(imputer.fit_transform(sub), columns=fit_cols, index=out.index)

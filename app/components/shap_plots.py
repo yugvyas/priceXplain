@@ -1,102 +1,86 @@
 """
 SHAP plot rendering for Streamlit.
+
+The model predicts log(price), so SHAP values add up in log space:
+    log(price) = base + Σ shap_i   →   price = e^base × Π e^shap_i
+Each feature therefore *multiplies* the price; we show that as a % effect,
+(e^shap_i − 1) × 100. Effects compound rather than add.
 """
 
 import numpy as np
-import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import shap
+import plotly.graph_objects as go
 import streamlit as st
+
+from models.explain import _fmt_price, _pretty_feature
+
+
+def _shap_row(explainer, features):
+    """Return (shap values in log-price units, base value) for one row."""
+    sv = explainer.shap_values(np.asarray(features, dtype=float).reshape(1, -1))
+    if isinstance(sv, list):
+        sv = sv[0]
+    sv = np.asarray(sv).flatten()
+    ev = explainer.expected_value
+    base = float(ev) if np.isscalar(ev) else float(np.asarray(ev).flatten()[0])
+    return sv, base
+
+
+def _pct(log_effect: float) -> float:
+    return (np.exp(log_effect) - 1) * 100
 
 
 def render_shap_waterfall(explainer, features, feature_names, max_display=12):
     """
-    Render a SHAP waterfall plot for a single prediction.
-
-    Parameters
-    ----------
-    explainer : shap.TreeExplainer
-    features  : array-like, single row of feature values
-    feature_names : list[str]
-    max_display : int
+    Bar chart of each feature's % effect on one property's predicted price,
+    largest first, with the remaining features combined into one bar.
     """
     try:
-        features_arr = np.array(features).reshape(1, -1)
-        sv = explainer.shap_values(features_arr)
-        if isinstance(sv, list):
-            sv = sv[0]
-        sv = np.array(sv).flatten()
+        sv, base = _shap_row(explainer, features)
+        order = np.argsort(-np.abs(sv))
+        top = order[: max_display - 1]
+        rest = order[max_display - 1:]
 
-        base = float(explainer.expected_value) if np.isscalar(explainer.expected_value) else float(explainer.expected_value[0])
+        labels = [_pretty_feature(feature_names[i]) for i in top]
+        effects = [_pct(sv[i]) for i in top]
+        if len(rest):
+            labels.append(f"{len(rest)} other features")
+            effects.append(_pct(sv[rest].sum()))
 
-        explanation = shap.Explanation(
-            values=sv,
-            base_values=base,
-            data=np.array(features).flatten(),
-            feature_names=feature_names,
+        # Largest at the top
+        labels, effects = labels[::-1], effects[::-1]
+        fig = go.Figure(go.Bar(
+            x=effects,
+            y=labels,
+            orientation="h",
+            marker_color=["#2e7d32" if e >= 0 else "#c62828" for e in effects],
+            text=[f"{e:+.1f}%" for e in effects],
+            textposition="outside",
+            cliponaxis=False,
+        ))
+        span = max(abs(e) for e in effects) * 1.25 or 1
+        fig.update_layout(
+            height=max(300, 32 * len(labels) + 80),
+            margin=dict(l=10, r=40, t=10, b=40),
+            xaxis=dict(title="Effect on price (%)", range=[-span, span], zeroline=True),
+            showlegend=False,
         )
-
-        fig, ax = plt.subplots(figsize=(10, 6))
-        shap.plots.waterfall(explanation, max_display=max_display, show=False)
-        plt.tight_layout()
-        st.pyplot(fig)
-        plt.close(fig)
-    except Exception as e:
-        st.warning(f"Could not render SHAP waterfall plot: {e}")
-
-
-def render_shap_force(explainer, features, feature_names):
-    """
-    Render a SHAP force plot for a single prediction.
-
-    Parameters
-    ----------
-    explainer : shap.TreeExplainer
-    features  : array-like, single row of feature values
-    feature_names : list[str]
-    """
-    try:
-        features_arr = np.array(features).reshape(1, -1)
-        sv = explainer.shap_values(features_arr)
-        if isinstance(sv, list):
-            sv = sv[0]
-        sv = np.array(sv).flatten()
-
-        base = float(explainer.expected_value) if np.isscalar(explainer.expected_value) else float(explainer.expected_value[0])
-
-        # Use matplotlib force plot
-        fig = shap.force_plot(
-            base,
-            sv,
-            np.array(features).flatten(),
-            feature_names=feature_names,
-            matplotlib=True,
-            show=False,
+        st.plotly_chart(fig, use_container_width=True)
+        st.caption(
+            f"Starting from a typical listing at {_fmt_price(np.exp(base))}, each factor "
+            f"scales the price by the % shown (effects compound) to reach "
+            f"{_fmt_price(np.exp(base + sv.sum()))}."
         )
-        st.pyplot(fig)
-        plt.close("all")
     except Exception as e:
-        st.warning(f"Could not render SHAP force plot: {e}")
+        st.warning(f"Could not render SHAP breakdown: {e}")
 
 
 def get_top_shap_reason(explainer, features, feature_names):
-    """
-    Return a 1-line string explaining the top SHAP contributor.
-    """
+    """Return a 1-line string for the top SHAP contributor, e.g. 'Floor Area ↑ 12%'."""
     try:
-        features_arr = np.array(features).reshape(1, -1)
-        sv = explainer.shap_values(features_arr)
-        if isinstance(sv, list):
-            sv = sv[0]
-        sv = np.array(sv).flatten()
-
-        top_idx = np.argmax(np.abs(sv))
-        name = feature_names[top_idx]
-        value = sv[top_idx]
-        direction = "↑" if value > 0 else "↓"
-        pretty = name.replace("_", " ").title()
-        return f"{pretty} {direction} ₹{abs(value)/1e5:.1f}L"
+        sv, _ = _shap_row(explainer, features)
+        top_idx = int(np.argmax(np.abs(sv)))
+        pct = _pct(sv[top_idx])
+        direction = "↑" if pct > 0 else "↓"
+        return f"{_pretty_feature(feature_names[top_idx]).title()} {direction} {abs(pct):.0f}%"
     except Exception:
         return "N/A"

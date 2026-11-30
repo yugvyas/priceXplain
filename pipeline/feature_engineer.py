@@ -133,7 +133,6 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     -----------
     price_per_sqft, amenity_score, floor_ratio, is_top_floor, is_ground_floor,
     age_bucket, listing_age_days, lat, lng, dist_to_cbd,
-    locality_encoded, builder_encoded,
     city_<X> (one-hot), property_type_<X> (one-hot),
     furnishing_encoded (ordinal).
     """
@@ -199,14 +198,9 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
     else:
         out["dist_to_cbd"] = np.nan
 
-    # ---- Target encoding: locality and builder --------------------------- #
-    if "price_per_sqft" in out.columns and "locality" in out.columns:
-        locality_means = out.groupby("locality")["price_per_sqft"].transform("mean")
-        out["locality_encoded"] = locality_means
-
-    if "price_per_sqft" in out.columns and "builder" in out.columns:
-        builder_means = out.groupby("builder")["price_per_sqft"].transform("mean")
-        out["builder_encoded"] = builder_means
+    # Locality/builder target encodings are NOT computed here: done over the
+    # whole dataset they leak each row's own price. models/train.py fits
+    # pipeline.target_encoder.TargetEncoder on training folds instead.
 
     # ---- One-hot encode city --------------------------------------------- #
     if "city" in out.columns:

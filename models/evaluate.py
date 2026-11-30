@@ -16,13 +16,19 @@ import os
 
 def evaluate_model(model, X_test, y_test):
     """Return dict with RMSE, MAE, MAPE, R² for *model* on *X_test*/*y_test*."""
-    y_pred = model.predict(X_test)
-    rmse = float(np.sqrt(mean_squared_error(y_test, y_pred)))
-    mae = float(mean_absolute_error(y_test, y_pred))
+    from models.features import predict_price
+    return evaluate_model_from_preds(np.asarray(y_test), predict_price(model, X_test))
+
+
+def evaluate_model_from_preds(y_true, y_pred):
+    """Return dict with RMSE, MAE, MAPE, R² for given true/predicted arrays."""
+    y_true, y_pred = np.asarray(y_true, dtype=float), np.asarray(y_pred, dtype=float)
+    rmse = float(np.sqrt(mean_squared_error(y_true, y_pred)))
+    mae = float(mean_absolute_error(y_true, y_pred))
     # MAPE — guard against zeros
-    mask = y_test != 0
-    mape = float(np.mean(np.abs((y_test[mask] - y_pred[mask]) / y_test[mask])) * 100)
-    r2 = float(r2_score(y_test, y_pred))
+    mask = y_true != 0
+    mape = float(np.mean(np.abs((y_true[mask] - y_pred[mask]) / y_true[mask])) * 100)
+    r2 = float(r2_score(y_true, y_pred))
     return {"rmse": rmse, "mae": mae, "mape": mape, "r2": r2}
 
 
@@ -84,7 +90,7 @@ def plot_error_by_price_bracket(y_true, y_pred, save_path):
     print(f"  → saved price-bracket error plot to {save_path}")
 
 
-def plot_learning_curve(model, X, y, save_path, cv=5):
+def plot_learning_curve(model, X, y, save_path, cv=5, ylabel="RMSE (log ₹)"):
     """Learning curve to check overfitting."""
     train_sizes, train_scores, test_scores = learning_curve(
         model, X, y, cv=cv,
@@ -99,7 +105,7 @@ def plot_learning_curve(model, X, y, save_path, cv=5):
     ax.plot(train_sizes, train_rmse, "o-", label="Train RMSE")
     ax.plot(train_sizes, test_rmse, "o-", label="Validation RMSE")
     ax.set_xlabel("Training Set Size")
-    ax.set_ylabel("RMSE (₹)")
+    ax.set_ylabel(ylabel)
     ax.set_title("Learning Curve")
     ax.legend()
     fig.tight_layout()

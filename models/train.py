@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 import joblib
 import optuna
+from sklearn.base import clone
 from sklearn.model_selection import train_test_split, cross_val_score, StratifiedKFold
 from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.ensemble import RandomForestRegressor
@@ -21,8 +22,10 @@ from lightgbm import LGBMRegressor
 # Project imports
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from config.settings import MODEL_CONFIG
-from models.evaluate import evaluate_model, plot_residuals, plot_error_by_city, plot_error_by_price_bracket, plot_learning_curve
+from models.evaluate import evaluate_model, evaluate_model_from_preds, plot_residuals, plot_error_by_city, plot_error_by_price_bracket, plot_learning_curve
 from models.explain import create_explainer, global_explanations
+from models.features import base_feature_names, build_features, predict_price, to_model_target
+from pipeline.target_encoder import TargetEncoder
 
 warnings.filterwarnings("ignore", category=UserWarning)
 optuna.logging.set_verbosity(optuna.logging.WARNING)
@@ -43,60 +46,65 @@ OPTUNA_TRIALS = 50  # may be lowered to 30 if too slow
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
 
-def _get_city_column(df):
-    """Return the city column name — could be one-hot or raw."""
-    # Check for one-hot city columns
-    city_cols = [c for c in df.columns if c.startswith("city_")]
-    if city_cols:
-        return city_cols
-    if "city" in df.columns:
-        return ["city"]
-    return []
+def _encoded_matrix(df_fit, base_cols, encoder):
+    """Feature matrix for rows the encoder is fitted on (out-of-fold encodings)."""
+    enc = encoder.fit_transform_oof(df_fit, n_splits=CV_FOLDS, random_state=RANDOM_STATE)
+    return pd.concat([df_fit[base_cols], enc], axis=1)
 
 
 def _load_data():
-    """Load processed CSV, separate features / target, return split."""
+    """
+    Load processed CSV and return a leak-free train/test split.
+
+    - Inputs exclude the target and anything derived from it (price_per_sqft).
+    - Locality/builder encodings are fitted on training rows only: training
+      rows get out-of-fold encodings, test rows get the train-fitted encoder.
+    """
     print(f"Loading data from {DATA_PATH}")
     df = pd.read_csv(DATA_PATH)
     print(f"  → {df.shape[0]} rows, {df.shape[1]} columns")
 
-    # Keep the city column(s) separately for stratification & evaluation
-    city_cols = _get_city_column(df)
+    base_cols = base_feature_names(df)
+    encoder = TargetEncoder()
+    feature_names = base_cols + encoder.encoded_names
 
-    # Identify the city for stratification
-    if "city" in df.columns:
-        city_series = df["city"].copy()
-    elif city_cols:
-        # reconstruct city from one-hot
-        city_df = df[city_cols]
-        city_series = city_df.idxmax(axis=1).str.replace("city_", "", regex=False)
-    else:
-        city_series = pd.Series(["unknown"] * len(df), index=df.index)
-
-    # Drop non-numeric / identifier columns from features
-    drop_cols = [TARGET]
-    meta_cols = ["title", "url", "posted_date", "listing_type", "builder",
-                 "locality", "city", "amenities", "age_bucket", "property_type"]
-    for c in meta_cols:
-        if c in df.columns:
-            drop_cols.append(c)
-
-    X = df.drop(columns=[c for c in drop_cols if c in df.columns])
-    y = df[TARGET]
-
-    # Keep only numeric columns
-    X = X.select_dtypes(include=[np.number])
-    print(f"  → Feature matrix: {X.shape[1]} features")
-    print(f"  → Features: {list(X.columns)}")
-
-    # Stratified split by city
-    X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=TEST_SIZE, random_state=RANDOM_STATE,
-        stratify=city_series,
+    df_train, df_test = train_test_split(
+        df, test_size=TEST_SIZE, random_state=RANDOM_STATE, stratify=df["city"],
     )
-    city_test = city_series.loc[X_test.index].values
+    X_train = _encoded_matrix(df_train, base_cols, encoder)[feature_names]
+    X_test = build_features(df_test, encoder, feature_names)
+    y_train, y_test = df_train[TARGET], df_test[TARGET]
 
-    return X_train, X_test, y_train, y_test, city_test, X.columns.tolist()
+    print(f"  → Feature matrix: {len(feature_names)} features")
+    print(f"  → Features: {feature_names}")
+    return df, X_train, X_test, y_train, y_test, df_test["city"].values, feature_names, encoder
+
+
+def _crossfit(df, template_model, feature_names):
+    """
+    Out-of-fold predictions for every listing, for the Deal Finder.
+
+    A model's prediction on a row it was trained on is close to that row's
+    listed price, so scoring the full dataset with one model hides real
+    mispricing. Instead each listing is priced by a fold model that never saw
+    it (encoder included). The fold models are saved so the app can show SHAP
+    explanations that match the price it displays.
+    """
+    base_cols = [c for c in feature_names if c in df.columns]
+    skf = StratifiedKFold(n_splits=CV_FOLDS, shuffle=True, random_state=RANDOM_STATE)
+    models, encoders, fold_of = [], [], {}
+    oof = pd.Series(np.nan, index=df.index)
+    for k, (fit_idx, out_idx) in enumerate(skf.split(df, df["city"])):
+        df_fit, df_out = df.iloc[fit_idx], df.iloc[out_idx]
+        enc = TargetEncoder()
+        X_fit = _encoded_matrix(df_fit, base_cols, enc)[feature_names]
+        model = clone(template_model).fit(X_fit, to_model_target(df_fit[TARGET]))
+        oof.iloc[out_idx] = predict_price(model, build_features(df_out, enc, feature_names))
+        models.append(model)
+        encoders.append(enc.to_dict())
+        fold_of.update({int(i): k for i in df_out["listing_id"]})
+        print(f"  fold {k + 1}/{CV_FOLDS} done")
+    return {"models": models, "encoders": encoders, "fold": fold_of}, oof
 
 
 # ── Optuna objective factories ───────────────────────────────────────────────
@@ -156,7 +164,9 @@ def _lgbm_objective(X_train, y_train):
 # ── Main ─────────────────────────────────────────────────────────────────────
 
 def main():
-    X_train, X_test, y_train, y_test, city_test, feature_names = _load_data()
+    df, X_train, X_test, y_train, y_test, city_test, feature_names, encoder = _load_data()
+    # Models learn log(price); evaluate_model / predict_price convert back to ₹.
+    t_train = pd.Series(to_model_target(y_train), index=y_train.index)
 
     results = {}
 
@@ -165,7 +175,7 @@ def main():
     print("║  1/5  Linear Regression (baseline)   ║")
     print("╚══════════════════════════════════════╝")
     lr = LinearRegression()
-    lr.fit(X_train, y_train)
+    lr.fit(X_train, t_train)
     results["linear_regression"] = evaluate_model(lr, X_test, y_test)
     _print_metrics("Linear Regression", results["linear_regression"])
 
@@ -174,7 +184,7 @@ def main():
     print("║  2/5  Ridge Regression               ║")
     print("╚══════════════════════════════════════╝")
     ridge = Ridge(alpha=1.0, random_state=RANDOM_STATE)
-    ridge.fit(X_train, y_train)
+    ridge.fit(X_train, t_train)
     results["ridge"] = evaluate_model(ridge, X_test, y_test)
     _print_metrics("Ridge", results["ridge"])
 
@@ -183,7 +193,7 @@ def main():
     print("║  3/5  Random Forest (n=200)           ║")
     print("╚══════════════════════════════════════╝")
     rf = RandomForestRegressor(n_estimators=200, random_state=RANDOM_STATE, n_jobs=-1)
-    rf.fit(X_train, y_train)
+    rf.fit(X_train, t_train)
     results["random_forest"] = evaluate_model(rf, X_test, y_test)
     _print_metrics("Random Forest", results["random_forest"])
 
@@ -197,15 +207,15 @@ def main():
         direction="minimize",
         sampler=optuna.samplers.TPESampler(seed=RANDOM_STATE),
     )
-    study_xgb.optimize(_xgb_objective(X_train, y_train), n_trials=trials, show_progress_bar=True)
+    study_xgb.optimize(_xgb_objective(X_train, t_train), n_trials=trials, show_progress_bar=True)
     elapsed = time.time() - t0
-    print(f"  XGBoost Optuna done in {elapsed:.0f}s — best trial RMSE: {study_xgb.best_value:,.0f}")
+    print(f"  XGBoost Optuna done in {elapsed:.0f}s — best trial CV RMSE (log price): {study_xgb.best_value:.4f}")
     if elapsed > 600 and OPTUNA_TRIALS > 30:
         print("  ⚠ slow — will reduce LightGBM to 30 trials")
         trials = 30
 
     xgb_best = XGBRegressor(**study_xgb.best_params, random_state=RANDOM_STATE, n_jobs=-1, verbosity=0)
-    xgb_best.fit(X_train, y_train)
+    xgb_best.fit(X_train, t_train)
     results["xgboost"] = evaluate_model(xgb_best, X_test, y_test)
     _print_metrics("XGBoost", results["xgboost"])
 
@@ -218,12 +228,12 @@ def main():
         direction="minimize",
         sampler=optuna.samplers.TPESampler(seed=RANDOM_STATE),
     )
-    study_lgbm.optimize(_lgbm_objective(X_train, y_train), n_trials=trials, show_progress_bar=True)
+    study_lgbm.optimize(_lgbm_objective(X_train, t_train), n_trials=trials, show_progress_bar=True)
     elapsed = time.time() - t0
-    print(f"  LightGBM Optuna done in {elapsed:.0f}s — best trial RMSE: {study_lgbm.best_value:,.0f}")
+    print(f"  LightGBM Optuna done in {elapsed:.0f}s — best trial CV RMSE (log price): {study_lgbm.best_value:.4f}")
 
     lgbm_best = LGBMRegressor(**study_lgbm.best_params, random_state=RANDOM_STATE, n_jobs=-1, verbose=-1)
-    lgbm_best.fit(X_train, y_train)
+    lgbm_best.fit(X_train, t_train)
     results["lightgbm"] = evaluate_model(lgbm_best, X_test, y_test)
     _print_metrics("LightGBM", results["lightgbm"])
 
@@ -238,8 +248,10 @@ def main():
     print("-" * 72)
 
     # ── Determine best model ─────────────────────────────────────────────
-    best_name = min(results, key=lambda k: results[k]["rmse"])
-    print(f"\n🏆 Best model: {best_name}  (RMSE = {results[best_name]['rmse']:,.0f})")
+    # Pick by MAPE: models are trained on log price (relative error), and the
+    # Deal Finder ranks listings by % gap, so relative accuracy is what matters.
+    best_name = min(results, key=lambda k: results[k]["mape"])
+    print(f"\n🏆 Best model: {best_name}  (MAPE = {results[best_name]['mape']:.2f}%)")
 
     models_map = {
         "linear_regression": lr,
@@ -264,7 +276,7 @@ def main():
 
     # ── Evaluation plots (best model) ────────────────────────────────────
     print("\n── Generating evaluation plots ──")
-    y_pred = best_model.predict(X_test)
+    y_pred = predict_price(best_model, X_test)
 
     plot_residuals(y_test.values, y_pred,
                    os.path.join(ARTIFACTS_DIR, "residuals.png"))
@@ -277,7 +289,7 @@ def main():
         lc_model = models_map[best_name]
     else:
         lc_model = best_model
-    plot_learning_curve(lc_model, X_train, y_train,
+    plot_learning_curve(lc_model, X_train, t_train,
                         os.path.join(ARTIFACTS_DIR, "learning_curve.png"),
                         cv=3)
 
@@ -307,6 +319,25 @@ def main():
     with open(feature_names_path, "w") as f:
         json.dump(feature_names, f)
     print(f"  → saved feature names to {feature_names_path}")
+
+    # Save the train-fitted encoder for the Valuation Calculator
+    encoder_path = os.path.join(ARTIFACTS_DIR, "target_encoder.json")
+    with open(encoder_path, "w") as f:
+        json.dump(encoder.to_dict(), f)
+    print(f"  → saved target encoder to {encoder_path}")
+
+    # ── Cross-fitted predictions for the Deal Finder ─────────────────────
+    print("\n── Cross-fitting out-of-fold predictions ──")
+    bundle, oof = _crossfit(df, shap_model, feature_names)
+    crossfit_path = os.path.join(ARTIFACTS_DIR, "crossfit.pkl")
+    joblib.dump(bundle, crossfit_path)
+    print(f"  → saved {len(bundle['models'])} fold models to {crossfit_path}")
+
+    oof_metrics = evaluate_model_from_preds(df[TARGET].values, oof.values)
+    _print_metrics("Out-of-fold (all listings)", oof_metrics)
+    results["crossfit_oof"] = oof_metrics
+    with open(json_path, "w") as f:
+        json.dump(results, f, indent=2)
 
     print("\n✅ All done!")
     return results, best_name

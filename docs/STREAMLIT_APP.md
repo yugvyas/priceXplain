@@ -19,10 +19,10 @@ streamlit run app/app.py
 
 | Component | File | Status |
 |-----------|------|--------|
-| Main entry point | `app/app.py` | ❌ **NEEDS BUILDING** |
+| Main entry point | `app/app.py` | ✅ Complete |
 | Deal Finder tab | `app/pages/01_deal_finder.py` | ✅ Complete |
-| Valuation Calculator | `app/pages/02_valuation.py` | ❌ **NEEDS BUILDING** |
-| Yield Estimator | `app/pages/03_yield.py` | ❌ **NEEDS BUILDING** |
+| Valuation Calculator | `app/pages/02_valuation.py` | ✅ Complete |
+| Yield Estimator | `app/pages/03_yield.py` | ✅ Complete |
 | Sidebar filters | `app/components/filters.py` | ✅ Complete |
 | Chart helpers | `app/components/charts.py` | ✅ Complete |
 | SHAP plot rendering | `app/components/shap_plots.py` | ✅ Complete |
@@ -71,17 +71,16 @@ st.set_page_config(page_title="PriceXplain", page_icon="🏠", layout="wide")
 
 **On submit:**
 1. Build a feature vector matching the 28 model features
-   - Compute `price_per_sqft` = use locality's average from data
    - Compute `amenity_score` = len(selected_amenities)
    - Compute `floor_ratio` = floor / total_floors
    - Compute `is_top_floor`, `is_ground_floor` = boolean flags
    - Geocode locality → lat, lng (from `feature_engineer._LOCALITY_COORDS`)
    - Compute `dist_to_cbd` using haversine
-   - Compute `locality_encoded`, `builder_encoded` = use averages from data
+   - Compute `locality_encoded`, `builder_encoded` with the saved train-only encoder (`models/artifacts/target_encoder.json`); builder is encoded as "Unknown"
    - Set city one-hot, property_type one-hot (assume Apartment), furnishing ordinal
    - Set `listing_age_days` = 0 (new listing)
    - `age_years` = slider value
-2. Run `model.predict(features)`
+2. Run `predict_price(model, features)` (from `models/features.py`)
 3. Display predicted price in big formatted text: "₹ 1.05 Cr"
 4. Display confidence range: ±10% heuristic
 5. Render SHAP waterfall plot via `app.components.shap_plots.render_shap_waterfall()`
@@ -155,13 +154,11 @@ create_kpi_cards(deals_df)
 
 ```python
 render_shap_waterfall(explainer, features, feature_names, max_display=12)
-# Renders matplotlib SHAP waterfall plot in Streamlit
-
-render_shap_force(explainer, features, feature_names)
-# Renders matplotlib SHAP force plot in Streamlit
+# Plotly bar chart of each feature's % effect on the price (the model predicts
+# log price, so SHAP effects multiply: e^shap − 1). Remaining features combined.
 
 get_top_shap_reason(explainer, features, feature_names) -> str
-# Returns: "Larger Area ↑ ₹8.0L" — single-line summary of top SHAP contributor
+# Returns: "Floor Area ↑ 12%" — single-line summary of top SHAP contributor
 ```
 
 ### `app/pages/01_deal_finder.py`
@@ -169,7 +166,9 @@ get_top_shap_reason(explainer, features, feature_names) -> str
 ```python
 render(df, model, explainer, feature_names)
 # Full Deal Finder tab: threshold slider, predictions, map, table, SHAP expanders
-# Already complete and working
+# Prices come from models/artifacts/crossfit.pkl: each listing is priced (and
+# SHAP-explained) by the fold model that never saw it in training. Scoring
+# listings with a model trained on them would just echo their listed price.
 ```
 
 ### `app/assets/style.css`
@@ -188,4 +187,5 @@ Custom theme with:
 2. **Sidebar filters are global** — applied before passing `df` to any tab.
 3. **Use `@st.cache_resource`** for model/explainer (loaded once), `@st.cache_data` for CSV data.
 4. **Indian price formatting:** Always show prices in Lakhs (L) or Crores (Cr), not raw numbers.
-5. **SHAP plots use matplotlib Agg backend** — render via `st.pyplot(fig)` and always `plt.close()` after.
+5. **SHAP effects are percentages** — the model predicts log(price), so convert SHAP values with `e^v − 1`; never show them as ₹ amounts.
+6. **Predict with `models.features.predict_price(model, X)`**, not `model.predict` — it converts log price back to ₹.

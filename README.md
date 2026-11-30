@@ -2,7 +2,7 @@
 
 **Real Estate Underpricing & Investment Yield Intelligence Engine**
 
-PriceXplain scrapes Indian real estate listings, predicts fair market value using XGBoost (R² = 0.967), and surfaces underpriced deals through an interactive Streamlit dashboard — with full SHAP explainability so users understand *why* a property is flagged as a deal.
+PriceXplain scrapes Indian real estate listings, predicts fair market value using XGBoost (R² = 0.931, 12.9% MAPE on held-out listings), and surfaces underpriced deals through an interactive Streamlit dashboard — with full SHAP explainability so users understand *why* a property is flagged as a deal.
 
 ---
 
@@ -11,17 +11,22 @@ PriceXplain scrapes Indian real estate listings, predicts fair market value usin
 - 🔍 **Deal Finder** — Find properties priced below ML-predicted fair value, with map visualization
 - 📊 **Valuation Calculator** — Input any property specs → get predicted fair price + SHAP breakdown
 - 💰 **Yield Estimator** — Calculate rental yield and compare against city benchmarks
-- 🧠 **Explainable AI** — SHAP force plots and natural language explanations for every prediction
+- 🧠 **Explainable AI** — SHAP % breakdowns and natural language explanations for every prediction
 - 🏙 **6 Indian Cities** — Bangalore, Mumbai, Pune, Hyderabad, Delhi NCR, Chennai (75 localities)
 
 ## Model Performance
 
 | Model | RMSE | MAE | MAPE | R² |
 |-------|------|-----|------|----|
-| Linear Regression | ₹93.2L | ₹41.2L | 34.69% | 0.804 |
-| Random Forest | ₹50.9L | ₹6.1L | 1.74% | 0.942 |
-| **XGBoost (Optuna)** | **₹38.2L** | **₹7.0L** | **3.49%** | **0.967** |
-| LightGBM (Optuna) | ₹43.2L | ₹8.4L | 3.58% | 0.958 |
+| Linear Regression | ₹134.6L | ₹43.1L | 21.84% | 0.592 |
+| Ridge Regression | ₹138.3L | ₹43.6L | 21.87% | 0.569 |
+| Random Forest (n=200) | ₹86.2L | ₹32.0L | 15.98% | 0.833 |
+| **XGBoost (Optuna)** | **₹55.3L** | **₹24.6L** | **12.85%** | **0.931** |
+| LightGBM (Optuna) | ₹67.7L | ₹26.4L | 13.48% | 0.897 |
+
+Test set, 20% held out. Models predict log(price) and use no price-derived inputs
+(see `docs/DATA_PIPELINE.md` → Target Leakage). The synthetic data has ±15% random
+price noise, so ~12–13% MAPE is close to the best any model can do.
 
 ## Quick Start
 

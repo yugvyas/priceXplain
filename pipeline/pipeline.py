@@ -58,6 +58,10 @@ def run_pipeline(
     df = engineer_features(df)
     logger.info("  After feature engineering: %d rows, %d columns.", len(df), len(df.columns))
 
+    # Stable row key (listing URLs aren't unique) used to match listings
+    # with their cross-fitted predictions in models/artifacts/crossfit.pkl.
+    df.insert(0, "listing_id", range(len(df)))
+
     # ---- Save ------------------------------------------------------------ #
     df.to_csv(output_path, index=False)
     logger.info("✅ Pipeline complete — saved to %s", output_path)

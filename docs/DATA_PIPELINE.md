@@ -9,7 +9,7 @@ python -m pipeline.pipeline
 ```
 
 **Input:** `data/raw/synthetic_listings.csv` (5,500 rows, 17 columns)
-**Output:** `data/processed/listings_processed.csv` (5,500 rows, 44 columns)
+**Output:** `data/processed/listings_processed.csv` (5,500 rows, 43 columns)
 
 ---
 
@@ -116,8 +116,8 @@ Original 17 raw columns + `area_sqft`, `age_years`, `floor_num`, `total_floors`.
 | Column | Strategy | Detail |
 |--------|----------|--------|
 | `price` | **Drop** rows | Target variable — cannot impute |
-| `area_sqft` | KNN (k=5) | Uses bedrooms + price as neighbor signals |
-| `age_years` | KNN (k=5) | Uses bedrooms + price as neighbor signals |
+| `area_sqft` | KNN (k=5) | Neighbours by bedrooms (never price — that would leak the target) |
+| `age_years` | KNN (k=5) | Neighbours by bedrooms and area (never price) |
 | `bathrooms` | Mode by BHK group | e.g., 3 BHK → mode is 3 baths |
 | `furnishing` | Fill "Unknown" | Treated as a category |
 | `builder` | Fill "Unknown" | Treated as a category |
@@ -128,13 +128,13 @@ Original 17 raw columns + `area_sqft`, `age_years`, `floor_num`, `total_floors`.
 
 ## Step 4: Feature Engineering (`pipeline/feature_engineer.py`)
 
-**Function:** `engineer_features(df)` → adds 23 new columns (21 → 44 total).
+**Function:** `engineer_features(df)` → adds 21 new columns. `pipeline.py` then adds a `listing_id` key (43 total).
 
 ### Core Derived Features
 
 | Feature | Formula | Type |
 |---------|---------|------|
-| `price_per_sqft` | price / area_sqft | float |
+| `price_per_sqft` | price / area_sqft — **display only, never a model input** | float |
 | `amenity_score` | count of amenities (comma-split) | int |
 | `floor_ratio` | floor_num / total_floors | float |
 | `is_top_floor` | floor_num == total_floors | 0/1 |
@@ -153,45 +153,50 @@ Original 17 raw columns + `area_sqft`, `age_years`, `floor_num`, `total_floors`.
 
 | Feature | Method |
 |---------|--------|
-| `locality_encoded` | Target encoding — mean price_per_sqft per locality |
-| `builder_encoded` | Target encoding — mean price_per_sqft per builder |
 | `city_*` (6 columns) | One-hot encoding |
 | `property_type_*` (4 columns) | One-hot encoding |
 | `furnishing_encoded` | Ordinal: Unfurnished=0, Semi=1, Fully=2, Unknown=-1 |
 
-### Final Column List (44 columns)
+### Final Column List (43 columns)
 
 ```
-title, price, area, locality, city, bedrooms, bathrooms, furnishing, age, floor,
+listing_id, title, price, area, locality, city, bedrooms, bathrooms, furnishing, age, floor,
 amenities, builder, listing_type, posted_date, property_type, url, source,
 area_sqft, age_years, floor_num, total_floors,
 price_per_sqft, amenity_score, floor_ratio, is_top_floor, is_ground_floor,
 age_bucket, listing_age_days, lat, lng, dist_to_cbd,
-locality_encoded, builder_encoded,
 city_Bangalore, city_Chennai, city_Delhi NCR, city_Hyderabad, city_Mumbai, city_Pune,
 property_type_Apartment, property_type_Builder Floor, property_type_Penthouse, property_type_Villa,
 furnishing_encoded
 ```
 
-### 28 Features Used for ML Training
+### Features Used for ML Training (27)
 
-The training script (`models/train.py`) selects only numeric columns, dropping metadata (title, url, etc.) and the target. The 28 features are:
+`models/features.py: base_feature_names()` takes the numeric columns minus the
+target, anything derived from it, and IDs. `models/train.py` then appends the
+two fold-fitted encodings. The ordered list is saved to
+`models/artifacts/feature_names.json`:
 
 ```json
 ["bedrooms", "bathrooms", "area_sqft", "age_years", "floor_num", "total_floors",
- "price_per_sqft", "amenity_score", "floor_ratio", "is_top_floor", "is_ground_floor",
- "listing_age_days", "lat", "lng", "dist_to_cbd", "locality_encoded", "builder_encoded",
+ "amenity_score", "floor_ratio", "is_top_floor", "is_ground_floor",
+ "listing_age_days", "lat", "lng", "dist_to_cbd",
  "city_Bangalore", "city_Chennai", "city_Delhi NCR", "city_Hyderabad", "city_Mumbai", "city_Pune",
  "property_type_Apartment", "property_type_Builder Floor", "property_type_Penthouse",
- "property_type_Villa", "furnishing_encoded"]
+ "property_type_Villa", "furnishing_encoded", "locality_encoded", "builder_encoded"]
 ```
 
 ---
 
-## Important Note: Target Leakage
+## Target Leakage — How It's Prevented
 
-`price_per_sqft` is derived from the target (`price / area_sqft`). This is intentional for the synthetic dataset since the app's Deal Finder needs to compare listed vs predicted prices, and including this feature creates a realistic "baseline sanity check" in the model. For production with real data, you would want to either:
-1. Remove `price_per_sqft` from training features (and re-derive it from predictions), or
-2. Use a "locality average price_per_sqft" that excludes the current listing.
+A model input must not contain the listing's own price. Three leaks existed
+and have been fixed:
 
-The same leakage concern applies to `locality_encoded` and `builder_encoded` (target encoding using the full dataset). For production, use proper cross-validated target encoding (e.g., via `category_encoders.TargetEncoder` with CV folds).
+| Leak | Why it leaked | Fix |
+|------|---------------|-----|
+| `price_per_sqft` as a feature | It's `price / area_sqft`; with `area_sqft` also an input, the model just multiplies them back | Excluded from model inputs (`models/features.py: LEAKY_OR_ID_COLUMNS`). Kept in the CSV for display. |
+| `locality_encoded`, `builder_encoded` | Mean `price_per_sqft` per category over the **whole** dataset — including the row itself and the test set | No longer computed by the pipeline. `pipeline/target_encoder.py: TargetEncoder` is fitted in `models/train.py` on training rows only; training rows get **out-of-fold** encodings (5 folds), test rows and the app use the train-fitted encoder. Smoothed toward the global mean (m=20). |
+| KNN imputation of `age_years`/`area_sqft` | Used `price` as a neighbour signal | Neighbours chosen by bedrooms/area only |
+
+`tests/test_leakage.py` guards each of these.

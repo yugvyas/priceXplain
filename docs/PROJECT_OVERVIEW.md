@@ -7,7 +7,7 @@ PriceXplain is a **Real Estate Underpricing & Investment Yield Intelligence Engi
 1. **Collects** real estate listings (currently via a synthetic data generator; scraper framework exists for MagicBricks/Housing.com)
 2. **Cleans** messy Indian price/area strings (₹ 1.25 Cr → 12500000, 1200 sq.ft → 1200)
 3. **Engineers features** including spatial/geo features (distance to CBD, locality premium encoding)
-4. **Trains ML models** (XGBoost wins with R² = 0.967, MAPE = 3.49%) with Optuna hyperparameter tuning
+4. **Trains ML models** on log(price) without target leakage (XGBoost wins with R² = 0.931, MAPE = 12.9%) with Optuna hyperparameter tuning
 5. **Explains predictions** via SHAP (force plots, waterfall plots, natural language explanations)
 6. **Serves a Streamlit dashboard** with 3 tabs: Deal Finder, Valuation Calculator, Yield Estimator
 
