@@ -40,6 +40,7 @@ APP_CONFIG = {
     "page_title": "PriceXplain",
     "page_icon": "🏠",
     "default_threshold_pct": 10,
+    "github_url": "https://github.com/yugvyas/priceXplain",
 }
 
 # ---------------------------------------------------------------------------
