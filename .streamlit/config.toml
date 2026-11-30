@@ -1,0 +1,10 @@
+[theme]
+# Light theme to match app/assets/style.css (light cards, dark headings)
+base = "light"
+primaryColor = "#1E88E5"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F0F4FF"
+textColor = "#1A1A2E"
+
+[browser]
+gatherUsageStats = false
