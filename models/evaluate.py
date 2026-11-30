@@ -27,9 +27,17 @@ def evaluate_model_from_preds(y_true, y_pred):
     mae = float(mean_absolute_error(y_true, y_pred))
     # MAPE — guard against zeros
     mask = y_true != 0
-    mape = float(np.mean(np.abs((y_true[mask] - y_pred[mask]) / y_true[mask])) * 100)
+    ape = np.abs((y_true[mask] - y_pred[mask]) / y_true[mask])
+    mape = float(np.mean(ape) * 100)
+    # Median APE: the typical error. Real listings have a long tail of odd
+    # asking prices that dominates the mean.
+    median_ape = float(np.median(ape) * 100)
     r2 = float(r2_score(y_true, y_pred))
-    return {"rmse": rmse, "mae": mae, "mape": mape, "r2": r2}
+    # R² on log price: what the model optimises, and not dominated by a few
+    # very expensive listings the way R² in ₹ is.
+    r2_log = float(r2_score(np.log(y_true[mask]), np.log(np.clip(y_pred[mask], 1, None))))
+    return {"rmse": rmse, "mae": mae, "mape": mape, "median_ape": median_ape,
+            "r2": r2, "r2_log": r2_log}
 
 
 # ── Plots ────────────────────────────────────────────────────────────────────

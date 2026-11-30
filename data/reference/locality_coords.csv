@@ -1,0 +1,1070 @@
+city,locality,lat,lng,status,matched
+Bangalore,JP Nagar Phase 1,12.9096941,77.5866067,ok,"JP Nagar Phase 1, Bangalore"
+Bangalore,Dasarahalli on Tumkur Road,,,not_found,
+Bangalore,Kannur on Thanisandra Main Road,,,not_found,
+Bangalore,Doddanekundi,12.9713194,77.6964768,ok,"Doddanekundi, Bangalore"
+Bangalore,Kengeri,12.9176571,77.4837568,ok,"Kengeri, Bangalore"
+Bangalore,Horamavu,13.0273312,77.6601508,ok,"Horamavu, Bangalore"
+Bangalore,Thanisandra,13.0522499,77.6316152,ok,"Thanisandra, Bangalore"
+Bangalore,Ramamurthy Nagar,13.0120218,77.6777817,ok,"Ramamurthy Nagar, Bangalore"
+Bangalore,Whitefield Hope Farm Junction,,,not_found,
+Bangalore,Electronic City Phase 1,12.8447999,77.663239,ok,"Electronic City Phase 1, Bangalore"
+Bangalore,Yelahanka,13.1006982,77.5963454,ok,"Yelahanka, Bangalore"
+Bangalore,Anjanapura,12.8601312,77.5540587,ok,"Anjanapura, Bangalore"
+Bangalore,Jalahalli,13.0394104,77.5197351,ok,"Jalahalli, Bangalore"
+Bangalore,Kasavanahalli,12.8977737,77.6745075,ok,"Kasavanahalli, Bangalore"
+Bangalore,Bommasandra,12.8160161,77.6892217,ok,"Bommasandra, Bangalore"
+Bangalore,Bellandur,12.9320495,77.6842915,ok,"Bellandur, Bangalore"
+Bangalore,RR Nagar,12.9314733,77.5290964,ok,"RR Nagar, Bangalore"
+Bangalore,Begur,12.8633887,77.6130112,ok,"Begur, Bangalore"
+Bangalore,Hosa Road,12.8756931,77.6711001,ok,"Hosa Road, Bangalore"
+Bangalore,Sahakar Nagar,13.069641,77.5857251,ok,"Sahakar Nagar, Bangalore"
+Bangalore,Kadugodi,12.9957428,77.7579489,ok,"Kadugodi, Bangalore"
+Bangalore,Jakkur,13.0784743,77.6068938,ok,"Jakkur, Bangalore"
+Bangalore,Jigani,12.7780787,77.6357776,ok,"Jigani, Bangalore"
+Bangalore,Krishnarajapura,12.9999024,77.6776703,ok,"Krishnarajapura, Bangalore"
+Bangalore,Brookefield,12.9652094,77.717936,ok,"Brookefield, Bangalore"
+Bangalore,Banashankari,12.9278196,77.556621,ok,"Banashankari, Bangalore"
+Bangalore,Nelamangala,13.0977204,77.3856067,ok,"Nelamangala, Bangalore"
+Bangalore,Attibele,12.7751249,77.7709216,ok,"Attibele, Bangalore"
+Bangalore,Banaswadi,13.0141618,77.6518539,ok,"Banaswadi, Bangalore"
+Bangalore,Kodigehalli,13.0031666,77.7272835,ok,"Kodigehalli, Bangalore"
+Bangalore,ITPL,12.9846295,77.7377329,ok,"ITPL, Bangalore"
+Bangalore,Uttarahalli Hobli,,,not_found,
+Bangalore,Chikkagubbi on Hennur Main Road,,,not_found,
+Bangalore,Varthur,12.9406508,77.746988,ok,"Varthur, Bangalore"
+Bangalore,Vidyaranyapura,13.0766407,77.5577315,ok,"Vidyaranyapura, Bangalore"
+Bangalore,Electronic City Phase 2,12.8471839,77.6707326,ok,"Electronic City Phase 2, Bangalore"
+Bangalore,J. P. Nagar,12.9109539,77.5978198,ok,"J. P. Nagar, Bangalore"
+Bangalore,K. Chudahalli,12.540237,77.3339009,ok,K. Chudahalli
+Bangalore,Narayanaghatta,12.8364852,77.7260023,ok,"Narayanaghatta, Bangalore"
+Bangalore,Anekal City,12.8413714,77.67591,ok,"Anekal City, Bangalore"
+Bangalore,Sarjapur,12.9693696,77.5870195,ok,"Sarjapur, Bangalore"
+Bangalore,Koramangala,12.9357366,77.624081,ok,"Koramangala, Bangalore"
+Bangalore,Hebbal,13.0382184,77.5919,ok,"Hebbal, Bangalore"
+Bangalore,Budigere Cross,13.0464988,77.7504582,ok,"Budigere Cross, Bangalore"
+Bangalore,Bommanahalli,12.9034581,77.6230028,ok,"Bommanahalli, Bangalore"
+Bangalore,Electronics City,12.8871751,77.6112689,ok,"Electronics City, Bangalore"
+Bangalore,Chikkalasandra,12.9121916,77.5476337,ok,"Chikkalasandra, Bangalore"
+Bangalore,Kogilu,13.1067228,77.6173956,ok,"Kogilu, Bangalore"
+Bangalore,Nayandahalli,12.9413253,77.5212118,ok,"Nayandahalli, Bangalore"
+Bangalore,Bilekahalli,12.9046331,77.6070945,ok,"Bilekahalli, Bangalore"
+Bangalore,Muneshwara Nagar,13.0052451,77.7132511,ok,"Muneshwara Nagar, Bangalore"
+Bangalore,Junnasandra,12.9064203,77.6835161,ok,"Junnasandra, Bangalore"
+Bangalore,Narayanapura on Hennur Main Road,,,not_found,
+Bangalore,Kothanur,12.8701259,77.5820178,ok,"Kothanur, Bangalore"
+Bangalore,Kadugodi Industrial Area,12.9907445,77.7467646,ok,"Kadugodi Industrial Area, Bangalore"
+Bangalore,Sarjapur Road Wipro To Railway Crossing,,,not_found,
+Bangalore,RMV Extension Stage 2,13.0222132,77.5781101,ok,"RMV Extension Stage 2, Bangalore"
+Bangalore,Kudlu,12.8889126,77.6555716,ok,"Kudlu, Bangalore"
+Bangalore,Talaghattapura,,,not_found,
+Bangalore,Kumbalgodu,,,not_found,
+Bangalore,Carmelaram,12.9111998,77.7065133,ok,"Carmelaram, Bangalore"
+Bangalore,Uttarahalli,12.9055682,77.5455438,ok,"Uttarahalli, Bangalore"
+Bangalore,Anagalapura Near Hennur Main Road,,,not_found,
+Bangalore,Avalahalli Off Sarjapur Road,,,not_found,
+Bangalore,R T  Nagar,13.0254156,77.5960071,ok,"R T  Nagar, Bangalore"
+Bangalore,JP Nagar Phase 7,12.9096941,77.5866067,ok,"JP Nagar Phase 7, Bangalore"
+Bangalore,Subramanyapura,12.8992578,77.5321721,ok,"Subramanyapura, Bangalore"
+Bangalore,JP Nagar Phase 4,12.9096941,77.5866067,ok,"JP Nagar Phase 4, Bangalore"
+Bangalore,JP Nagar Phase 8,12.9096941,77.5866067,ok,"JP Nagar Phase 8, Bangalore"
+Bangalore,Amruthahalli,13.0648426,77.5993429,ok,"Amruthahalli, Bangalore"
+Bangalore,Nagarbhavi,12.9512353,77.519054,ok,"Nagarbhavi, Bangalore"
+Bangalore,Chandapura,12.8009043,77.7114908,ok,"Chandapura, Bangalore"
+Bangalore,Marsur,12.7678915,77.7043732,ok,"Marsur, Bangalore"
+Bangalore,JP Nagar Phase 3,12.9096941,77.5866067,ok,"JP Nagar Phase 3, Bangalore"
+Bangalore,JP Nagar Phase 9,12.8652719,77.5620729,ok,"JP Nagar Phase 9, Bangalore"
+Bangalore,Gottigere,12.8565317,77.5877237,ok,"Gottigere, Bangalore"
+Bangalore,Kanakapura Road Beyond Nice Ring Road,,,not_found,
+Bangalore,Harlur,12.9058923,77.675465,ok,"Harlur, Bangalore"
+Bangalore,Konanakunte,12.8792861,77.5697529,ok,"Konanakunte, Bangalore"
+Bangalore,Richmond Town,12.963555,77.6015856,ok,"Richmond Town, Bangalore"
+Bangalore,Jayanagar,12.9292731,77.5824229,ok,"Jayanagar, Bangalore"
+Bangalore,Domlur,12.9624669,77.6381958,ok,"Domlur, Bangalore"
+Bangalore,Devanahalli,13.1424106,77.7340989,ok,"Devanahalli, Bangalore"
+Bangalore,Hulimavu,12.8773486,77.6028031,ok,"Hulimavu, Bangalore"
+Bangalore,Kumaraswamy Layout,12.9150398,77.5678879,ok,"Kumaraswamy Layout, Bangalore"
+Bangalore,Bikasipura,,,not_found,
+Bangalore,Singasandra,12.8787382,77.642089,ok,"Singasandra, Bangalore"
+Bangalore,JP Nagar Phase 6,12.9096941,77.5866067,ok,"JP Nagar Phase 6, Bangalore"
+Bangalore,Sanjaynagar,13.0295227,77.5784903,ok,"Sanjaynagar, Bangalore"
+Bangalore,CV Raman Nagar,12.9855509,77.668072,ok,"CV Raman Nagar, Bangalore"
+Bangalore,Padmanabhanagar,12.9181024,77.5576638,ok,"Padmanabhanagar, Bangalore"
+Bangalore,Hennur,13.037077,77.6413572,ok,"Hennur, Bangalore"
+Bangalore,KPC Layout,12.9041861,77.6778517,ok,"KPC Layout, Bangalore"
+Bangalore,R.K. Hegde Nagar,,,not_found,
+Bangalore,Kannamangala,13.0154819,77.7631515,ok,"Kannamangala, Bangalore"
+Bangalore,Yerthiganahalli,,,not_found,
+Bangalore,Badamanavarthekaval,12.8447309,77.5001765,ok,"Badamanavarthekaval, Bangalore"
+Bangalore,Kanakapura,12.9189383,77.5739265,ok,"Kanakapura, Bangalore"
+Bangalore,Bannerughatta,12.7981134,77.5843744,ok,"Bannerughatta, Bangalore"
+Bangalore,BTM Layout,12.9140008,77.6102821,ok,"BTM Layout, Bangalore"
+Bangalore,Kuvempu Layout on Hennur Main Road,,,not_found,
+Bangalore,Marathahalli,12.9552572,77.6984163,ok,"Marathahalli, Bangalore"
+Bangalore,Rajajinagar,13.0005232,77.5496166,ok,"Rajajinagar, Bangalore"
+Bangalore,Whitefield,12.9957428,77.7579489,ok,"Whitefield, Bangalore"
+Bangalore,RMV,13.0360109,77.5695288,ok,"RMV, Bangalore"
+Bangalore,Bileshivale,13.0543306,77.6710224,ok,"Bileshivale, Bangalore"
+Bangalore,Nagawara,13.0268596,77.618978,ok,"Nagawara, Bangalore"
+Bangalore,HSR Layout,12.9116225,77.6388622,ok,"HSR Layout, Bangalore"
+Bangalore,Anjanapura Township,12.8615644,77.5296769,ok,"Anjanapura Township, Bangalore"
+Bangalore,Hurulichikanahalli,,,not_found,
+Bangalore,Devarachikkana Halli,12.8847643,77.6218621,ok,"Devarachikkana Halli, Bangalore"
+Bangalore,Sampangiram Nagar,,,not_found,
+Bangalore,Armane Nagar,,,not_found,
+Bangalore,Basavanagudi,12.9417261,77.5755021,ok,"Basavanagudi, Bangalore"
+Bangalore,Yeshwantpur,13.0221838,77.5530824,ok,"Yeshwantpur, Bangalore"
+Bangalore,Battarahalli,13.015119,77.7094485,ok,"Battarahalli, Bangalore"
+Bangalore,K C Krishna Reddy Layout,,,not_found,
+Bangalore,Adugodi,12.9440234,77.6088867,ok,"Adugodi, Bangalore"
+Bangalore,Kammanahalli,13.0148544,77.6382029,ok,"Kammanahalli, Bangalore"
+Bangalore,Kalyan Nagar,13.0221416,77.6403368,ok,"Kalyan Nagar, Bangalore"
+Bangalore,Kudlu Gate,12.8895775,77.6394582,ok,"Kudlu Gate, Bangalore"
+Bangalore,Kodipalya,12.9004224,77.4871294,ok,"Kodipalya, Bangalore"
+Bangalore,Kaggadasapura,12.9812262,77.6745845,ok,"Kaggadasapura, Bangalore"
+Bangalore,Malleswaram,13.0027353,77.5703253,ok,"Malleswaram, Bangalore"
+Bangalore,Akshayanagar,12.8750432,77.6164914,ok,"Akshayanagar, Bangalore"
+Bangalore,Kammmanhalli,,,not_found,
+Bangalore,Lingarajapuram,13.0093949,77.6267881,ok,"Lingarajapuram, Bangalore"
+Bangalore,Indira Nagar,12.9732913,77.6404672,ok,"Indira Nagar, Bangalore"
+Bangalore,Nagasandra,13.0479536,77.5001422,ok,"Nagasandra, Bangalore"
+Bangalore,Kaval Byrasandra,13.0200235,77.6092887,ok,"Kaval Byrasandra, Bangalore"
+Bangalore,Sanjay Nagar,12.9578658,77.6958748,ok,"Sanjay Nagar, Bangalore"
+Bangalore,Sanjeevini Nagar,12.9162546,77.5891812,ok,"Sanjeevini Nagar, Bangalore"
+Bangalore,Cooke Town,13.0021998,77.6251814,ok,"Cooke Town, Bangalore"
+Bangalore,Frazer Town,12.9975851,77.6136744,ok,"Frazer Town, Bangalore"
+Bangalore,Vasanth Nagar,12.9921738,77.591459,ok,"Vasanth Nagar, Bangalore"
+Bangalore,NRI Layout,13.0270718,77.6792795,ok,"NRI Layout, Bangalore"
+Bangalore,Dasarahalli,13.0432607,77.5125535,ok,"Dasarahalli, Bangalore"
+Bangalore,Kalkere,13.0344453,77.6766779,ok,"Kalkere, Bangalore"
+Bangalore,Kartik Nagar,12.9783896,77.637303,ok,"Kartik Nagar, Bangalore"
+Bangalore,Sarjapur Road Till Wipro,,,not_found,
+Bangalore,hebbal kempapura,13.050194,77.6075951,ok,"hebbal kempapura, Bangalore"
+Bangalore,Cox Town,12.9934858,77.6251081,ok,"Cox Town, Bangalore"
+Bangalore,Bendre Nagar,12.910206,77.5639218,ok,"Bendre Nagar, Bangalore"
+Bangalore,Hosakerehalli,12.9299371,77.5374237,ok,"Hosakerehalli, Bangalore"
+Bangalore,Byrathi,13.0578901,77.6721894,ok,"Byrathi, Bangalore"
+Bangalore,Narayanapura,13.0716969,77.6193949,ok,"Narayanapura, Bangalore"
+Bangalore,Chamrajpet,12.9584184,77.5629161,ok,"Chamrajpet, Bangalore"
+Bangalore,Kodihalli on Old Airport Road,,,not_found,
+Bangalore,Nandini Layout,13.0125961,77.5333145,ok,"Nandini Layout, Bangalore"
+Bangalore,Ullal Uppanagar,,,not_found,
+Bangalore,Doddaballapur,13.124086,77.5748014,ok,"Doddaballapur, Bangalore"
+Bangalore,Murugesh Palya,,,not_found,
+Bangalore,Annapurneshwari Nagar,12.9770585,77.6318947,ok,"Annapurneshwari Nagar, Bangalore"
+Bangalore,Lingadheeranahalli,,,not_found,
+Bangalore,Chandra Layout Extension,,,not_found,
+Bangalore,BTM Layout 2nd Stage,12.9140082,77.607945,ok,"BTM Layout 2nd Stage, Bangalore"
+Bangalore,8th Phase JP Nagar,12.9113302,77.5799005,ok,"8th Phase JP Nagar, Bangalore"
+Bangalore,Dodda Banaswadi,13.0129976,77.6493207,ok,"Dodda Banaswadi, Bangalore"
+Bangalore,Sidedahalli,13.0625424,77.4953754,ok,"Sidedahalli, Bangalore"
+Bangalore,Hallehalli,,,not_found,
+Bangalore,HBR Layout,13.031992,77.6280789,ok,"HBR Layout, Bangalore"
+Bangalore,Rajarajeshwari nagar,12.9274413,77.5155224,ok,"Rajarajeshwari nagar, Bangalore"
+Bangalore,Uttarahalli Main Road,12.90139,77.5109321,ok,"Uttarahalli Main Road, Bangalore"
+Bangalore,Poornapragna Housing Society Layout,,,not_found,
+Bangalore,5th Stage Raja Rajeshwari Nagar,,,not_found,
+Bangalore,RR Nagar Main Road,12.932582,77.5162034,ok,"RR Nagar Main Road, Bangalore"
+Bangalore,DrVishnuvardhan Road,,,not_found,
+Bangalore,Bharath Housing Society Layout,,,not_found,
+Bangalore,Hennur Main Road,13.0161185,77.6292871,ok,"Hennur Main Road, Bangalore"
+Bangalore,JP Nagar Phase 5,12.9096941,77.5866067,ok,"JP Nagar Phase 5, Bangalore"
+Bangalore,5th Phase,13.1051471,77.5714776,ok,"5th Phase, Bangalore"
+Bangalore,Kadugondanahalli,13.0207029,77.6215464,ok,"Kadugondanahalli, Bangalore"
+Bangalore,Hosa Road Junction,12.8755609,77.6705991,ok,Hosa Road Junction
+Bangalore,AGS Layout Arehalli,12.9135288,77.5408913,ok,"AGS Layout Arehalli, Bangalore"
+Bangalore,Hosur Main Road,12.9419903,77.5973807,ok,"Hosur Main Road, Bangalore"
+Bangalore,Uttarahalli Road,12.911025,77.4864163,ok,"Uttarahalli Road, Bangalore"
+Bangalore,Poornaprajna Layout,12.9087208,77.5358618,ok,"Poornaprajna Layout, Bangalore"
+Bangalore,Poorna Pragna Layout,12.9089902,77.5327496,ok,"Poorna Pragna Layout, Bangalore"
+Bangalore,Banashankari 5th stage,12.8778987,77.5089292,ok,"Banashankari 5th stage, Bangalore"
+Bangalore,Channasandra Layout,12.9872969,77.7538838,ok,"Channasandra Layout, Bangalore"
+Bangalore,JP Nagar 8th Phase,12.9138561,77.5950154,ok,"JP Nagar 8th Phase, Bangalore"
+Bangalore,Volagerekallahalli,,,not_found,
+Bangalore,Mysore Road,12.9467026,77.5300705,ok,"Mysore Road, Bangalore"
+Bangalore,Thanisandra Main Road,13.0560437,77.6326682,ok,"Thanisandra Main Road, Bangalore"
+Bangalore,Koppa Begur Road,12.864612,77.6176842,ok,"Koppa Begur Road, Bangalore"
+Bangalore,Sarjapur Road,12.9244884,77.6451418,ok,"Sarjapur Road, Bangalore"
+Bangalore,Ulsoor,12.9778793,77.6246697,ok,"Ulsoor, Bangalore"
+Bangalore,Kathriguppe,12.929217,77.549692,ok,"Kathriguppe, Bangalore"
+Bangalore,Babusabpalya,13.0283523,77.650469,ok,"Babusabpalya, Bangalore"
+Bangalore,AECS Layout A Block Singasandra,12.8814296,77.6525387,ok,"AECS Layout A Block Singasandra, Bangalore"
+Bangalore,KR Puram Bhattarahalli,13.0171471,77.6958693,ok,"KR Puram Bhattarahalli, Bangalore"
+Bangalore,Raja Rajeshwari Nagar 5th Stage,,,not_found,
+Bangalore,RMV 2nd Stage,13.0360109,77.5695288,ok,"RMV 2nd Stage, Bangalore"
+Bangalore,Kambipura,12.8822711,77.4606466,ok,"Kambipura, Bangalore"
+Bangalore,Pattanagere Main Road,12.9203325,77.5109607,ok,"Pattanagere Main Road, Bangalore"
+Bangalore,Ashwathkatte Road,13.0246071,77.6033127,ok,"Ashwathkatte Road, Bangalore"
+Bangalore,BEML Layout 5th Stage,12.9083587,77.5209058,ok,"BEML Layout 5th Stage, Bangalore"
+Bangalore,Shivaji Nagar,12.9883249,77.6004488,ok,"Shivaji Nagar, Bangalore"
+Bangalore,Bagalur,13.0079918,77.6184726,ok,"Bagalur, Bangalore"
+Bangalore,Sarjapur Attibele,,,not_found,
+Bangalore,Domlur Layout,12.9523634,77.6397798,ok,"Domlur Layout, Bangalore"
+Bangalore,sarjapura attibele road,,,not_found,
+Bangalore,TC Palya Road,12.9444312,77.4999393,ok,"TC Palya Road, Bangalore"
+Bangalore,ISRO Layout,12.8974283,77.5573828,ok,"ISRO Layout, Bangalore"
+Bangalore,Munnekollal,,,not_found,
+Bangalore,Infantry Road,12.9802993,77.6041676,ok,"Infantry Road, Bangalore"
+Bangalore,Richards Town,13.0042369,77.6170601,ok,"Richards Town, Bangalore"
+Bangalore,Pattanagere,12.9200602,77.506701,ok,"Pattanagere, Bangalore"
+Bangalore,Benson Town,12.997343,77.6036815,ok,"Benson Town, Bangalore"
+Bangalore,Sri Krishna Garden Layout,,,not_found,
+Bangalore,Kenchena Halli Road,,,not_found,
+Bangalore,Rajarajeswari Nagar,12.931334,77.5154779,ok,"Rajarajeswari Nagar, Bangalore"
+Bangalore,Bannerghatta Main Road,12.728774,77.6770067,ok,"Bannerghatta Main Road, Bangalore"
+Bangalore,Mahadevapura,12.9965445,77.6927176,ok,"Mahadevapura, Bangalore"
+Bangalore,Babusa Palya,,,not_found,
+Bangalore,Kumaraswamy Layout Vittal Nagar,,,not_found,
+Bangalore,Ideal Homes Co Operative Housing Society,,,not_found,
+Bangalore,5th Stage BEML Layout,13.1501641,77.6688989,ok,"5th Stage BEML Layout, Bangalore"
+Bangalore,Dwaraka Nagar,13.1208483,77.6186871,ok,"Dwaraka Nagar, Bangalore"
+Bangalore,Krishna Garden Road,12.9132498,77.5071063,ok,"Krishna Garden Road, Bangalore"
+Bangalore,Gubbalala Main Road,12.8749417,77.5380754,ok,"Gubbalala Main Road, Bangalore"
+Bangalore,RT Nager,,,not_found,
+Bangalore,Kadathanamale,13.2276662,77.551116,ok,"Kadathanamale, Bangalore"
+Bangalore,Manyata Tech Park Nagawara,,,not_found,
+Bangalore,Chandapura Anekal Road,12.790674,77.7056194,ok,"Chandapura Anekal Road, Bangalore"
+Bangalore,BEML Layout,12.9611099,77.7164738,ok,"BEML Layout, Bangalore"
+Bangalore,Nagavara,13.0374647,77.623602,ok,"Nagavara, Bangalore"
+Bangalore,Abbigere,13.0784176,77.5245316,ok,"Abbigere, Bangalore"
+Bangalore,HBR Layout 4th Block,13.0340406,77.6309958,ok,"HBR Layout 4th Block, Bangalore"
+Bangalore,Panathur Road,12.9421555,77.6973034,ok,"Panathur Road, Bangalore"
+Bangalore,Poornapragna Housing Society L,,,not_found,
+Bangalore,Wheeler Road Extension,13.0039313,77.6246641,ok,"Wheeler Road Extension, Bangalore"
+Bangalore,Hegde Nagar,13.0720352,77.6333905,ok,"Hegde Nagar, Bangalore"
+Bangalore,Vasanthapura Main Road,12.8950149,77.5539245,ok,"Vasanthapura Main Road, Bangalore"
+Bangalore,Hennur Road,13.0351224,77.631944,ok,"Hennur Road, Bangalore"
+Bangalore,Telecom Layout Thanisandra,13.0441254,77.626247,ok,Telecom Layout Thanisandra
+Bangalore,Manayata Tech Park,13.0454837,77.6266492,ok,"Manayata Tech Park, Bangalore"
+Bangalore,MS Ramaiah North City Manayata Tech Park,,,not_found,
+Bangalore,Near Peenya Industrial Area,,,not_found,
+Bangalore,Bennigana Halli,,,not_found,
+Bangalore,Jaibharath Nagar Bangalore,,,not_found,
+Bangalore,Sadashiva Nagar,13.0110193,77.5808641,ok,"Sadashiva Nagar, Bangalore"
+Bangalore,Ashok Nagar,12.9694359,77.6092319,ok,"Ashok Nagar, Bangalore"
+Bangalore,Kogilu Road Near Yelahanka,,,not_found,
+Bangalore,Sompura Gate,12.8622209,77.77196,ok,"Sompura Gate, Bangalore"
+Bangalore,Bagaluru,13.1403482,77.671269,ok,"Bagaluru, Bangalore"
+Bangalore,Lavelle Road,12.9722287,77.5986661,ok,"Lavelle Road, Bangalore"
+Bangalore,Horamavu Banjara Lyout,,,not_found,
+Bangalore,Kundalahalli,12.977594,77.7155586,ok,"Kundalahalli, Bangalore"
+Bangalore,Basaveswarnagar,,,not_found,
+Bangalore,White Field,12.969662,77.7528005,ok,"White Field, Bangalore"
+Bangalore,Yelahanka New Town,13.0978039,77.5811889,ok,"Yelahanka New Town, Bangalore"
+Bangalore,Bannerghatta Road Jigani,12.7902628,77.6253769,ok,"Bannerghatta Road Jigani, Bangalore"
+Bangalore,Hennagara,12.7906876,77.6741161,ok,"Hennagara, Bangalore"
+Bangalore,EPIP Zone,12.9781922,77.7246451,ok,"EPIP Zone, Bangalore"
+Bangalore,T C Palya Main Road,13.0215083,77.7000989,ok,"T C Palya Main Road, Bangalore"
+Bangalore,CV Raman Nagar Kaggadasapura,12.9855509,77.668072,ok,"CV Raman Nagar Kaggadasapura, Bangalore"
+Bangalore,Ramanjaneyanagar,,,not_found,
+Bangalore,Chikkanayakanahalli at Off Sarjapur,,,not_found,
+Bangalore,Ashoka Road,13.0050006,77.621275,ok,"Ashoka Road, Bangalore"
+Bangalore,Sindhi Colony,12.9946318,77.6165816,ok,"Sindhi Colony, Bangalore"
+Bangalore,KR Puram Old Madras Road,13.0087504,77.6939806,ok,"KR Puram Old Madras Road, Bangalore"
+Bangalore,Bannerghatta,12.9460826,77.6073835,ok,"Bannerghatta, Bangalore"
+Bangalore,Begur Road,12.8745836,77.625478,ok,"Begur Road, Bangalore"
+Bangalore,K P Main Road,12.9273816,77.6691973,ok,"K P Main Road, Bangalore"
+Bangalore,Residential Flat Uttarahalli Hobli,,,not_found,
+Bangalore,Bagaluru Near Yelahanka,,,not_found,
+Bangalore,Ananth Nagar,12.7369657,77.824948,ok,Ananth Nagar
+Bangalore,Electronic City Phase I,12.8471839,77.6707326,ok,"Electronic City Phase I, Bangalore"
+Bangalore,6th phase jp nagar,12.9071324,77.5734008,ok,"6th phase jp nagar, Bangalore"
+Bangalore,Ramagondanahalli,12.9558969,77.7405826,ok,"Ramagondanahalli, Bangalore"
+Bangalore,Jalahalli West,13.0533332,77.5306036,ok,"Jalahalli West, Bangalore"
+Bangalore,Off Bannerghatta Road,12.8761073,77.5961821,ok,"Off Bannerghatta Road, Bangalore"
+Bangalore,JP Nagar,12.9096941,77.5866067,ok,"JP Nagar, Bangalore"
+Bangalore,Mallasandra,13.0548302,77.5155741,ok,"Mallasandra, Bangalore"
+Bangalore,JP Nagar Phase 2,12.9096941,77.5866067,ok,"JP Nagar Phase 2, Bangalore"
+Bangalore,Maruthi Sevanagar,13.0026039,77.6347249,ok,"Maruthi Sevanagar, Bangalore"
+Bangalore,Hoskote,13.0318443,77.7618779,ok,"Hoskote, Bangalore"
+Bangalore,Bangalore Road,13.1976048,77.7074856,ok,"Bangalore Road, Bangalore"
+Bangalore,Residential FlatUttarahalli Hobli,,,not_found,
+Bangalore,7th Phase JP Nagar,12.9140667,77.5945181,ok,"7th Phase JP Nagar, Bangalore"
+Bangalore,Padmanabha Nagar,12.916279,77.5560752,ok,"Padmanabha Nagar, Bangalore"
+Bangalore,Whitefield Road,12.9880007,77.7333301,ok,"Whitefield Road, Bangalore"
+Bangalore,Nirman Layout,,,not_found,
+Bangalore,OMBR Layout,13.0082113,77.652778,ok,"OMBR Layout, Bangalore"
+Bangalore,Sompura,12.8778283,77.4972385,ok,"Sompura, Bangalore"
+Bangalore,Medaralli,,,not_found,
+Bangalore,Bengaluru Kanakapura Road,12.8879709,77.5628859,ok,"Bengaluru Kanakapura Road, Bangalore"
+Bangalore,Basapura Main Road,,,not_found,
+Bangalore,Gunjur Balagere Road,12.9243866,77.7300592,ok,"Gunjur Balagere Road, Bangalore"
+Bangalore,Hosa Road Electronic City,12.8755863,77.6707609,ok,"Hosa Road Electronic City, Bangalore"
+Bangalore,Budigere,13.142344,77.7339688,ok,"Budigere, Bangalore"
+Bangalore,Hennagara Main Road,12.805552,77.6981769,ok,"Hennagara Main Road, Bangalore"
+Bangalore,Off Cunningham Road,,,not_found,
+Bangalore,Vijaya Bank Layout,12.8822364,77.6138592,ok,"Vijaya Bank Layout, Bangalore"
+Bangalore,Geddalahalli,13.0367681,77.5675668,ok,"Geddalahalli, Bangalore"
+Bangalore,Banashankari Stage III,,,not_found,
+Bangalore,Bellari Road,,,not_found,
+Bangalore,Bhoopasandra,13.0353444,77.58237,ok,"Bhoopasandra, Bangalore"
+Bangalore,Kachanayakanahalli,12.7990299,77.6830517,ok,"Kachanayakanahalli, Bangalore"
+Bangalore,Seegehalli Road,13.0124236,77.7628158,ok,"Seegehalli Road, Bangalore"
+Bangalore,HAL,12.9565103,77.6759082,ok,"HAL, Bangalore"
+Chennai,Perungalathur,12.9052467,80.0883335,ok,"Perungalathur, Chennai"
+Chennai,Madhavaram,13.1413558,80.2325141,ok,"Madhavaram, Chennai"
+Chennai,Karapakkam,12.9177529,80.2306568,ok,"Karapakkam, Chennai"
+Chennai,Thiruvidandhai,,,not_found,
+Chennai,Iyappanthangal,13.0382836,80.1347206,ok,"Iyappanthangal, Chennai"
+Chennai,Mevalurkuppam,13.0280202,80.007207,ok,"Mevalurkuppam, Chennai"
+Chennai,Kolapakkam,13.0129492,80.1568087,ok,"Kolapakkam, Chennai"
+Chennai,Kundrathur,12.9957704,80.0973114,ok,"Kundrathur, Chennai"
+Chennai,Pammal,13.0347902,80.1994677,ok,"Pammal, Chennai"
+Chennai,Puzhal,13.1591141,80.2031147,ok,"Puzhal, Chennai"
+Chennai,Selaiyur,12.9178113,80.1379536,ok,"Selaiyur, Chennai"
+Chennai,Thoraipakkam OMR,12.9055936,80.2277311,ok,"Thoraipakkam OMR, Chennai"
+Chennai,Anna Nagar,13.088249,80.2073398,ok,"Anna Nagar, Chennai"
+Chennai,Mogappair,13.0835142,80.1840779,ok,"Mogappair, Chennai"
+Chennai,Sholinganallur,12.8981423,80.230688,ok,"Sholinganallur, Chennai"
+Chennai,Medavakkam,13.0970581,80.2420752,ok,"Medavakkam, Chennai"
+Chennai,Avadi,13.1190144,80.0935726,ok,"Avadi, Chennai"
+Chennai,Tiruvottiyur,13.1596147,80.2966183,ok,"Tiruvottiyur, Chennai"
+Chennai,Manapakkam,13.0147531,80.1744935,ok,"Manapakkam, Chennai"
+Chennai,Madipakkam,12.9611348,80.2001292,ok,"Madipakkam, Chennai"
+Chennai,Thiruvanmiyur,12.9858948,80.2644215,ok,"Thiruvanmiyur, Chennai"
+Chennai,Ramapuram,13.0314192,80.1789136,ok,"Ramapuram, Chennai"
+Chennai,Saidapet,13.020817,80.2239536,ok,"Saidapet, Chennai"
+Chennai,Poonamallee,13.0417404,80.1006863,ok,"Poonamallee, Chennai"
+Chennai,Pallavaram,12.9849711,80.172463,ok,"Pallavaram, Chennai"
+Chennai,Maraimalai Nagar,12.7958223,80.0269097,ok,"Maraimalai Nagar, Chennai"
+Chennai,Madambakkam,12.9063303,80.1586793,ok,"Madambakkam, Chennai"
+Chennai,Perungudi,12.9710239,80.2418051,ok,"Perungudi, Chennai"
+Chennai,Villivakkam,13.104048,80.209044,ok,"Villivakkam, Chennai"
+Chennai,Adyar,13.00645,80.2577791,ok,"Adyar, Chennai"
+Chennai,Navallur,,,not_found,
+Chennai,Moolacheri,,,not_found,
+Chennai,Chromepet,12.9521897,80.1411677,ok,"Chromepet, Chennai"
+Chennai,Nandambakkam,13.0166484,80.1911885,ok,"Nandambakkam, Chennai"
+Chennai,Kelambakkam,12.819212,80.2305073,ok,"Kelambakkam, Chennai"
+Chennai,Vadapalani,13.0526454,80.2126772,ok,"Vadapalani, Chennai"
+Chennai,Kumananchavadi,13.0423467,80.117528,ok,"Kumananchavadi, Chennai"
+Chennai,Porur,13.032458,80.1582861,ok,"Porur, Chennai"
+Chennai,Periyapanicheri,13.0163165,80.131665,ok,"Periyapanicheri, Chennai"
+Chennai,Manikandan Nagar,12.9066621,80.1523203,ok,"Manikandan Nagar, Chennai"
+Chennai,Kodambakkam,13.049207,80.2242829,ok,"Kodambakkam, Chennai"
+Chennai,Velachery,12.9772611,80.2209183,ok,"Velachery, Chennai"
+Chennai,East Tambaram,12.9265148,80.1314526,ok,"East Tambaram, Chennai"
+Chennai,Gopalapuram,13.0497324,80.2582028,ok,"Gopalapuram, Chennai"
+Chennai,Sunnambu Kolathur S Kolathur,12.9409165,80.2053522,ok,"Sunnambu Kolathur S Kolathur, Chennai"
+Chennai,Perumbakkam,12.9068462,80.1994702,ok,"Perumbakkam, Chennai"
+Chennai,Cholambedu,13.130218,80.125589,ok,"Cholambedu, Chennai"
+Chennai,Urapakkam,12.8636676,80.0721616,ok,"Urapakkam, Chennai"
+Chennai,Raja Annamalai Puram,13.0244783,80.253937,ok,"Raja Annamalai Puram, Chennai"
+Chennai,Besant Nagar,12.9996907,80.2682259,ok,"Besant Nagar, Chennai"
+Chennai,Peerakankaranai,,,not_found,
+Chennai,Nanmangalam,12.9374309,80.1774249,ok,"Nanmangalam, Chennai"
+Chennai,Jamalia,13.1028638,80.2513676,ok,"Jamalia, Chennai"
+Chennai,Guduvancheri,12.8452303,80.0576503,ok,"Guduvancheri, Chennai"
+Chennai,Sembakkam,12.927376,80.1596447,ok,"Sembakkam, Chennai"
+Chennai,Adambakkam,12.9822215,80.209121,ok,"Adambakkam, Chennai"
+Chennai,Nungambakkam,13.0620626,80.240487,ok,"Nungambakkam, Chennai"
+Chennai,T Nagar,13.0385946,80.2335793,ok,"T Nagar, Chennai"
+Chennai,K K Nagar,13.0407966,80.2029798,ok,"K K Nagar, Chennai"
+Chennai,Ambattur,13.1055654,80.1639586,ok,"Ambattur, Chennai"
+Chennai,Valasaravakkam,13.0430231,80.1752124,ok,"Valasaravakkam, Chennai"
+Chennai,Kanathur Reddikuppam,,,not_found,
+Chennai,Mugalivakkam,13.0205798,80.1685163,ok,"Mugalivakkam, Chennai"
+Chennai,Purasaiwakkam,,,not_found,
+Chennai,Maduravoyal,13.0685197,80.2039836,ok,"Maduravoyal, Chennai"
+Chennai,Gowrivakkam,12.9209495,80.1679764,ok,"Gowrivakkam, Chennai"
+Chennai,Mudichur,12.9149849,80.0688419,ok,"Mudichur, Chennai"
+Chennai,West Tambaram,12.9318202,80.0996946,ok,"West Tambaram, Chennai"
+Chennai,Alwarpet,13.0338602,80.2545491,ok,"Alwarpet, Chennai"
+Chennai,Annanagar West,13.0851247,80.2141968,ok,"Annanagar West, Chennai"
+Chennai,Thiruverkadu,13.0983863,80.1349607,ok,"Thiruverkadu, Chennai"
+Chennai,tambaram west,12.9318202,80.0996946,ok,"tambaram west, Chennai"
+Chennai,Guindy,13.0086685,80.2126063,ok,"Guindy, Chennai"
+Chennai,Korattur,13.1115484,80.1846272,ok,"Korattur, Chennai"
+Chennai,Tambaram Sanatoruim,,,not_found,
+Chennai,Irumbuliyur,12.9741294,80.2202971,ok,"Irumbuliyur, Chennai"
+Chennai,Kolathur,13.1236545,80.2128848,ok,"Kolathur, Chennai"
+Chennai,Thirumullaivoyal,13.1327622,80.1315317,ok,"Thirumullaivoyal, Chennai"
+Chennai,Singaperumal Koil,12.7619226,80.0007799,ok,"Singaperumal Koil, Chennai"
+Chennai,Ayapakkam,13.0990884,80.1425236,ok,"Ayapakkam, Chennai"
+Chennai,Perambur,13.1127238,80.2420161,ok,"Perambur, Chennai"
+Chennai,Chetpet,13.0743424,80.242421,ok,"Chetpet, Chennai"
+Chennai,Kilpauk,13.0832149,80.2379864,ok,"Kilpauk, Chennai"
+Chennai,Egmore,13.0728321,80.2576906,ok,"Egmore, Chennai"
+Chennai,Alandur,13.0042558,80.2014525,ok,"Alandur, Chennai"
+Chennai,Kovur,13.0114614,80.1274115,ok,"Kovur, Chennai"
+Chennai,Vandalur,12.8429461,80.15541,ok,"Vandalur, Chennai"
+Chennai,Pozhichalur,12.9905297,80.1440498,ok,"Pozhichalur, Chennai"
+Chennai,Vanagaram,13.0605498,80.1525817,ok,"Vanagaram, Chennai"
+Chennai,Thoraipakkam,12.9501929,80.2407096,ok,"Thoraipakkam, Chennai"
+Chennai,Ullagaram,12.9765868,80.1967196,ok,"Ullagaram, Chennai"
+Chennai,Kovilambakkam,12.9406821,80.179988,ok,"Kovilambakkam, Chennai"
+Chennai,Kattupakkam,13.0420595,80.1251737,ok,"Kattupakkam, Chennai"
+Chennai,Thirumazhisai,13.0540139,80.0607568,ok,"Thirumazhisai, Chennai"
+Chennai,Kattankulathur,,,not_found,
+Chennai,Ayanambakkam,13.0906649,80.1464852,ok,"Ayanambakkam, Chennai"
+Chennai,Sithalapakkam,12.8890267,80.1871994,ok,"Sithalapakkam, Chennai"
+Chennai,Vengaivasal,12.8997307,80.1758197,ok,"Vengaivasal, Chennai"
+Chennai,Kilkattalai,,,not_found,
+Chennai,Annanagar,13.0950055,80.1988058,ok,"Annanagar, Chennai"
+Chennai,Chengalpattu,12.8282729,80.2203926,ok,"Chengalpattu, Chennai"
+Chennai,Pallikaranai,12.9304748,80.2077692,ok,"Pallikaranai, Chennai"
+Chennai,Rajakilpakkam,12.9178445,80.1544267,ok,"Rajakilpakkam, Chennai"
+Chennai,Chitlapakkam,12.9330984,80.1413832,ok,"Chitlapakkam, Chennai"
+Chennai,Palavakkam,12.95999,80.2560268,ok,"Palavakkam, Chennai"
+Chennai,Kotturpuram,13.0193703,80.2435512,ok,"Kotturpuram, Chennai"
+Chennai,Nenmeli,,,not_found,
+Chennai,Ramavaram,,,not_found,
+Chennai,Padi,13.1035851,80.1920425,ok,"Padi, Chennai"
+Chennai,NehruNagar,,,not_found,
+Chennai,Pazavanthangal,,,not_found,
+Chennai,Thatchoor,,,not_found,
+Chennai,Padur,12.819212,80.2305073,ok,"Padur, Chennai"
+Chennai,Iyyappanthangal,,,not_found,
+Chennai,Mambakkam,12.8429461,80.15541,ok,"Mambakkam, Chennai"
+Chennai,Egatoor,12.8330267,80.228884,ok,"Egatoor, Chennai"
+Chennai,Semmancheri,12.8631881,80.2271675,ok,"Semmancheri, Chennai"
+Chennai,Virugambakkam,13.052264,80.1916925,ok,"Virugambakkam, Chennai"
+Chennai,Moolakadai,13.1291684,80.2416991,ok,"Moolakadai, Chennai"
+Chennai,Siruseri,12.8367655,80.2034315,ok,"Siruseri, Chennai"
+Chennai,Velappanchavadi,13.0610323,80.1386139,ok,"Velappanchavadi, Chennai"
+Chennai,Ekkatuthangal,,,not_found,
+Chennai,Royapettah,13.0554718,80.2639706,ok,"Royapettah, Chennai"
+Chennai,Nandanam,13.0317092,80.2411957,ok,"Nandanam, Chennai"
+Chennai,Vellakkal,12.9332524,80.1784371,ok,"Vellakkal, Chennai"
+Chennai,Annamalai Colony,12.9708261,80.1932183,ok,"Annamalai Colony, Chennai"
+Chennai,Thalambur,12.8469006,80.2271771,ok,"Thalambur, Chennai"
+Chennai,Nanganallur,12.9801242,80.184902,ok,"Nanganallur, Chennai"
+Chennai,Chembarambakkam,13.0325619,80.0554253,ok,"Chembarambakkam, Chennai"
+Chennai,Teynampet,13.0443237,80.2498455,ok,"Teynampet, Chennai"
+Chennai,Mannivakkam,12.8911771,80.0635434,ok,"Mannivakkam, Chennai"
+Chennai,Thaiyur,12.777193,80.1992257,ok,"Thaiyur, Chennai"
+Chennai,Injambakkam,12.9189367,80.251295,ok,"Injambakkam, Chennai"
+Chennai,Aminjikarai,13.0721399,80.2205453,ok,"Aminjikarai, Chennai"
+Chennai,CIT Nagar,13.0293843,80.2342825,ok,"CIT Nagar, Chennai"
+Chennai,Koyambedu,13.0715193,80.1998093,ok,"Koyambedu, Chennai"
+Chennai,Kil Ayanambakkam,,,not_found,
+Chennai,Choolaimedu,13.0613332,80.2251691,ok,"Choolaimedu, Chennai"
+Chennai,Thirumudivakkam,12.9648673,80.0815441,ok,"Thirumudivakkam, Chennai"
+Chennai,Kottivakkam,12.9705053,80.2615033,ok,"Kottivakkam, Chennai"
+Chennai,Ponneri,13.2488282,80.3272478,ok,"Ponneri, Chennai"
+Chennai,Mahindra World City,12.7342024,80.0113801,ok,"Mahindra World City, Chennai"
+Chennai,Purasawalkam,13.0893275,80.2550331,ok,"Purasawalkam, Chennai"
+Chennai,Anakaputhur,12.9785248,80.1203451,ok,"Anakaputhur, Chennai"
+Chennai,TNHB,12.887993,80.2342021,ok,"TNHB, Chennai"
+Chennai,Manali,13.1810602,80.2694192,ok,"Manali, Chennai"
+Chennai,Mogappair East,13.0835142,80.1840779,ok,"Mogappair East, Chennai"
+Chennai,Bakthavatchalapuram,,,not_found,
+Chennai,Chikkarayapuram,13.0145621,80.0945056,ok,"Chikkarayapuram, Chennai"
+Chennai,Triplicane,13.0604285,80.2750704,ok,"Triplicane, Chennai"
+Chennai,Tiruporur Near Kelambakkam,,,not_found,
+Chennai,Agaramthen,12.885667,80.1539761,ok,"Agaramthen, Chennai"
+Chennai,Vengambakkam,12.873831,80.1332663,ok,"Vengambakkam, Chennai"
+Chennai,Keelma Nagar,,,not_found,
+Chennai,Gerugambakkam,13.0150473,80.1369819,ok,"Gerugambakkam, Chennai"
+Chennai,Ottiyambakkam,,,not_found,
+Chennai,Vettuvankani,,,not_found,
+Chennai,Ponniammanmedu,13.1343322,80.2282241,ok,"Ponniammanmedu, Chennai"
+Chennai,Ambattur INDUSTRIAL ESTATE,13.0950678,80.1671665,ok,"Ambattur INDUSTRIAL ESTATE, Chennai"
+Chennai,Royapuram,13.1042898,80.2936125,ok,"Royapuram, Chennai"
+Chennai,Shanthi Nagar,12.9340421,80.2129824,ok,"Shanthi Nagar, Chennai"
+Chennai,Serapanacheri,12.8551986,79.9956506,ok,"Serapanacheri, Chennai"
+Chennai,Kuthambakkam,13.0579517,80.0281858,ok,"Kuthambakkam, Chennai"
+Chennai,Anna Nagar East,13.0846503,80.2195323,ok,"Anna Nagar East, Chennai"
+Chennai,Pudupakkam,12.8097819,80.2023055,ok,"Pudupakkam, Chennai"
+Chennai,Thiruneermalai,12.963094,80.1135414,ok,"Thiruneermalai, Chennai"
+Chennai,Mangadu,13.0580877,80.2439658,ok,"Mangadu, Chennai"
+Chennai,Arumbakkam,13.074371,80.2081312,ok,"Arumbakkam, Chennai"
+Chennai,Irandankattalai,,,not_found,
+Chennai,West Mambalam,13.0409414,80.2199669,ok,"West Mambalam, Chennai"
+Chennai,Tondiarpet,13.1275202,80.2819242,ok,"Tondiarpet, Chennai"
+Chennai,Ayanavaram,13.0946157,80.23541,ok,"Ayanavaram, Chennai"
+Chennai,Mappedu,12.8885456,80.1375327,ok,"Mappedu, Chennai"
+Chennai,Abiramapuram,13.0304402,80.2567984,ok,"Abiramapuram, Chennai"
+Chennai,Mylapore,13.0316473,80.2700166,ok,"Mylapore, Chennai"
+Chennai,Shenoy Nagar,13.0789409,80.2251326,ok,"Shenoy Nagar, Chennai"
+Chennai,Ashok Nagar,13.0359275,80.2145697,ok,"Ashok Nagar, Chennai"
+Chennai,Tharapakkam,13.0035434,80.1272505,ok,"Tharapakkam, Chennai"
+Chennai,OMR Road,12.8358863,80.2295898,ok,"OMR Road, Chennai"
+Chennai,GST Road,12.986067,80.1742744,ok,"GST Road, Chennai"
+Chennai,200 Feet Radial Road,,,not_found,
+Chennai,Adhanur,12.8724625,80.0506885,ok,"Adhanur, Chennai"
+Chennai,Egattur,13.1090646,79.8843529,ok,"Egattur, Chennai"
+Chennai,tambaram east,12.9270817,80.1267799,ok,"tambaram east, Chennai"
+Chennai,Pallikaranai VGP Shanti Nagar,,,not_found,
+Delhi NCR,Sector 10 Dwarka,28.5848473,77.0632065,ok,"Sector 10 Dwarka, Delhi"
+Delhi NCR,Uttam Nagar,28.6215226,77.0611064,ok,"Uttam Nagar, Delhi"
+Delhi NCR,Sarita Vihar,28.5334785,77.2935232,ok,"Sarita Vihar, Delhi"
+Delhi NCR,Dwarka Mor,28.61931,77.0332792,ok,"Dwarka Mor, Delhi"
+Delhi NCR,Sector 7 Dwarka,28.6009897,77.0547125,ok,"Sector 7 Dwarka, Delhi"
+Delhi NCR,Sector 6 Dwarka,28.596794,77.0642091,ok,"Sector 6 Dwarka, Delhi"
+Delhi NCR,Sector 5 Dwarka,28.6044932,77.0463825,ok,"Sector 5 Dwarka, Delhi"
+Delhi NCR,Sector 23 Rohini,28.7227607,77.0809395,ok,"Sector 23 Rohini, Delhi"
+Delhi NCR,Mayur Vihar II,28.6185287,77.3026578,ok,"Mayur Vihar II, Delhi"
+Delhi NCR,Sector 24 Rohini,28.7227607,77.0809395,ok,"Sector 24 Rohini, Delhi"
+Delhi NCR,Sector 11 Dwarka,28.5875606,77.0436626,ok,"Sector 11 Dwarka, Delhi"
+Delhi NCR,Sector 23 Dwarka,28.5924998,77.0652003,ok,"Sector 23 Dwarka, Delhi"
+Delhi NCR,Sector 12 Dwarka,28.5974584,77.0423682,ok,"Sector 12 Dwarka, Delhi"
+Delhi NCR,West End,28.5747614,77.1630662,ok,"West End, Delhi"
+Delhi NCR,Sector 9 Rohini,28.7112861,77.1235383,ok,"Sector 9 Rohini, Delhi"
+Delhi NCR,Mundka,28.6824341,77.0305741,ok,"Mundka, Delhi"
+Delhi NCR,Sector 13 Rohini,28.7203758,77.1249896,ok,"Sector 13 Rohini, Delhi"
+Delhi NCR,Jamia Nagar,28.5687308,77.2848272,ok,"Jamia Nagar, Delhi"
+Delhi NCR,Sector 19 Dwarka,28.5649787,77.0510412,ok,"Sector 19 Dwarka, Delhi"
+Delhi NCR,Sector 17 Dwarka,28.5923185,77.0286151,ok,"Sector 17 Dwarka, Delhi"
+Delhi NCR,Bindapur,28.6126708,77.0721766,ok,"Bindapur, Delhi"
+Delhi NCR,Sector-18 Dwarka,28.5872676,77.0370078,ok,"Sector-18 Dwarka, Delhi"
+Delhi NCR,Vasant Kunj,28.5292495,77.1541335,ok,"Vasant Kunj, Delhi"
+Delhi NCR,Shastri Nagar,28.6700885,77.1818589,ok,"Shastri Nagar, Delhi"
+Delhi NCR,Sector-8 Rohini,28.6997763,77.1091863,ok,"Sector-8 Rohini, Delhi"
+Delhi NCR,Sector 9 Dwarka,28.5875606,77.0436626,ok,"Sector 9 Dwarka, Delhi"
+Delhi NCR,Shanti Park Dwarka,,,not_found,
+Delhi NCR,Govindpuri,28.5351561,77.2637936,ok,"Govindpuri, Delhi"
+Delhi NCR,Sector 22 Dwarka,28.5579591,77.0580701,ok,"Sector 22 Dwarka, Delhi"
+Delhi NCR,Matiala,28.609631,77.0467536,ok,"Matiala, Delhi"
+Delhi NCR,Saket,28.521168,77.2022237,ok,"Saket, Delhi"
+Delhi NCR,Mahavir Enclave,28.600032,77.0789777,ok,"Mahavir Enclave, Delhi"
+Delhi NCR,Burari,28.7533603,77.201778,ok,"Burari, Delhi"
+Delhi NCR,Shahdara,28.6734298,77.2898858,ok,"Shahdara, Delhi"
+Delhi NCR,Babarpur,28.6874305,77.2797551,ok,"Babarpur, Delhi"
+Delhi NCR,Khanpur,28.5127982,77.2323949,ok,"Khanpur, Delhi"
+Delhi NCR,Sector 13 Dwarka,28.6058267,77.0363145,ok,"Sector 13 Dwarka, Delhi"
+Delhi NCR,Mansa Ram Park,28.6167988,77.0440934,ok,"Mansa Ram Park, Delhi"
+Delhi NCR,Green Park,28.5564421,77.2038699,ok,"Green Park, Delhi"
+Delhi NCR,Kalkaji,28.5469476,77.258801,ok,"Kalkaji, Delhi"
+Delhi NCR,Sector 4 Dwarka,28.5989304,77.053317,ok,"Sector 4 Dwarka, Delhi"
+Delhi NCR,DLF Phase 5,28.5037407,77.0954113,ok,"DLF Phase 5, Delhi"
+Delhi NCR,Sector 3 Dwarka,28.6059739,77.0479506,ok,"Sector 3 Dwarka, Delhi"
+Delhi NCR,Chittaranjan Park,28.5376883,77.2516536,ok,"Chittaranjan Park, Delhi"
+Delhi NCR,Chattarpur,28.4971399,77.1812506,ok,"Chattarpur, Delhi"
+Delhi NCR,Greater Kailash,28.5419077,77.2384925,ok,"Greater Kailash, Delhi"
+Delhi NCR,Sector-14 Rohini,28.7053414,77.1291095,ok,"Sector-14 Rohini, Delhi"
+Delhi NCR,Paschim Vihar,28.6695782,77.095956,ok,"Paschim Vihar, Delhi"
+Delhi NCR,Pitampura,28.7032676,77.1322497,ok,"Pitampura, Delhi"
+Delhi NCR,Sector 18B Dwarka,28.5872676,77.0370078,ok,"Sector 18B Dwarka, Delhi"
+Delhi NCR,Sector 2 Dwarka,28.5978439,77.0520021,ok,"Sector 2 Dwarka, Delhi"
+Delhi NCR,Jasola,28.5427353,77.2913342,ok,"Jasola, Delhi"
+Delhi NCR,Pochanpur Colony,,,not_found,
+Delhi NCR,Palam,28.5918933,77.0828242,ok,"Palam, Delhi"
+Delhi NCR,Saidabad,,,not_found,
+Delhi NCR,Budh Vihar,28.5512592,77.1709353,ok,"Budh Vihar, Delhi"
+Delhi NCR,Sector 25 Rohini,28.7273157,77.0981584,ok,"Sector 25 Rohini, Delhi"
+Delhi NCR,Sector 18A Dwarka,28.5713646,77.0588753,ok,"Sector 18A Dwarka, Delhi"
+Delhi NCR,Sewak Park,28.6166042,77.0353853,ok,"Sewak Park, Delhi"
+Delhi NCR,Sector 23B Dwarka,28.5713646,77.0588753,ok,"Sector 23B Dwarka, Delhi"
+Delhi NCR,Rohini sector 24,28.7227607,77.0809395,ok,"Rohini sector 24, Delhi"
+Delhi NCR,Sector 28 Rohini,28.7464872,77.0961997,ok,"Sector 28 Rohini, Delhi"
+Delhi NCR,Rohini Sector 9,28.7112861,77.1235383,ok,"Rohini Sector 9, Delhi"
+Delhi NCR,Rohini Extension,28.7053892,77.1307726,ok,"Rohini Extension, Delhi"
+Delhi NCR,nawada,28.6202758,77.0450787,ok,"nawada, Delhi"
+Delhi NCR,Alaknanda,28.5293364,77.2516323,ok,"Alaknanda, Delhi"
+Delhi NCR,Sector 22 Rohini,28.7188422,77.0608429,ok,"Sector 22 Rohini, Delhi"
+Delhi NCR,Lajpat Nagar,28.5660924,77.2432851,ok,"Lajpat Nagar, Delhi"
+Delhi NCR,South Extension 2,28.5102599,77.2010415,ok,"South Extension 2, Delhi"
+Delhi NCR,Sector 16B Dwarka,28.6030005,77.0203476,ok,"Sector 16B Dwarka, Delhi"
+Delhi NCR,Sheikh Sarai,28.5368964,77.2222387,ok,"Sheikh Sarai, Delhi"
+Delhi NCR,Sidhartha Nagar,,,not_found,
+Delhi NCR,Sector-D Vasant Kunj,28.5343676,77.142188,ok,"Sector-D Vasant Kunj, Delhi"
+Delhi NCR,Hauz Khas,28.5498087,77.2077638,ok,"Hauz Khas, Delhi"
+Delhi NCR,Kalkaji Extension,28.5295646,77.2634622,ok,"Kalkaji Extension, Delhi"
+Delhi NCR,Greater kailash 1,28.5534151,77.2381363,ok,"Greater kailash 1, Delhi"
+Delhi NCR,Lajpat Nagar III,28.5678755,77.2404914,ok,"Lajpat Nagar III, Delhi"
+Delhi NCR,Safdarjung Enclave,28.56502,77.1925584,ok,"Safdarjung Enclave, Delhi"
+Delhi NCR,Greater Kailash II,28.5338204,77.242467,ok,"Greater Kailash II, Delhi"
+Delhi NCR,Sainik Farms,28.5067758,77.21857,ok,"Sainik Farms, Delhi"
+Delhi NCR,Sector 20 Rohini,28.7101947,77.0709271,ok,"Sector 20 Rohini, Delhi"
+Delhi NCR,greater kailash Enclave 1,28.5438154,77.2236292,ok,"greater kailash Enclave 1, Delhi"
+Delhi NCR,DLF Farms,28.4823661,77.1724534,ok,"DLF Farms, Delhi"
+Delhi NCR,Mehrauli,28.5218262,77.1783232,ok,"Mehrauli, Delhi"
+Delhi NCR,Mahipalpur,28.544537,77.1279229,ok,"Mahipalpur, Delhi"
+Delhi NCR,mayur vihar phase 1,28.6035543,77.2899208,ok,"mayur vihar phase 1, Delhi"
+Delhi NCR,Sarvodaya Enclave,28.5374084,77.2018601,ok,"Sarvodaya Enclave, Delhi"
+Delhi NCR,Karol Bagh,28.6529982,77.1890227,ok,"Karol Bagh, Delhi"
+Delhi NCR,West Sagarpur,28.605046,77.1006018,ok,"West Sagarpur, Delhi"
+Delhi NCR,Ashok Vihar,28.6885171,77.1739339,ok,"Ashok Vihar, Delhi"
+Delhi NCR,Sector 21 Dwarka,28.5649787,77.0510412,ok,"Sector 21 Dwarka, Delhi"
+Delhi NCR,East of Kailash,28.5570322,77.2446139,ok,"East of Kailash, Delhi"
+Delhi NCR,Khirki Extension,28.5150686,77.2548357,ok,"Khirki Extension, Delhi"
+Delhi NCR,Dashrath Puri,28.60185,77.0823751,ok,"Dashrath Puri, Delhi"
+Delhi NCR,SULTANPUR,28.4991235,77.1613745,ok,"SULTANPUR, Delhi"
+Delhi NCR,Patparganj,28.6115923,77.2905644,ok,"Patparganj, Delhi"
+Delhi NCR,Kaushambi,28.6452857,77.3243429,ok,"Kaushambi, Delhi"
+Delhi NCR,Shakurbasti,28.6807999,77.1273399,ok,"Shakurbasti, Delhi"
+Delhi NCR,Hari Nagar,28.6296489,77.1119344,ok,"Hari Nagar, Delhi"
+Delhi NCR,Siri Fort,28.5521464,77.2246983,ok,"Siri Fort, Delhi"
+Delhi NCR,Katwaria Sarai,28.5418938,77.1862772,ok,"Katwaria Sarai, Delhi"
+Delhi NCR,Mayur Vihar,28.6098555,77.2926318,ok,"Mayur Vihar, Delhi"
+Delhi NCR,Nasirpur,28.6003415,77.0904236,ok,"Nasirpur, Delhi"
+Delhi NCR,Bharat Vihar,28.6085248,77.0286097,ok,"Bharat Vihar, Delhi"
+Delhi NCR,Nanak Heri Village,,,not_found,
+Delhi NCR,Vikas Puri,28.6301441,77.0682683,ok,"Vikas Puri, Delhi"
+Delhi NCR,Madhu Vihar,28.636056,77.3043835,ok,"Madhu Vihar, Delhi"
+Delhi NCR,New Ashok Nagar,28.5890885,77.3015085,ok,"New Ashok Nagar, Delhi"
+Delhi NCR,Naraina,28.6264562,77.1349668,ok,"Naraina, Delhi"
+Delhi NCR,Tagore Garden Extension,28.6518058,77.1150797,ok,"Tagore Garden Extension, Delhi"
+Delhi NCR,New Friends Colony,28.5671008,77.2697643,ok,"New Friends Colony, Delhi"
+Delhi NCR,Sector 14 Rohini,28.7076205,77.1258757,ok,"Sector 14 Rohini, Delhi"
+Delhi NCR,Dabri,28.6100971,77.0888864,ok,"Dabri, Delhi"
+Delhi NCR,R.K. Puram,28.5503805,77.1855231,ok,"R.K. Puram, Delhi"
+Delhi NCR,Vijay Mandal Enclave,28.5411355,77.2048339,ok,"Vijay Mandal Enclave, Delhi"
+Delhi NCR,Sector 8 Dwarka,28.5711087,77.0730945,ok,"Sector 8 Dwarka, Delhi"
+Delhi NCR,Badarpur,28.4932633,77.3030303,ok,"Badarpur, Delhi"
+Delhi NCR,Masjid moth,28.5404531,77.2357522,ok,"Masjid moth, Delhi"
+Delhi NCR,Punjabi Bagh,28.672995,77.1461239,ok,"Punjabi Bagh, Delhi"
+Delhi NCR,Gulmohar Enclave,28.5583071,77.2104353,ok,"Gulmohar Enclave, Delhi"
+Delhi NCR,Jasola Vihar Sector 8 Road,28.5450214,77.2970534,ok,Jasola Vihar Sector 8 Road
+Delhi NCR,Bharthal,28.5437276,77.048947,ok,"Bharthal, Delhi"
+Delhi NCR,Sheikh Sarai Phase2 New Delhi,,,not_found,
+Delhi NCR,Abul Fazal Enclave Jamia Nagar,,,not_found,
+Delhi NCR,Ramesh Nagar,28.6527444,77.1316496,ok,"Ramesh Nagar, Delhi"
+Delhi NCR,Shaheen Bagh Jamia Nagar,28.5533029,77.2929501,ok,"Shaheen Bagh Jamia Nagar, Delhi"
+Delhi NCR,Batla House Jamia Nagar,28.5654288,77.2870651,ok,"Batla House Jamia Nagar, Delhi"
+Delhi NCR,Sector 1A Dwarka,28.577813,77.0582406,ok,"Sector 1A Dwarka, Delhi"
+Delhi NCR,Zakir Nagar,28.5673956,77.2806319,ok,"Zakir Nagar, Delhi"
+Delhi NCR,i p extension patparganj,,,not_found,
+Delhi NCR,Neb Sarai,28.5055007,77.2014964,ok,"Neb Sarai, Delhi"
+Delhi NCR,Jogabai Extension New Delhi,,,not_found,
+Delhi NCR,Jor bagh,28.5865094,77.2125273,ok,"Jor bagh, Delhi"
+Delhi NCR,Delhi,28.6664535,77.2169781,ok,"Delhi, Delhi"
+Delhi NCR,dwarka sector 12,28.5922362,77.0407315,ok,"dwarka sector 12, Delhi"
+Delhi NCR,Moti Nagar,28.657859,77.1424288,ok,"Moti Nagar, Delhi"
+Delhi NCR,Press Enclave,28.6371819,77.0441521,ok,"Press Enclave, Delhi"
+Delhi NCR,Kailash Colony,28.5553298,77.2419637,ok,"Kailash Colony, Delhi"
+Delhi NCR,Karampura,28.6646486,77.1472319,ok,"Karampura, Delhi"
+Delhi NCR,Civil Lines,28.6806862,77.2225999,ok,"Civil Lines, Delhi"
+Delhi NCR,Khanpur Deoli,,,not_found,
+Delhi NCR,Naraina Vihar,28.6243852,77.1364438,ok,"Naraina Vihar, Delhi"
+Delhi NCR,Block GH5,,,not_found,
+Delhi NCR,West Punjabi Bagh,28.6722712,77.1507041,ok,"West Punjabi Bagh, Delhi"
+Delhi NCR,3 Dwarka Sector 9 Road,28.6060589,77.0417202,ok,3 Dwarka Sector 9 Road
+Delhi NCR,Dwarka 11 Sector,28.6043592,77.0517999,ok,"Dwarka 11 Sector, Delhi"
+Delhi NCR,Block UU Uttari Pitampura,,,not_found,
+Delhi NCR,Siddharth Enclave,28.5741176,77.2598593,ok,"Siddharth Enclave, Delhi"
+Delhi NCR,Lalita Park,28.6321536,77.2716477,ok,"Lalita Park, Delhi"
+Delhi NCR,Mathura Road Sarita Vihar,28.5286303,77.288359,ok,Mathura Road Sarita Vihar
+Delhi NCR,Azad Apartments,28.6334829,77.3114935,ok,"Azad Apartments, Delhi"
+Delhi NCR,Sadulajab,,,not_found,
+Delhi NCR,Rajouri Garden,28.6490563,77.1227198,ok,"Rajouri Garden, Delhi"
+Delhi NCR,Sector 1 Dwarka,28.5968507,77.0735024,ok,"Sector 1 Dwarka, Delhi"
+Delhi NCR,Vasant Kunj Marg,28.5253171,77.1585248,ok,"Vasant Kunj Marg, Delhi"
+Delhi NCR,Munirka,28.554886,77.1710841,ok,"Munirka, Delhi"
+Delhi NCR,Paryavaran Complex,28.5152395,77.1980041,ok,"Paryavaran Complex, Delhi"
+Delhi NCR,Meera Bagh,28.658844,77.0908475,ok,"Meera Bagh, Delhi"
+Delhi NCR,Kundli,28.8696747,77.1198167,ok,Kundli
+Delhi NCR,Hauz Khas Enclave,28.548804,77.2012358,ok,"Hauz Khas Enclave, Delhi"
+Delhi NCR,dwarka sector 13,28.597009,77.0335407,ok,"dwarka sector 13, Delhi"
+Delhi NCR,Rohini sector 16,28.7367064,77.1092625,ok,"Rohini sector 16, Delhi"
+Delhi NCR,Som Vihar,28.5710412,77.174149,ok,"Som Vihar, Delhi"
+Delhi NCR,Mayur Vihar Phase 2,28.6185752,77.3013137,ok,"Mayur Vihar Phase 2, Delhi"
+Delhi NCR,Block SD Delhi,,,not_found,
+Delhi NCR,Model Town,28.707334,77.1885231,ok,"Model Town, Delhi"
+Delhi NCR,Duggal Colony,,,not_found,
+Delhi NCR,Shivalik,28.5353753,77.2081104,ok,"Shivalik, Delhi"
+Delhi NCR,Faridabad Gurgaon Road,28.4221059,77.1496494,ok,Faridabad Gurgaon Road
+Delhi NCR,86 Sector 21 Road,28.3967656,76.9389841,ok,86 Sector 21 Road
+Delhi NCR,1 Lane Johri Farm,,,not_found,
+Delhi NCR,Bamnoli Sector 28 Dwarka,28.5441341,77.0315979,ok,"Bamnoli Sector 28 Dwarka, Delhi"
+Delhi NCR,Sector24,,,not_found,
+Delhi NCR,IP Extension,28.6319012,77.3107328,ok,"IP Extension, Delhi"
+Delhi NCR,Anand Lok,28.5572924,77.2191223,ok,"Anand Lok, Delhi"
+Delhi NCR,Devli,28.5035975,77.2316751,ok,"Devli, Delhi"
+Delhi NCR,Inderpuri,28.6286841,77.1470979,ok,"Inderpuri, Delhi"
+Delhi NCR,MBS Nagar Block WZ,,,not_found,
+Delhi NCR,Block A,28.6079366,77.293898,ok,"Block A, Delhi"
+Delhi NCR,New Ashok Nagar Block E,,,not_found,
+Delhi NCR,Pocket 12,28.526557,77.2641691,ok,"Pocket 12, Delhi"
+Delhi NCR,Alaknanda Gangotri Enclave,,,not_found,
+Delhi NCR,Sector 19B,28.5694825,77.0412994,ok,"Sector 19B, Delhi"
+Delhi NCR,Roop Nagar,28.6852212,77.2007247,ok,"Roop Nagar, Delhi"
+Delhi NCR,Kamla Nagar,28.6806752,77.2039504,ok,"Kamla Nagar, Delhi"
+Delhi NCR,param puri,28.6098608,77.2944391,ok,"param puri, Delhi"
+Delhi NCR,Om Nagar,28.4466681,77.0289079,ok,"Om Nagar, Delhi"
+Delhi NCR,Delhi Meerut Expressway,28.604919,77.2713797,ok,"Delhi Meerut Expressway, Delhi"
+Delhi NCR,Road Number 1,28.5467178,77.1270831,ok,"Road Number 1, Delhi"
+Delhi NCR,Pitampura Vaishali,,,not_found,
+Delhi NCR,KMP Expressway,28.5118716,77.3133937,ok,"KMP Expressway, Delhi"
+Delhi NCR,Pratap Nagar,28.6667177,77.1988974,ok,"Pratap Nagar, Delhi"
+Delhi NCR,Pratap Vihar,28.6531569,77.4082657,ok,"Pratap Vihar, Delhi"
+Delhi NCR,Chhatarpur Extension,28.4950324,77.1853332,ok,"Chhatarpur Extension, Delhi"
+Delhi NCR,Block H,28.7249193,77.1729025,ok,"Block H, Delhi"
+Delhi NCR,Block C,28.6250663,77.147583,ok,"Block C, Delhi"
+Delhi NCR,vikaspuri,28.638643,77.0731382,ok,"vikaspuri, Delhi"
+Delhi NCR,Block C4H,,,not_found,
+Delhi NCR,Block D,28.6211901,77.2434602,ok,"Block D, Delhi"
+Delhi NCR,Rana Pratap Bagh,28.6867059,77.1907813,ok,"Rana Pratap Bagh, Delhi"
+Delhi NCR,Malka Ganj,28.6764176,77.2089386,ok,"Malka Ganj, Delhi"
+Delhi NCR,Shakti Nagar,28.6793047,77.19448,ok,"Shakti Nagar, Delhi"
+Delhi NCR,Azadpur,28.7070448,77.1803722,ok,"Azadpur, Delhi"
+Delhi NCR,Panchsheel Enclave,28.5440522,77.2291407,ok,"Panchsheel Enclave, Delhi"
+Delhi NCR,Janakpuri,28.6219272,77.0874757,ok,"Janakpuri, Delhi"
+Delhi NCR,Geetanjali Enclave,28.5299358,77.2022965,ok,"Geetanjali Enclave, Delhi"
+Delhi NCR,Kalkaji Govindpuri,28.5438807,77.2511713,ok,"Kalkaji Govindpuri, Delhi"
+Delhi NCR,Ali Gaon,,,not_found,
+Delhi NCR,Noida,28.5750659,77.3124921,ok,"Noida, Delhi"
+Delhi NCR,Mall Road,28.5429162,77.2954324,ok,"Mall Road, Delhi"
+Delhi NCR,North Campus,28.689099,77.2134707,ok,"North Campus, Delhi"
+Delhi NCR,Block F,28.5104877,77.335753,ok,"Block F, Delhi"
+Delhi NCR,Shalimar Bagh,28.7019574,77.1654317,ok,"Shalimar Bagh, Delhi"
+Delhi NCR,DLF Golf Course,28.4557466,77.1064534,ok,DLF Golf Course
+Delhi NCR,Park End,28.6433237,77.2966815,ok,"Park End, Delhi"
+Delhi NCR,South Delhi,28.4992605,77.1743624,ok,"South Delhi, Delhi"
+Delhi NCR,Sahibabad,28.6666319,77.3662305,ok,"Sahibabad, Delhi"
+Delhi NCR,F Block,28.6314058,77.2205821,ok,"F Block, Delhi"
+Delhi NCR,Block 18,28.5866953,77.2242755,ok,"Block 18, Delhi"
+Delhi NCR,Sector-7 Rohini,28.7023192,77.1168821,ok,"Sector-7 Rohini, Delhi"
+Delhi NCR,10 Sector Dwarka,28.577813,77.0582406,ok,"10 Sector Dwarka, Delhi"
+Delhi NCR,Sector 6 Rohini,28.7037242,77.1025419,ok,"Sector 6 Rohini, Delhi"
+Delhi NCR,Dwarka More,28.5927817,77.0795025,ok,"Dwarka More, Delhi"
+Delhi NCR,Dwarka Sector3,,,not_found,
+Delhi NCR,Prithviraj Road,28.600628,77.2215229,ok,"Prithviraj Road, Delhi"
+Delhi NCR,Sector 23,28.5619923,77.0491008,ok,"Sector 23, Delhi"
+Delhi NCR,Vasundhara Enclave,28.6017308,77.3211059,ok,"Vasundhara Enclave, Delhi"
+Delhi NCR,Om Enclave Mithapur Extension,,,not_found,
+Delhi NCR,West Enclave,28.6917212,77.101103,ok,"West Enclave, Delhi"
+Delhi NCR,Khari Baoli Road,28.6571368,77.2209876,ok,"Khari Baoli Road, Delhi"
+Delhi NCR,Chhattarpur Enclave Phase1,,,not_found,
+Delhi NCR,Rama Park,28.664739,77.1959169,ok,"Rama Park, Delhi"
+Delhi NCR,Mayur Vihar 2 Phase,28.61785,77.2934125,ok,"Mayur Vihar 2 Phase, Delhi"
+Delhi NCR,Sector 15 Rohini,28.7367974,77.1291872,ok,"Sector 15 Rohini, Delhi"
+Delhi NCR,92 Sector 22 Road,28.5038421,77.0622796,ok,92 Sector 22 Road
+Delhi NCR,Sector 10,28.5843113,77.0576933,ok,"Sector 10, Delhi"
+Delhi NCR,Sector 4 Rohini,28.7037242,77.1025419,ok,"Sector 4 Rohini, Delhi"
+Delhi NCR,Dwarka New Delhi 110075,28.5649787,77.0510412,ok,"Dwarka New Delhi 110075, Delhi"
+Delhi NCR,Sunder Nagar,28.6016454,77.2421181,ok,"Sunder Nagar, Delhi"
+Delhi NCR,CVD Line,,,not_found,
+Delhi NCR,Vijay Nagar,28.6313702,77.0471177,ok,"Vijay Nagar, Delhi"
+Delhi NCR,Malviya Nagar,28.5339201,77.2124474,ok,"Malviya Nagar, Delhi"
+Delhi NCR,Molar band Extension,,,not_found,
+Delhi NCR,Gurgaon Delhi Expressway,28.4833365,76.987213,ok,"Gurgaon Delhi Expressway, Delhi"
+Delhi NCR,Okhla Village,28.5636616,77.2890546,ok,"Okhla Village, Delhi"
+Delhi NCR,Mayur Vihar III,28.6095227,77.338258,ok,"Mayur Vihar III, Delhi"
+Delhi NCR,Vasant Vihar,28.557827,77.1611168,ok,"Vasant Vihar, Delhi"
+Delhi NCR,joshi road,28.6520008,77.199517,ok,"joshi road, Delhi"
+Delhi NCR,Krishna Nagar,28.6578127,77.2901199,ok,"Krishna Nagar, Delhi"
+Delhi NCR,Sector 62,28.632691,77.3843091,ok,"Sector 62, Delhi"
+Delhi NCR,Faridabad Road,28.4353758,77.3092694,ok,"Faridabad Road, Delhi"
+Delhi NCR,Aurungzeb Road,,,not_found,
+Delhi NCR,Okhla,28.5636616,77.2890546,ok,"Okhla, Delhi"
+Delhi NCR,Mandi House,28.6255149,77.2341926,ok,"Mandi House, Delhi"
+Delhi NCR,Sector 37 Rohini,28.7548507,77.0560234,ok,"Sector 37 Rohini, Delhi"
+Delhi NCR,Vishal Enclave,28.6488744,77.118899,ok,"Vishal Enclave, Delhi"
+Delhi NCR,Sector 112,28.4833365,76.987213,ok,"Sector 112, Delhi"
+Delhi NCR,85 Sector 22 Road,28.5038421,77.0622796,ok,85 Sector 22 Road
+Delhi NCR,Sushant Lok Phase 1 Barakhamba,,,not_found,
+Delhi NCR,Sector 21 Dwarka New Delhi,28.5649787,77.0510412,ok,"Sector 21 Dwarka New Delhi, Delhi"
+Delhi NCR,Chanakya Puri,28.6108852,77.0756204,ok,Chanakya Puri
+Delhi NCR,Mathura Road,28.5494146,77.2753316,ok,"Mathura Road, Delhi"
+Delhi NCR,Sector 108,28.736094,77.1105858,ok,"Sector 108, Delhi"
+Delhi NCR,75 Sector 22 Road,28.5038421,77.0622796,ok,75 Sector 22 Road
+Delhi NCR,75 Noida Road,28.6135258,77.3222866,ok,"75 Noida Road, Delhi"
+Delhi NCR,Vaishali,28.6407652,77.0676646,ok,"Vaishali, Delhi"
+Delhi NCR,Pratap Khand,,,not_found,
+Delhi NCR,Sangam Vihar,28.5057128,77.2484672,ok,"Sangam Vihar, Delhi"
+Delhi NCR,47 Sector 22 Road,28.5038421,77.0622796,ok,47 Sector 22 Road
+Delhi NCR,Munirka Vihar,28.5594178,77.170883,ok,"Munirka Vihar, Delhi"
+Delhi NCR,Ghitorni,28.4931214,77.1424868,ok,"Ghitorni, Delhi"
+Delhi NCR,Sector 4,28.601669,77.0489574,ok,"Sector 4, Delhi"
+Delhi NCR,Sector 53,28.736175,77.1100786,ok,"Sector 53, Delhi"
+Delhi NCR,Shankar Vihar,28.5574387,77.1396655,ok,"Shankar Vihar, Delhi"
+Delhi NCR,Krishna Park Jawahar Park,,,not_found,
+Delhi NCR,Nanak Pura,28.8320449,77.5687686,ok,Nanak Pura
+Delhi NCR,Green Park Extension,28.5607037,77.2036565,ok,"Green Park Extension, Delhi"
+Delhi NCR,Noida Road,28.6141039,77.3214335,ok,"Noida Road, Delhi"
+Delhi NCR,48 Sector 22 Road,28.5038421,77.0622796,ok,48 Sector 22 Road
+Delhi NCR,Sector 33 Rohini,28.7283219,77.0678597,ok,"Sector 33 Rohini, Delhi"
+Delhi NCR,Munirka Marg,28.5581027,77.1616588,ok,"Munirka Marg, Delhi"
+Delhi NCR,Pocket3 Sector24,,,not_found,
+Delhi NCR,Panchsheel Park,28.5423747,77.2210916,ok,"Panchsheel Park, Delhi"
+Delhi NCR,Shakti Vihar School Road,,,not_found,
+Delhi NCR,Residential FlatVasant Vihar,,,not_found,
+Delhi NCR,79 Sector 23 Road,28.721267,77.0787078,ok,"79 Sector 23 Road, Delhi"
+Delhi NCR,Kundli Manesar Palwal Expressway,,,not_found,
+Delhi NCR,Phase 2 Chattarpur Enclave,28.5006921,77.192383,ok,"Phase 2 Chattarpur Enclave, Delhi"
+Delhi NCR,Om Vihar,28.6194334,77.0515098,ok,"Om Vihar, Delhi"
+Delhi NCR,Anarkali Colony,,,not_found,
+Delhi NCR,Nawada Extension,28.628564,77.027228,ok,Nawada Extension
+Delhi NCR,Lajpat Nagar IV,28.561184,77.2398036,ok,"Lajpat Nagar IV, Delhi"
+Delhi NCR,New Manglapuri,28.5013616,77.1665008,ok,"New Manglapuri, Delhi"
+Delhi NCR,MG Road Ghitorni,28.4962154,77.1540386,ok,MG Road Ghitorni
+Delhi NCR,Tigri,28.5117193,77.240937,ok,"Tigri, Delhi"
+Delhi NCR,Dharampura,28.6086643,76.990166,ok,"Dharampura, Delhi"
+Delhi NCR,Ansal Satbari,,,not_found,
+Delhi NCR,78 Sector 6 Road,28.5934701,77.0651812,ok,"78 Sector 6 Road, Delhi"
+Delhi NCR,Sector C Vasant Kunj,28.5104442,77.1703286,ok,"Sector C Vasant Kunj, Delhi"
+Delhi NCR,CD Block Dakshini Pitampura,,,not_found,
+Delhi NCR,59 Sector 22 Road,28.5038421,77.0622796,ok,59 Sector 22 Road
+Delhi NCR,KarKardooma,28.6493108,77.2962918,ok,"KarKardooma, Delhi"
+Delhi NCR,Nirman Vihar,28.6364592,77.2868145,ok,"Nirman Vihar, Delhi"
+Delhi NCR,Preet Vihar,28.6414409,77.2952594,ok,"Preet Vihar, Delhi"
+Delhi NCR,Gagan Vihar,28.6454552,77.2939962,ok,"Gagan Vihar, Delhi"
+Delhi NCR,Anand Niketan,28.5785457,77.1638649,ok,"Anand Niketan, Delhi"
+Delhi NCR,Pushpanjali Enclave,28.6541826,77.3079346,ok,"Pushpanjali Enclave, Delhi"
+Delhi NCR,Sector 14 Dwarka,28.6041966,77.029238,ok,"Sector 14 Dwarka, Delhi"
+Delhi NCR,Block Wb Ganesh Nagar II,,,not_found,
+Delhi NCR,Block E,28.703757,77.2940168,ok,"Block E, Delhi"
+Delhi NCR,72 Sector 23 Road,28.721267,77.0787078,ok,"72 Sector 23 Road, Delhi"
+Delhi NCR,Aurobindo Marg,28.5724391,77.2093535,ok,"Aurobindo Marg, Delhi"
+Delhi NCR,Kirti Nagar,28.655746,77.1506635,ok,"Kirti Nagar, Delhi"
+Delhi NCR,Rajpur Road,28.6781965,77.2178734,ok,"Rajpur Road, Delhi"
+Delhi NCR,Residential FlatShakurbasti,,,not_found,
+Delhi NCR,Residential FlatRajouri Garden,,,not_found,
+Delhi NCR,77 Sector 6 Road,28.5935305,77.0652385,ok,"77 Sector 6 Road, Delhi"
+Delhi NCR,82 Sector 22 Road,28.5038421,77.0622796,ok,82 Sector 22 Road
+Delhi NCR,Dwarka Road,28.5954011,77.0738061,ok,"Dwarka Road, Delhi"
+Delhi NCR,South Anarkali Delhi,,,not_found,
+Delhi NCR,South Extension Part 1,28.5681089,77.2221923,ok,"South Extension Part 1, Delhi"
+Delhi NCR,Defence Colony,28.5713575,77.2330402,ok,"Defence Colony, Delhi"
+Delhi NCR,Ashram New,28.6392436,77.2085787,ok,"Ashram New, Delhi"
+Delhi NCR,Mansarovar garden,28.6432658,77.1322572,ok,"Mansarovar garden, Delhi"
+Delhi NCR,Golf Links,28.5959698,77.2311628,ok,"Golf Links, Delhi"
+Delhi NCR,Connaught Place,28.6317695,77.2193804,ok,"Connaught Place, Delhi"
+Delhi NCR,Westend,28.7106328,77.1028595,ok,"Westend, Delhi"
+Delhi NCR,Raju Parak Extension,,,not_found,
+Delhi NCR,Sector 26 Dwarka,28.5447896,77.051083,ok,"Sector 26 Dwarka, Delhi"
+Delhi NCR,Swasthya Vihar,28.6403307,77.288905,ok,"Swasthya Vihar, Delhi"
+Delhi NCR,Anand Vihar,28.6468336,77.3158749,ok,"Anand Vihar, Delhi"
+Delhi NCR,Pontoon Bridge,,,not_found,
+Delhi NCR,Hastsal,28.6359648,77.0487636,ok,"Hastsal, Delhi"
+Delhi NCR,Sector 8 Dwarka Block B,,,not_found,
+Delhi NCR,Transit Camp,28.6099979,77.0237515,ok,"Transit Camp, Delhi"
+Delhi NCR,Residential FlatSeelamPur,,,not_found,
+Delhi NCR,Rajpur,28.6857106,77.2197481,ok,"Rajpur, Delhi"
+Delhi NCR,Meenakshi Garden,28.6392363,77.1048444,ok,"Meenakshi Garden, Delhi"
+Delhi NCR,Dwarka sec 6,28.596794,77.0642091,ok,"Dwarka sec 6, Delhi"
+Hyderabad,Nizampet,17.498552,78.3796744,ok,"Nizampet, Hyderabad"
+Hyderabad,Hitech City,17.469728,78.3852406,ok,"Hitech City, Hyderabad"
+Hyderabad,Manikonda,17.3999951,78.3861689,ok,"Manikonda, Hyderabad"
+Hyderabad,Alwal,17.5022292,78.5088584,ok,"Alwal, Hyderabad"
+Hyderabad,Kukatpally,17.4930841,78.4054408,ok,"Kukatpally, Hyderabad"
+Hyderabad,Gachibowli,17.4436222,78.3519638,ok,"Gachibowli, Hyderabad"
+Hyderabad,Tellapur,17.4503205,78.3009176,ok,"Tellapur, Hyderabad"
+Hyderabad,Kokapet,17.3996472,78.351242,ok,"Kokapet, Hyderabad"
+Hyderabad,Hyder Nagar,17.5014133,78.3842003,ok,"Hyder Nagar, Hyderabad"
+Hyderabad,Mehdipatnam,17.3942627,78.4342514,ok,"Mehdipatnam, Hyderabad"
+Hyderabad,Narsingi,17.3967169,78.3717233,ok,"Narsingi, Hyderabad"
+Hyderabad,Khajaguda Nanakramguda Road,17.4225437,78.3820372,ok,"Khajaguda Nanakramguda Road, Hyderabad"
+Hyderabad,Madhapur,17.4408924,78.3916304,ok,"Madhapur, Hyderabad"
+Hyderabad,Puppalaguda,17.3999951,78.3861689,ok,"Puppalaguda, Hyderabad"
+Hyderabad,Begumpet,17.446195,78.463016,ok,"Begumpet, Hyderabad"
+Hyderabad,Banjara Hills,17.4177464,78.4399014,ok,"Banjara Hills, Hyderabad"
+Hyderabad,AS Rao Nagar,17.4798689,78.5509653,ok,"AS Rao Nagar, Hyderabad"
+Hyderabad,Pragathi Nagar Kukatpally,17.4914595,78.4083792,ok,"Pragathi Nagar Kukatpally, Hyderabad"
+Hyderabad,Miyapur,17.4981608,78.3567628,ok,"Miyapur, Hyderabad"
+Hyderabad,Mallampet,17.5574261,78.36328,ok,Mallampet
+Hyderabad,Nanakramguda,17.4217796,78.3379784,ok,"Nanakramguda, Hyderabad"
+Hyderabad,Attapur,17.3672244,78.4307278,ok,"Attapur, Hyderabad"
+Hyderabad,West Marredpally,17.45121,78.5020964,ok,"West Marredpally, Hyderabad"
+Hyderabad,Kompally,17.5354868,78.5096979,ok,"Kompally, Hyderabad"
+Hyderabad,Sri Nagar Colony,17.3768805,78.5117854,ok,"Sri Nagar Colony, Hyderabad"
+Hyderabad,Hakimpet,17.4098051,78.4050926,ok,"Hakimpet, Hyderabad"
+Hyderabad,Pocharam,17.1766905,78.6024034,ok,Pocharam
+Hyderabad,Nagole,17.3775306,78.5601231,ok,"Nagole, Hyderabad"
+Hyderabad,LB Nagar,17.3501617,78.5510938,ok,"LB Nagar, Hyderabad"
+Hyderabad,Meerpet,17.4546432,78.5715499,ok,"Meerpet, Hyderabad"
+Hyderabad,Kachiguda,17.3900402,78.4946205,ok,"Kachiguda, Hyderabad"
+Hyderabad,Masab Tank,17.4029622,78.450754,ok,"Masab Tank, Hyderabad"
+Hyderabad,Kondapur,17.4587912,78.3730556,ok,"Kondapur, Hyderabad"
+Hyderabad,Saroornagar,17.3611655,78.5387443,ok,"Saroornagar, Hyderabad"
+Hyderabad,Uppal Kalan,,,not_found,
+Hyderabad,Mallapur,17.4405369,78.5788551,ok,"Mallapur, Hyderabad"
+Hyderabad,Rajendra Nagar,17.3200305,78.4020096,ok,"Rajendra Nagar, Hyderabad"
+Hyderabad,Beeramguda,17.5091218,78.3004614,ok,"Beeramguda, Hyderabad"
+Hyderabad,Moosapet,17.4685307,78.4206695,ok,"Moosapet, Hyderabad"
+Hyderabad,Bachupally,17.536648,78.3644736,ok,"Bachupally, Hyderabad"
+Hyderabad,Toli Chowki,17.4090636,78.3999909,ok,"Toli Chowki, Hyderabad"
+Hyderabad,Lakdikapul,17.4042073,78.4644003,ok,"Lakdikapul, Hyderabad"
+Hyderabad,Tarnaka,17.4285479,78.5379433,ok,"Tarnaka, Hyderabad"
+Hyderabad,Kistareddypet,17.5126101,78.3020503,ok,"Kistareddypet, Hyderabad"
+Hyderabad,Hafeezpet,17.4834409,78.3611316,ok,"Hafeezpet, Hyderabad"
+Hyderabad,Shaikpet,17.4057955,78.4006536,ok,"Shaikpet, Hyderabad"
+Hyderabad,Amberpet,17.3861776,78.5114709,ok,"Amberpet, Hyderabad"
+Hyderabad,Kapra,17.4846356,78.5610095,ok,"Kapra, Hyderabad"
+Hyderabad,Trimalgherry,,,not_found,
+Hyderabad,Habsiguda,17.4154761,78.5426918,ok,"Habsiguda, Hyderabad"
+Hyderabad,Sanath Nagar,17.4522594,78.4446705,ok,"Sanath Nagar, Hyderabad"
+Hyderabad,Darga Khaliz Khan,,,not_found,
+Hyderabad,Kothaguda,17.458705,78.3638803,ok,"Kothaguda, Hyderabad"
+Hyderabad,Balanagar,17.4768224,78.4219645,ok,"Balanagar, Hyderabad"
+Hyderabad,Jubilee Hills,17.4308362,78.4102882,ok,"Jubilee Hills, Hyderabad"
+Hyderabad,raidurgam,17.4233422,78.380577,ok,"raidurgam, Hyderabad"
+Hyderabad,Murad Nagar,17.3486115,78.475765,ok,"Murad Nagar, Hyderabad"
+Hyderabad,Chandanagar,17.4872976,78.3322142,ok,"Chandanagar, Hyderabad"
+Hyderabad,East Marredpally,17.4469418,78.5107535,ok,"East Marredpally, Hyderabad"
+Hyderabad,Aminpur,,,not_found,
+Hyderabad,Gajularamaram,17.5271759,78.4200077,ok,"Gajularamaram, Hyderabad"
+Hyderabad,Serilingampally,17.4667166,78.340421,ok,"Serilingampally, Hyderabad"
+Hyderabad,Malkajgiri,17.4511764,78.5368997,ok,"Malkajgiri, Hyderabad"
+Hyderabad,Mettuguda,17.4355036,78.5195573,ok,"Mettuguda, Hyderabad"
+Hyderabad,Venkat Nagar Colony,17.4906044,78.4158051,ok,"Venkat Nagar Colony, Hyderabad"
+Hyderabad,Kondakal,17.461252,78.1989617,ok,Kondakal
+Hyderabad,Gopanpally,17.4447568,78.3084572,ok,"Gopanpally, Hyderabad"
+Hyderabad,Somajiguda,17.4255053,78.4585197,ok,"Somajiguda, Hyderabad"
+Hyderabad,Nallagandla Gachibowli,17.478913,78.3102125,ok,"Nallagandla Gachibowli, Hyderabad"
+Hyderabad,Krishna Reddy Pet,17.5459252,78.2969862,ok,Krishna Reddy Pet
+Hyderabad,Bolarum,17.529823,78.5155062,ok,"Bolarum, Hyderabad"
+Hyderabad,Zamistanpur,17.41526,78.5014979,ok,"Zamistanpur, Hyderabad"
+Hyderabad,Madhura Nagar,17.4386754,78.4390961,ok,"Madhura Nagar, Hyderabad"
+Hyderabad,Ghansi Bazaar,17.3636816,78.4652776,ok,"Ghansi Bazaar, Hyderabad"
+Hyderabad,Chintalakunta,,,not_found,
+Hyderabad,Chinthal Basthi,17.4922787,78.4582078,ok,"Chinthal Basthi, Hyderabad"
+Hyderabad,Nallakunta,17.3975005,78.50557,ok,"Nallakunta, Hyderabad"
+Hyderabad,Bowenpally,17.463161,78.4725389,ok,"Bowenpally, Hyderabad"
+Hyderabad,Bandlaguda Jagir,17.3728977,78.4056012,ok,"Bandlaguda Jagir, Hyderabad"
+Hyderabad,Boduppal,17.403344,78.5840471,ok,"Boduppal, Hyderabad"
+Hyderabad,Neknampur,17.3967301,78.3717278,ok,"Neknampur, Hyderabad"
+Hyderabad,Appa Junction Peerancheru,,,not_found,
+Hyderabad,Ambedkar Nagar,17.5146693,78.5003824,ok,"Ambedkar Nagar, Hyderabad"
+Hyderabad,Vanasthalipuram,17.3303179,78.568278,ok,"Vanasthalipuram, Hyderabad"
+Hyderabad,Moula Ali,17.46171,78.5571396,ok,"Moula Ali, Hyderabad"
+Hyderabad,Gandipet,17.3417371,78.3682318,ok,"Gandipet, Hyderabad"
+Hyderabad,Nacharam,17.4284936,78.5528098,ok,"Nacharam, Hyderabad"
+Hyderabad,Appa Junction,,,not_found,
+Hyderabad,Qutub Shahi Tombs,17.3956054,78.396923,ok,"Qutub Shahi Tombs, Hyderabad"
+Hyderabad,Abids,17.3894783,78.477182,ok,"Abids, Hyderabad"
+Hyderabad,Dilsukh Nagar,17.3688679,78.5256198,ok,"Dilsukh Nagar, Hyderabad"
+Hyderabad,Quthbullapur,17.4966655,78.4606445,ok,"Quthbullapur, Hyderabad"
+Hyderabad,Sainikpuri,17.4892154,78.5424889,ok,"Sainikpuri, Hyderabad"
+Hyderabad,KTR Colony,17.4187817,78.4305909,ok,"KTR Colony, Hyderabad"
+Hyderabad,Bollaram,17.4971794,78.3617266,ok,"Bollaram, Hyderabad"
+Hyderabad,Karmanghat,17.3410061,78.5329747,ok,"Karmanghat, Hyderabad"
+Hyderabad,Gajulramaram Kukatpally,,,not_found,
+Hyderabad,Uppal,17.4025091,78.5612562,ok,"Uppal, Hyderabad"
+Hyderabad,Cherlapalli,17.4590351,78.6043469,ok,"Cherlapalli, Hyderabad"
+Hyderabad,Himayat Nagar,17.4039678,78.483456,ok,"Himayat Nagar, Hyderabad"
+Hyderabad,Rhoda Mistri Nagar,,,not_found,
+Hyderabad,Chintalmet,17.3498405,78.4218874,ok,"Chintalmet, Hyderabad"
+Hyderabad,Hitex Road,17.4642816,78.3757421,ok,"Hitex Road, Hyderabad"
+Hyderabad,ECIL,17.4734553,78.5708992,ok,"ECIL, Hyderabad"
+Hyderabad,Boiguda,17.4286363,78.4969962,ok,"Boiguda, Hyderabad"
+Hyderabad,ECIL Main Road,17.4699519,78.5729058,ok,"ECIL Main Road, Hyderabad"
+Hyderabad,ECIL Cross Road,,,not_found,
+Hyderabad,Rajbhavan Road Somajiguda,,,not_found,
+Hyderabad,Ramachandra Puram,,,not_found,
+Hyderabad,TellapurOsman Nagar Road,,,not_found,
+Hyderabad,Mansoorabad,17.3541765,78.5652906,ok,"Mansoorabad, Hyderabad"
+Hyderabad,KRCR Colony Road,,,not_found,
+Hyderabad,Pragati Nagar,17.3995282,78.5417093,ok,"Pragati Nagar, Hyderabad"
+Hyderabad,Padmarao Nagar,17.4256007,78.5085153,ok,"Padmarao Nagar, Hyderabad"
+Hyderabad,Paramount Colony Toli Chowki,,,not_found,
+Hyderabad,BK Guda Internal Road,,,not_found,
+Hyderabad,muthangi,17.541791,78.228015,ok,muthangi
+Hyderabad,Pragathi Nagar,17.5200154,78.3968876,ok,"Pragathi Nagar, Hyderabad"
+Hyderabad,Yapral,17.5030543,78.5407976,ok,"Yapral, Hyderabad"
+Hyderabad,Narayanguda,17.3981159,78.4885006,ok,"Narayanguda, Hyderabad"
+Hyderabad,Kollur,17.4444668,78.2515963,ok,Kollur
+Hyderabad,Bachupally Road,17.5185251,78.3965031,ok,"Bachupally Road, Hyderabad"
+Hyderabad,Old Bowenpally,17.4772245,78.4849389,ok,"Old Bowenpally, Hyderabad"
+Hyderabad,Alapathi Nagar,17.3885388,78.442775,ok,"Alapathi Nagar, Hyderabad"
+Hyderabad,Arvind Nagar Colony,17.4018341,78.4037871,ok,"Arvind Nagar Colony, Hyderabad"
+Hyderabad,Matrusri Nagar,,,not_found,
+Hyderabad,Pragathi Nagar Road,17.3432214,78.5688006,ok,"Pragathi Nagar Road, Hyderabad"
+Hyderabad,Padma Colony,17.4016628,78.5063421,ok,"Padma Colony, Hyderabad"
+Hyderabad,Happy Homes Colony,17.3467372,78.4141612,ok,"Happy Homes Colony, Hyderabad"
+Hyderabad,Old Nallakunta,,,not_found,
+Hyderabad,Sangeet Nagar,17.4830911,78.4191591,ok,"Sangeet Nagar, Hyderabad"
+Hyderabad,NRSA Colony,,,not_found,
+Hyderabad,Adibatla,17.230899,78.5558997,ok,Adibatla
+Hyderabad,Methodist Colony,17.3286867,78.5632273,ok,"Methodist Colony, Hyderabad"
+Hyderabad,Ameerpet,17.4375012,78.4482505,ok,"Ameerpet, Hyderabad"
+Hyderabad,ALIND Employees Colony,,,not_found,
+Hyderabad,Khizra Enclave,,,not_found,
+Hyderabad,Medchal,17.4930645,78.391419,ok,"Medchal, Hyderabad"
+Hyderabad,Dammaiguda,17.4992875,78.5837185,ok,"Dammaiguda, Hyderabad"
+Hyderabad,Suchitra,17.5022569,78.4837671,ok,"Suchitra, Hyderabad"
+Hyderabad,Whitefields,17.4543363,78.36589,ok,"Whitefields, Hyderabad"
+Hyderabad,Mayuri Nagar,17.5116535,78.3676991,ok,"Mayuri Nagar, Hyderabad"
+Hyderabad,Adda Gutta,,,not_found,
+Hyderabad,Miyapur HMT Swarnapuri Colony,,,not_found,
+Hyderabad,Central Excise Colony Hyderabad,17.3983884,78.5143918,ok,"Central Excise Colony Hyderabad, Hyderabad"
+Hyderabad,Basheer Bagh,17.4053896,78.4776447,ok,"Basheer Bagh, Hyderabad"
+Hyderabad,Gopal Nagar,17.4472685,78.5264064,ok,"Gopal Nagar, Hyderabad"
+Hyderabad,Bachupaly Road Miyapur,,,not_found,
+Hyderabad,Kushaiguda,17.4825451,78.5726444,ok,"Kushaiguda, Hyderabad"
+Hyderabad,Ashok Nagar,17.33937,78.4865907,ok,"Ashok Nagar, Hyderabad"
+Hyderabad,Barkatpura,17.3926121,78.4969683,ok,"Barkatpura, Hyderabad"
+Hyderabad,Madinaguda,17.4917948,78.342306,ok,"Madinaguda, Hyderabad"
+Hyderabad,Bagh Amberpet,17.3977645,78.5193422,ok,"Bagh Amberpet, Hyderabad"
+Hyderabad,new nallakunta,17.3959752,78.5092275,ok,"new nallakunta, Hyderabad"
+Hyderabad,BHEL,17.5051308,78.4895401,ok,"BHEL, Hyderabad"
+Hyderabad,Sun City,17.3652026,78.3969207,ok,"Sun City, Hyderabad"
+Hyderabad,Hydershakote,17.3658008,78.3950929,ok,"Hydershakote, Hyderabad"
+Hyderabad,BK Guda Road,17.4444013,78.4465133,ok,"BK Guda Road, Hyderabad"
+Hyderabad,Nallagandla Road,17.4933854,78.3158855,ok,"Nallagandla Road, Hyderabad"
+Hyderabad,IDPL Colony,17.4831808,78.451787,ok,"IDPL Colony, Hyderabad"
+Hyderabad,Ramnagar Gundu,17.4088025,78.5031921,ok,"Ramnagar Gundu, Hyderabad"
+Hyderabad,Alkapur township,17.3967301,78.3717278,ok,"Alkapur township, Hyderabad"
+Hyderabad,Banjara Hills Road Number 12,17.4172302,78.4298133,ok,"Banjara Hills Road Number 12, Hyderabad"
+Hyderabad,Panchavati Colony Manikonda,17.4120783,78.3832774,ok,Panchavati Colony Manikonda
+Hyderabad,New Maruthi Nagar,17.3392402,78.521552,ok,"New Maruthi Nagar, Hyderabad"
+Hyderabad,Madhavaram Nagar Colony,,,not_found,
+Hyderabad,Miyapur Bachupally Road,17.5109384,78.3615562,ok,Miyapur Bachupally Road
+Hyderabad,nizampet road,17.5044292,78.3874301,ok,"nizampet road, Hyderabad"
+Hyderabad,Kokapeta Village,,,not_found,
+Hyderabad,HMT Hills,17.5042727,78.3961341,ok,"HMT Hills, Hyderabad"
+Hyderabad,Tilak Nagar,17.3926401,78.5083876,ok,"Tilak Nagar, Hyderabad"
+Hyderabad,Chititra Medchal,,,not_found,
+Hyderabad,Isnapur,17.5441251,78.1978941,ok,Isnapur
+Hyderabad,D D Colony,17.5118299,78.2900944,ok,"D D Colony, Hyderabad"
+Hyderabad,DD Colony,17.4042771,78.5155338,ok,"DD Colony, Hyderabad"
+Hyderabad,Patancheru Shankarpalli Road,,,not_found,
+Hyderabad,Patancheru,17.5286092,78.2674254,ok,"Patancheru, Hyderabad"
+Hyderabad,Jhangir Pet,,,not_found,
+Hyderabad,Almasguda,17.3383467,78.5222127,ok,"Almasguda, Hyderabad"
+Hyderabad,Allwyn Colony,17.5043618,78.4149849,ok,"Allwyn Colony, Hyderabad"
+Hyderabad,financial District,17.3996472,78.351242,ok,"financial District, Hyderabad"
+Hyderabad,Beeramguda Road,17.5098301,78.3007816,ok,"Beeramguda Road, Hyderabad"
+Hyderabad,Pati,17.5036485,78.2408956,ok,Pati
+Hyderabad,Karimnagar,17.5030645,78.5145585,ok,"Karimnagar, Hyderabad"
+Hyderabad,Kollur Road,17.4335782,78.2628767,ok,Kollur Road
+Hyderabad,Sun City Padmasri Estates,,,not_found,
+Hyderabad,Chaitanyapuri,17.368286,78.5359409,ok,"Chaitanyapuri, Hyderabad"
+Hyderabad,Nandagiri Hills,17.4236318,78.406941,ok,"Nandagiri Hills, Hyderabad"
+Hyderabad,Whitefield,,,not_found,
+Hyderabad,Film Nagar,17.4140574,78.4105031,ok,"Film Nagar, Hyderabad"
+Hyderabad,Kismatpur,17.3316182,78.4033571,ok,"Kismatpur, Hyderabad"
+Hyderabad,Dr A S Rao Nagar Rd,17.4825257,78.5520967,ok,"Dr A S Rao Nagar Rd, Hyderabad"
+Hyderabad,Dullapally,,,not_found,
+Hyderabad,KPHB,17.4939602,78.4008412,ok,"KPHB, Hyderabad"
+Hyderabad,Vivekananda Nagar Colony,17.3449723,78.5533305,ok,"Vivekananda Nagar Colony, Hyderabad"
+Hyderabad,Ameenpur,17.5236905,78.3317297,ok,"Ameenpur, Hyderabad"
+Hyderabad,Chintradripet,,,not_found,
+Hyderabad,Ring Road,17.362174,78.4278037,ok,"Ring Road, Hyderabad"
+Hyderabad,Saket,17.4956748,78.575906,ok,"Saket, Hyderabad"
+Hyderabad,Kavuri Hills,17.4385198,78.3944107,ok,"Kavuri Hills, Hyderabad"
+Hyderabad,manneguda,17.2983343,77.9813509,ok,manneguda
+Hyderabad,Moti Nagar,17.4508069,78.422242,ok,"Moti Nagar, Hyderabad"
+Hyderabad,Usman Nagar,17.369505,78.503319,ok,"Usman Nagar, Hyderabad"
+Hyderabad,Shadnagar,17.0699018,78.2057498,ok,"Shadnagar, Hyderabad"
+Hyderabad,Bongloor,,,not_found,
+Hyderabad,Mailardevpally,17.3200218,78.4460585,ok,"Mailardevpally, Hyderabad"
+Hyderabad,Uppalguda,,,not_found,
+Hyderabad,Tirumalgiri,,,not_found,
+Hyderabad,Chikkadapally,17.403757,78.4953496,ok,"Chikkadapally, Hyderabad"
+Hyderabad,JNTU,17.4946328,78.3953281,ok,"JNTU, Hyderabad"
+Hyderabad,hyderabad,17.360589,78.4740613,ok,"hyderabad, Hyderabad"
+Hyderabad,Shamshabad,17.2384839,78.3942997,ok,"Shamshabad, Hyderabad"
+Hyderabad,Srisailam Highway,17.3186656,78.4797897,ok,"Srisailam Highway, Hyderabad"
+Hyderabad,Domalguda,17.4078455,78.4850003,ok,"Domalguda, Hyderabad"
+Hyderabad,Lingampalli,17.4831225,78.3177732,ok,"Lingampalli, Hyderabad"
+Hyderabad,Residential Flat Machavaram,,,not_found,
+Hyderabad,Whisper Valley,17.4138031,78.3972025,ok,"Whisper Valley, Hyderabad"
+Hyderabad,Tukkuguda Airport View Point Road,,,not_found,
+Hyderabad,Santoshnagar,17.3467185,78.5081947,ok,"Santoshnagar, Hyderabad"
+Hyderabad,Tolichowki,17.4002904,78.4118051,ok,"Tolichowki, Hyderabad"
+Hyderabad,Domalguda Road,17.4236039,78.4877694,ok,"Domalguda Road, Hyderabad"
+Hyderabad,Shankarpalli,17.4505553,78.1307931,ok,Shankarpalli
+Hyderabad,Kothapet,17.3750102,78.540604,ok,"Kothapet, Hyderabad"
+Hyderabad,Baghlingampally,17.4020587,78.4985239,ok,"Baghlingampally, Hyderabad"
+Hyderabad,Picket,17.4510018,78.4988955,ok,"Picket, Hyderabad"
+Hyderabad,Safilguda,17.46162,78.5331229,ok,"Safilguda, Hyderabad"
+Hyderabad,Sikh Village,17.4600978,78.4872869,ok,"Sikh Village, Hyderabad"
+Hyderabad,Neredmet,17.470446,78.5360054,ok,"Neredmet, Hyderabad"
+Hyderabad,Macha Bolarum,17.5151548,78.5125546,ok,"Macha Bolarum, Hyderabad"
+Hyderabad,Kowkur,17.5248934,78.5355319,ok,"Kowkur, Hyderabad"
+Hyderabad,Rakshapuram,17.3398864,78.4944313,ok,"Rakshapuram, Hyderabad"
+Hyderabad,west venkatapuram,,,not_found,
+Hyderabad,Vidyanagar Adikmet,17.4030446,78.5096907,ok,"Vidyanagar Adikmet, Hyderabad"
+Hyderabad,Aushapur,17.4597656,78.737024,ok,Aushapur
+Hyderabad,Old Alwal,17.5060381,78.5007272,ok,"Old Alwal, Hyderabad"
+Hyderabad,Secunderabad Railway Station Road,17.4339579,78.5018052,ok,"Secunderabad Railway Station Road, Hyderabad"
+Hyderabad,Balapur,17.3085041,78.5052949,ok,"Balapur, Hyderabad"
+Hyderabad,Hastinapur,,,not_found,
+Hyderabad,chandrayangutta,17.3246955,78.4813558,ok,"chandrayangutta, Hyderabad"
+Hyderabad,Balaji Hills Colony Venkatraya Nagar,,,not_found,
+Hyderabad,Janachaitanya Colony,,,not_found,
+Hyderabad,Gurramguda,17.3078351,78.5761938,ok,"Gurramguda, Hyderabad"
+Hyderabad,Paradise Circle,17.3620903,78.4750701,ok,"Paradise Circle, Hyderabad"

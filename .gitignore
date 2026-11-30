@@ -43,3 +43,10 @@ Thumbs.db
 
 # mypy
 .mypy_cache/
+
+# Impeccable working files (keep only the design-system sidecar)
+.impeccable/*
+!.impeccable/design.json
+
+# Gemini CLI local settings
+.gemini/

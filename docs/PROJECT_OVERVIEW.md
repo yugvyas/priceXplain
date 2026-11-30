@@ -4,9 +4,9 @@
 
 PriceXplain is a **Real Estate Underpricing & Investment Yield Intelligence Engine** for the Indian market. It:
 
-1. **Collects** real estate listings (currently via a synthetic data generator; scraper framework exists for MagicBricks/Housing.com)
-2. **Cleans** messy Indian price/area strings (₹ 1.25 Cr → 12500000, 1200 sq.ft → 1200)
-3. **Engineers features** including spatial/geo features (distance to CBD, locality premium encoding)
+1. **Uses real listings** — 14,372 asking-price listings (2020) from a public CC0 Kaggle dataset across Bangalore, Chennai, Delhi NCR and Hyderabad. A synthetic generator is kept as test data; scraper frameworks exist for MagicBricks/Housing.com
+2. **Cleans** real-world data: duplicates, mistyped prices/areas (locality-level outlier detection), unrecorded amenities, and excludes two cities whose source data is unreliable
+3. **Engineers features** including geocoded coordinates (OpenStreetMap), distance to the city centre and a leak-free locality price level
 4. **Trains ML models** on log(price) without target leakage (XGBoost wins with R² = 0.931, MAPE = 12.9%) with Optuna hyperparameter tuning
 5. **Explains predictions** via SHAP (force plots, waterfall plots, natural language explanations)
 6. **Serves a Streamlit dashboard** with 3 tabs: Deal Finder, Valuation Calculator, Yield Estimator
@@ -44,14 +44,13 @@ Indian home buyers and real estate investors who want to:
 
 ## Cities Covered
 
-| City | Listings | Base Price/sqft |
-|------|----------|----------------|
-| Bangalore | ~1,210 | ₹7,500 |
-| Mumbai | ~1,210 | ₹18,000 |
-| Pune | ~880 | ₹6,000 |
-| Hyderabad | ~880 | ₹6,500 |
-| Delhi NCR | ~770 | ₹8,000 |
-| Chennai | ~550 | ₹6,800 |
-| **Total** | **5,500** | |
+| City | Listings | Median price/sqft |
+|------|----------|-------------------|
+| Bangalore | 5,034 | ₹5,300 |
+| Chennai | 3,786 | ₹5,400 |
+| Delhi NCR | 3,666 | ₹6,900 |
+| Hyderabad | 1,886 | ₹5,100 |
+| **Total** | **14,372** | 1,027 localities |
 
-Each city has 10-15 real localities with accurate GPS coordinates and realistic premium factors (e.g., Bandra West = 2.2x Mumbai base, Electronic City = 0.85x Bangalore base).
+Mumbai and Kolkata are in the source dataset but excluded: their prices barely
+relate to flat size, which points to scraping errors (see `DATA_PIPELINE.md`).

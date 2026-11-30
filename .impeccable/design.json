@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T18:40:55+00:00",
+  "title": "Design System: PriceXplain",
+  "extensions": {
+    "colorMeta": {
+      "line-ink": {
+        "role": "primary",
+        "displayName": "Diazo Line Ink",
+        "canonical": "oklch(37.2% 0.142 269.5)",
+        "tonalRamp": [
+          "#05091F",
+          "#172149",
+          "#2D3D78",
+          "#445BAA",
+          "#647DCF",
+          "#8BA2E5",
+          "#B6C8FB",
+          "#E2EEFF"
+        ]
+      },
+      "ink-soft": {
+        "role": "primary",
+        "displayName": "Soft Line Ink",
+        "canonical": "oklch(54.1% 0.098 271.0)",
+        "tonalRamp": [
+          "#070A19",
+          "#1C233E",
+          "#343F67",
+          "#4F5E94",
+          "#6F7FB8",
+          "#95A3D2",
+          "#BDC8EC",
+          "#E6EEFF"
+        ]
+      },
+      "focus-violet": {
+        "role": "secondary",
+        "displayName": "Sanction Violet",
+        "canonical": "oklch(44.3% 0.139 295.4)",
+        "tonalRamp": [
+          "#0D061C",
+          "#281C44",
+          "#473570",
+          "#6850A0",
+          "#8971C5",
+          "#AA98DD",
+          "#CCC0F4",
+          "#F0E9FF"
+        ]
+      },
+      "below-green": {
+        "role": "tertiary",
+        "displayName": "Approved Green",
+        "canonical": "oklch(51.5% 0.110 157.5)",
+        "tonalRamp": [
+          "#001006",
+          "#052D1A",
+          "#134E31",
+          "#23724A",
+          "#49946B",
+          "#7BB492",
+          "#ABD5BB",
+          "#DBF6E5"
+        ]
+      },
+      "verify-red": {
+        "role": "tertiary",
+        "displayName": "Red Pencil",
+        "canonical": "oklch(50.1% 0.178 28.7)",
+        "tonalRamp": [
+          "#1E0000",
+          "#480A07",
+          "#771B15",
+          "#AA2E25",
+          "#D15447",
+          "#EA8476",
+          "#FFB2A7",
+          "#FFE0D8"
+        ]
+      },
+      "blueline-paper": {
+        "role": "neutral",
+        "displayName": "Blueline Paper",
+        "canonical": "oklch(97.1% 0.004 236.5)",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#232527",
+          "#404244",
+          "#5F6263",
+          "#808384",
+          "#A3A5A7",
+          "#C7C9CB",
+          "#ECEFF1"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "oklch(98.8% 0.002 247.8)",
+        "tonalRamp": [
+          "#0B0B0C",
+          "#242526",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#A4A5A6",
+          "#C8C9CA",
+          "#EDEEEF"
+        ]
+      },
+      "drafting-well": {
+        "role": "neutral",
+        "displayName": "Drafting Well",
+        "canonical": "oklch(94.0% 0.010 247.9)",
+        "tonalRamp": [
+          "#080C0F",
+          "#21262A",
+          "#3E4347",
+          "#5D6267",
+          "#7E8388",
+          "#A0A6AB",
+          "#C4CAD0",
+          "#E9EFF5"
+        ]
+      },
+      "drawing-black": {
+        "role": "neutral",
+        "displayName": "Drawing Black",
+        "canonical": "oklch(20.8% 0.015 261.6)",
+        "tonalRamp": [
+          "#080B12",
+          "#21252D",
+          "#3E424A",
+          "#5C616A",
+          "#7D838C",
+          "#A0A5AF",
+          "#C4C9D3",
+          "#E9EFF9"
+        ]
+      },
+      "secondary-text": {
+        "role": "neutral",
+        "displayName": "Secondary Text",
+        "canonical": "oklch(40.7% 0.034 260.2)",
+        "tonalRamp": [
+          "#080B10",
+          "#20252E",
+          "#3B424F",
+          "#576273",
+          "#788395",
+          "#9CA6B5",
+          "#C3CAD5",
+          "#EAEFF6"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "oklch(84.9% 0.022 250.2)",
+        "tonalRamp": [
+          "#050C14",
+          "#1D2630",
+          "#39434E",
+          "#58626E",
+          "#798490",
+          "#9BA6B3",
+          "#BFCBD8",
+          "#E4F0FD"
+        ]
+      },
+      "grid-line": {
+        "role": "neutral",
+        "displayName": "Grid Line",
+        "canonical": "oklch(91.5% 0.014 248.0)",
+        "tonalRamp": [
+          "#070C11",
+          "#20262C",
+          "#3C4349",
+          "#5B6269",
+          "#7C838A",
+          "#9EA6AE",
+          "#C2CAD2",
+          "#E7F0F8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The PriceXplain wordmark in the title block, in line ink. Used once."
+      },
+      "stamp-figure": {
+        "displayName": "Stamp Figure",
+        "purpose": "The big tabular number inside a stamp."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sheet heads and the selected plot's heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Sheet tabs; title-block values at the same size, weight 560."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Ledes, capped at 70ch. Base size 15px."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Dimension notes, sheet-head asides, plan-key text, field echoes, footer."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Statement values and the effect/running columns of dimension strings."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Title-block field labels, table column heads, the plan key's KEY, a stamp's small line."
+      },
+      "label-field": {
+        "displayName": "Label Field",
+        "purpose": "Every Streamlit widget label."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-drafting",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Ease-out for all state transitions and the stamp press."
+      },
+      {
+        "name": "duration-state",
+        "value": "160ms",
+        "purpose": "Colour/background transitions on tabs and buttons."
+      },
+      {
+        "name": "stamp-land",
+        "value": "220ms, scale 1.06 → 1 at −2° rotation, opacity 0.85 → 1",
+        "purpose": "A stamp pressing onto the sheet; removed under prefers-reduced-motion, which also kills all transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "640px",
+        "purpose": "Columns stack; city control scrolls in one row; site plan cropped to its 4:3 sheet; dimension-string tracks dropped."
+      },
+      {
+        "name": "tablet",
+        "value": "900px",
+        "purpose": "Title block folds to two columns, wordmark spanning the top."
+      },
+      {
+        "name": "container",
+        "value": "1360px",
+        "purpose": "Max content width."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Title Block",
+      "kind": "custom",
+      "refersTo": "title-block",
+      "description": "Masthead as a drawing's title block: wordmark cell plus labelled data cells under a 1.5px ink frame.",
+      "html": "<div class=\"ds-tb\"><div><div class=\"ds-wordmark\">PriceXplain</div><div class=\"ds-wordmark-sub\">Fair-price survey of residential listings</div></div><div><div class=\"ds-tb-label\">Listings surveyed</div><div class=\"ds-tb-value\">14,372</div></div><div><div class=\"ds-tb-label\">Model accuracy</div><div class=\"ds-tb-value\">±15% typical error</div></div></div>",
+      "css": ":host{--paper:#F3F6F8;--paper-raised:#FAFBFC;--well:#E6ECF2;--ink:#24358A;--ink-soft:#5A6BA8;--text:#14181F;--text-2:#3F4A5C;--rule:#C3CFDC;--grid:#DCE4EC;--focus:#5B3E96;--below:#1E7A4E;--verify:#B3261E;--cond:\"wdth\" 75;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-tb{font-family:Archivo,system-ui,sans-serif;display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(2,minmax(120px,1fr));border:1.5px solid var(--ink);background:var(--paper-raised);} .ds-tb>div{padding:0.55rem 0.8rem;border-left:1px solid var(--rule);} .ds-tb>div:first-child{border-left:none;} .ds-tb-label{font-variation-settings:var(--cond);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-2);font-weight:600;} .ds-tb-value{font-size:15px;color:var(--text);font-weight:560;margin-top:0.15rem;font-variant-numeric:tabular-nums;} .ds-wordmark{font-variation-settings:\"wdth\" 118;font-weight:780;font-size:24px;letter-spacing:-0.02em;color:var(--ink);line-height:1.05;} .ds-wordmark-sub{font-size:13px;color:var(--text-2);margin-top:0.2rem;}"
+    },
+    {
+      "name": "Sheet Tabs",
+      "kind": "nav",
+      "refersTo": "sheet-tab",
+      "description": "Drawing-sheet tabs on a 1.5px ink baseline; the active sheet is boxed with its bottom knocked out.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Deal Finder</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Valuation</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Rental Yield</button></div>",
+      "css": ":host{--paper:#F3F6F8;--paper-raised:#FAFBFC;--well:#E6ECF2;--ink:#24358A;--ink-soft:#5A6BA8;--text:#14181F;--text-2:#3F4A5C;--rule:#C3CFDC;--grid:#DCE4EC;--focus:#5B3E96;--below:#1E7A4E;--verify:#B3261E;--cond:\"wdth\" 75;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-tabs{display:flex;border-bottom:1.5px solid var(--ink);} .ds-tab{font-family:Archivo,system-ui,sans-serif;font-variation-settings:\"wdth\" 90;font-weight:620;font-size:15px;color:var(--text-2);padding:0.55rem 1.1rem;margin-bottom:-1.5px;border:1.5px solid transparent;border-bottom:none;background:transparent;cursor:pointer;transition:color 160ms var(--ease),background 160ms var(--ease);} .ds-tab:hover{color:var(--ink);background:var(--well);} .ds-tab[aria-selected=\"true\"]{color:var(--ink);background:var(--paper-raised);border-color:var(--ink);border-bottom:1.5px solid var(--paper-raised);} .ds-tab:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}"
+    },
+    {
+      "name": "Drafting Well Input",
+      "kind": "input",
+      "refersTo": "input-well",
+      "description": "Text/number field as a drafting well: condensed uppercase label, raised paper, rule border, 2px corners, violet focus ring.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Carpet area (sq ft)</span><input class=\"ds-input\" value=\"1000\"></label>",
+      "css": ":host{--paper:#F3F6F8;--paper-raised:#FAFBFC;--well:#E6ECF2;--ink:#24358A;--ink-soft:#5A6BA8;--text:#14181F;--text-2:#3F4A5C;--rule:#C3CFDC;--grid:#DCE4EC;--focus:#5B3E96;--below:#1E7A4E;--verify:#B3261E;--cond:\"wdth\" 75;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-field{font-family:Archivo,system-ui,sans-serif;display:flex;flex-direction:column;gap:0.35rem;} .ds-field-label{font-variation-settings:var(--cond);font-size:12px;letter-spacing:0.07em;text-transform:uppercase;font-weight:640;color:var(--text-2);} .ds-input{font-family:Archivo,system-ui,sans-serif;font-size:15px;color:var(--text);background:var(--paper-raised);border:1px solid var(--rule);border-radius:2px;padding:0.5rem 0.75rem;caret-color:var(--ink);font-variant-numeric:tabular-nums;} .ds-input:hover{border-color:var(--ink-soft);} .ds-input:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The custom button variant in use: raised paper, line-ink outline and text.",
+      "html": "<button class=\"ds-btn-secondary\">Check rental yield at this price</button>",
+      "css": ":host{--paper:#F3F6F8;--paper-raised:#FAFBFC;--well:#E6ECF2;--ink:#24358A;--ink-soft:#5A6BA8;--text:#14181F;--text-2:#3F4A5C;--rule:#C3CFDC;--grid:#DCE4EC;--focus:#5B3E96;--below:#1E7A4E;--verify:#B3261E;--cond:\"wdth\" 75;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-btn-secondary{font-family:Archivo,system-ui,sans-serif;font-size:15px;font-weight:640;letter-spacing:0.01em;background:var(--paper-raised);color:var(--ink);border:1px solid var(--ink);border-radius:2px;padding:0.5rem 0.75rem;cursor:pointer;transition:background 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease);} .ds-btn-secondary:hover{background:var(--well);} .ds-btn-secondary:focus-visible{outline:2px solid var(--focus);outline-offset:2px;}"
+    },
+    {
+      "name": "Stamp",
+      "kind": "custom",
+      "refersTo": "stamp-focus",
+      "description": "Rubber stamp that carries a figure; inks: focus, below, verify, ink.",
+      "html": "<div class=\"ds-stamp ds-below\"><small>Below fair value</small><span class=\"ds-big\">49%</span></div> <div class=\"ds-stamp ds-focus\"><small>Fair asking price</small><span class=\"ds-big\">₹56.0L</span></div> <div class=\"ds-stamp ds-verify\"><small>Verify — likely data error</small><span class=\"ds-big\">62%</span></div>",
+      "css": ":host{--paper:#F3F6F8;--paper-raised:#FAFBFC;--well:#E6ECF2;--ink:#24358A;--ink-soft:#5A6BA8;--text:#14181F;--text-2:#3F4A5C;--rule:#C3CFDC;--grid:#DCE4EC;--focus:#5B3E96;--below:#1E7A4E;--verify:#B3261E;--cond:\"wdth\" 75;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-stamp{font-family:Archivo,system-ui,sans-serif;display:inline-block;margin:0.5rem;padding:0.35rem 0.7rem 0.3rem;border:2px solid currentColor;border-radius:3px;font-variation-settings:var(--cond);text-transform:uppercase;letter-spacing:0.06em;font-weight:720;line-height:1.15;transform:rotate(-2deg);background:rgba(255,255,255,0.35);animation:ds-land 220ms var(--ease) both;} .ds-stamp small{display:block;font-size:11px;letter-spacing:0.08em;font-weight:640;opacity:0.9;} .ds-big{font-size:24px;letter-spacing:0.01em;font-variation-settings:\"wdth\" 85;font-variant-numeric:tabular-nums;} .ds-focus{color:var(--focus);} .ds-below{color:var(--below);} .ds-verify{color:var(--verify);} .ds-ink{color:var(--ink);} @keyframes ds-land{from{transform:rotate(-2deg) scale(1.06);opacity:0.85;}to{transform:rotate(-2deg) scale(1);opacity:1;}} @media (prefers-reduced-motion:reduce){.ds-stamp{animation:none;}}"
+    },
+    {
+      "name": "Statement Table",
+      "kind": "card",
+      "refersTo": "statement-table",
+      "description": "Ruled schedule of figures with an optional violet-emphasised row.",
+      "html": "<table class=\"ds-stmt\"><thead><tr><th>Statement</th><th class=\"ds-r\">₹</th></tr></thead><tbody><tr><td>Listed price</td><td class=\"ds-v\">₹38.6L</td></tr><tr class=\"ds-em\"><td>Fair value<span class=\"ds-hint\">model estimate, ±15% typical error</span></td><td class=\"ds-v\">₹77.1L</td></tr><tr><td>Difference</td><td class=\"ds-v\">₹38.6L</td></tr></tbody></table>",
+      "css": ":host{--paper:#F3F6F8;--paper-raised:#FAFBFC;--well:#E6ECF2;--ink:#24358A;--ink-soft:#5A6BA8;--text:#14181F;--text-2:#3F4A5C;--rule:#C3CFDC;--grid:#DCE4EC;--focus:#5B3E96;--below:#1E7A4E;--verify:#B3261E;--cond:\"wdth\" 75;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-stmt{font-family:Archivo,system-ui,sans-serif;width:100%;border-collapse:collapse;border:1.5px solid var(--ink);background:var(--paper-raised);font-variant-numeric:tabular-nums;} .ds-stmt th,.ds-stmt td{padding:0.5rem 0.75rem;border-bottom:1px solid var(--rule);font-size:14px;text-align:left;color:var(--text);} .ds-stmt th{font-variation-settings:var(--cond);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-2);font-weight:640;background:var(--well);} .ds-stmt .ds-r,.ds-stmt .ds-v{text-align:right;} .ds-v{font-weight:640;white-space:nowrap;} .ds-stmt tr:last-child td{border-bottom:none;} .ds-stmt tr.ds-em td{color:var(--focus);font-weight:720;} .ds-hint{display:block;color:var(--text-2);font-size:12px;font-weight:400;}"
+    },
+    {
+      "name": "Dimension String",
+      "kind": "custom",
+      "refersTo": "dimension-string",
+      "description": "The explanation: tick-ended factor segments on a shared axis closing exactly on the violet fair value.",
+      "html": "<div class=\"ds-dim\"><div class=\"ds-row ds-head\"><span>Factor</span><span></span><span>Effect</span><span>Running</span></div><div class=\"ds-row\"><div class=\"ds-lbl\">Typical listing<br><em>average across the data</em></div><div class=\"ds-track\"><span class=\"ds-pin\" style=\"left:62%\"></span></div><div class=\"ds-pct\"></div><div class=\"ds-run\">₹73.6L</div></div><div class=\"ds-row\"><div class=\"ds-lbl\">Floor area<br><em>1,000 sq ft</em></div><div class=\"ds-track\"><span class=\"ds-seg ds-down\" style=\"left:30%;width:32%\"></span></div><div class=\"ds-pct\">−24%</div><div class=\"ds-run\">₹55.9L</div></div><div class=\"ds-row\"><div class=\"ds-lbl\">Position in city<br><em>16.1 km from centre</em></div><div class=\"ds-track\"><span class=\"ds-seg\" style=\"left:30%;width:6%\"></span></div><div class=\"ds-pct ds-up\">+5%</div><div class=\"ds-run\">₹58.7L</div></div><div class=\"ds-row ds-total\"><div class=\"ds-lbl\">Fair value</div><div class=\"ds-track\"><span class=\"ds-seg ds-focus ds-thick\" style=\"left:0;width:36%\"></span><span class=\"ds-pin ds-pin-focus\" style=\"left:36%\"></span></div><div class=\"ds-pct\"></div><div class=\"ds-run\">₹58.7L</div></div></div>",
+      "css": ":host{--paper:#F3F6F8;--paper-raised:#FAFBFC;--well:#E6ECF2;--ink:#24358A;--ink-soft:#5A6BA8;--text:#14181F;--text-2:#3F4A5C;--rule:#C3CFDC;--grid:#DCE4EC;--focus:#5B3E96;--below:#1E7A4E;--verify:#B3261E;--cond:\"wdth\" 75;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-dim{font-family:Archivo,system-ui,sans-serif;border:1.5px solid var(--ink);background:var(--paper-raised);padding:0.75rem 0.9rem 0.6rem;} .ds-row{display:grid;grid-template-columns:minmax(9rem,13rem) 1fr 4.2rem 6.2rem;align-items:center;column-gap:0.75rem;min-height:2rem;padding:0.4rem 0;border-bottom:1px dashed var(--grid);} .ds-row:last-child{border-bottom:none;} .ds-head{border-bottom:1px solid var(--rule);min-height:1.5rem;} .ds-head span{font-variation-settings:var(--cond);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-2);font-weight:640;text-align:right;} .ds-head span:first-child{text-align:left;} .ds-lbl{font-size:14px;color:var(--text);line-height:1.25;} .ds-lbl em{font-style:normal;color:var(--text-2);font-size:13px;} .ds-pct,.ds-run{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;} .ds-pct{color:var(--text-2);font-weight:600;} .ds-pct.ds-up{color:var(--ink);} .ds-run{color:var(--text);font-weight:600;} .ds-track{position:relative;height:1.25rem;} .ds-seg{position:absolute;top:50%;height:0;border-top:1.5px solid var(--ink);min-width:2px;color:var(--ink);} .ds-seg::before,.ds-seg::after{content:\"\";position:absolute;top:-6px;width:1.5px;height:11px;background:currentColor;transform:rotate(45deg);} .ds-seg::before{left:-1px;} .ds-seg::after{right:-1px;} .ds-seg.ds-down{border-top-style:dashed;border-top-color:var(--ink-soft);color:var(--ink-soft);} .ds-seg.ds-focus{border-top-color:var(--focus);color:var(--focus);} .ds-seg.ds-thick{border-top-width:3px;} .ds-pin{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--paper-raised);border:1.5px solid var(--ink);} .ds-pin-focus{border-color:var(--focus);background:var(--focus);} .ds-total{border-top:1.5px solid var(--ink);margin-top:0.15rem;} .ds-total .ds-lbl,.ds-total .ds-run{font-weight:720;color:var(--focus);}"
+    },
+    {
+      "name": "Plan Key",
+      "kind": "chip",
+      "refersTo": "plan-key",
+      "description": "Boxed drawing key for the site plan, with swatches, a boxed plot-number pin and a disclosure line.",
+      "html": "<div class=\"ds-key\"><b>Key</b><span><i class=\"ds-dot ds-g\"></i>Below fair value — larger dot, bigger gap</span><span><i class=\"ds-dot ds-r\"></i>50%+ below — likely data error, verify</span><span><i class=\"ds-dot ds-v\"></i>Selected plot</span><span><span class=\"ds-key-pin\">P-00000</span>Plot number = row in the Area Statement</span><span class=\"ds-src\">Listings record only their locality, so plots are spread in a small ring around its geocoded centre · © OpenStreetMap contributors</span></div>",
+      "css": ":host{--paper:#F3F6F8;--paper-raised:#FAFBFC;--well:#E6ECF2;--ink:#24358A;--ink-soft:#5A6BA8;--text:#14181F;--text-2:#3F4A5C;--rule:#C3CFDC;--grid:#DCE4EC;--focus:#5B3E96;--below:#1E7A4E;--verify:#B3261E;--cond:\"wdth\" 75;--ease:cubic-bezier(0.16,1,0.3,1);} .ds-key{font-family:Archivo,system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem 1.1rem;border:1px solid var(--rule);background:var(--paper-raised);padding:0.45rem 0.7rem;font-size:13px;color:var(--text-2);} .ds-key b{font-variation-settings:var(--cond);text-transform:uppercase;letter-spacing:0.08em;font-size:11px;color:var(--ink);} .ds-key span{display:inline-flex;align-items:center;gap:0.35rem;} .ds-dot{display:inline-block;width:9px;height:9px;border-radius:50%;border:1.4px solid;} .ds-g{background:var(--below);border-color:var(--below);} .ds-r{background:none;border-color:var(--verify);} .ds-v{background:var(--focus);border-color:var(--focus);} .ds-key-pin{border:1px solid var(--ink);color:var(--ink);padding:0 0.3rem;font-size:11px;font-weight:600;} .ds-src{flex-basis:100%;font-size:12px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sanctioned Plan",
+    "overview": "**Creative North Star: \"The Sanctioned Plan\"**\n\nEvery listing is drawn the way an Indian municipal authority sanctions a building plan, printed as an ammonia blueline: cool paper on a fine drafting grid, blue-violet line ink, a title block for the masthead, ruled statements for figures, rubber stamps for verdicts. The fair price is a dimension, and its reasons are the dimension string that adds up to it. The system exists to refuse the KPI-cards-plus-tabs real-estate dashboard; nothing here is a card, a tile or a gauge. Everything is a drawing part that carries data.\n\nDensity is that of a working drawing: compact, ruled, legible at a glance, with tabular figures locked in right-aligned columns. The stack is Streamlit, so the world is applied in two layers: the native widgets (tabs, selects, sliders, segmented controls, pills, number inputs, the dataframe) are themed through `.streamlit/config.toml` plus `app/assets/style.css`, and the drawing parts (title block, sheet heads, stamps, statements, dimension strings, plan key) are custom HTML injected with `st.markdown`. The site plan is drawn in Plotly on longitude and latitude directly over the paper, with no web map tiles.\n\nColour is semantic, not decorative. Line ink draws structure. Three data inks carry meaning: green for below fair value, red pencil for verify, and violet only for whatever is in focus. Amber was deliberately removed from the palette; there is no fourth state colour.",
+    "keyCharacteristics": [
+      "Blueline paper (cool off-white) under a 24px drafting grid, visible behind every sheet.",
+      "Structure drawn in line ink: 1.5px frames around sheet-level drawings, 1px rules inside them.",
+      "One variable face, Archivo; the width axis does the role work (condensed labels, wide wordmark).",
+      "Tabular figures everywhere a number lives; Indian digit grouping (₹1,00,00,000) and lakh/crore short forms (₹38.6L, ₹1.00 Cr).",
+      "Rubber stamps that always carry a figure, rotated −2° and landing with a short press.",
+      "45° tick-ended dimension lines for explanations, ranges, benchmarks and the scale bar.",
+      "Flat: no shadows anywhere."
+    ],
+    "rules": [
+      {
+        "name": "The Reserved Violet Rule",
+        "body": "Violet marks what is in focus: one selected plot, one fair value, one emphasised row, your property. It is never a category colour, a hover colour or decoration. If two unrelated things on a screen are violet, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three States Rule",
+        "body": "Data colour has exactly three meanings: green (below fair value), red pencil (verify, or above fair value), and ink (neutral/average). No amber, no traffic-light gradient; a middling result is drawn in ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Draws Structure Rule",
+        "body": "Sheet-level drawings are framed in line ink at 1.5px; everything inside them is divided with the 1px rule colour. Fills stay paper; the only pattern is the drafting grid.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Archivo only. Change width or weight to change role; never add a second family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Locked Figures Rule",
+        "body": "Every number renders with tabular figures and sits right-aligned in its column, so a running total reads down a straight edge. Rupee figures use Indian grouping for full values and L/Cr short forms elsewhere.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Print Rule",
+        "body": "A blueline has no shadows. If something needs to stand forward, give it a heavier ink line or put it on raised paper.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep violet for the single thing in focus: the selected plot, the fair value, the emphasised statement row, your property, the keyboard focus ring.",
+      "**Do** express every explanation as a dimension that closes on its total: tick-ended segments, a running column, an exact closing figure.",
+      "**Do** frame sheet-level drawings in 1.5px line ink on raised paper, and divide their insides with 1px rule lines.",
+      "**Do** set every number in tabular figures, right-aligned, with Indian grouping or L/Cr short forms.",
+      "**Do** make stamps carry a figure and a verdict, in one of the four stamp inks.",
+      "**Do** draw maps as plans on the paper (frame, scale bar, north arrow, centre mark) and disclose any positional approximation in the key.",
+      "**Do** honour `prefers-reduced-motion`: no stamp press, no transitions."
+    ],
+    "donts": [
+      "**Don't** build KPI cards, metric tiles or a cards-plus-tabs dashboard; figures live in title blocks, statements and stamps.",
+      "**Don't** use violet as a category, hover or brand colour.",
+      "**Don't** add amber or any fourth state colour; middling results are drawn in ink.",
+      "**Don't** use shadows, gradients or rounded cards; the only pattern is the 24px drafting grid.",
+      "**Don't** add a second typeface; change Archivo's width or weight instead.",
+      "**Don't** use web map tiles under the site plan.",
+      "**Don't** place a stamp that carries no data."
+    ]
+  }
+}

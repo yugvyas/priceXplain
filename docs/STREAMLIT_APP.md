@@ -58,35 +58,22 @@ st.set_page_config(page_title="PriceXplain", page_icon="🏠", layout="wide")
 
 ### 2. `app/pages/02_valuation.py` — Valuation Calculator
 
-**Input form (`st.form`):**
-- City: `st.selectbox` from unique cities in data
-- Locality: `st.selectbox` filtered by selected city (use unique localities from data)
-- BHK: `st.selectbox` [1, 2, 3, 4, 5]
-- Area (sqft): `st.number_input` (min=200, max=10000, default=1200)
-- Furnishing: `st.selectbox` ["Unfurnished", "Semi-Furnished", "Fully Furnished"]
-- Age (years): `st.slider` (0–20, default=5)
-- Floor number: `st.number_input` (min=0, max=50, default=5)
-- Total floors: `st.number_input` (min=1, max=50, default=15)
-- Amenities: `st.multiselect` from known amenity list
+**Inputs** (city is outside the form so the locality list updates with it):
+- City: `st.selectbox` from cities in the data
+- Locality: `st.selectbox` for that city, most-listed first
+- BHK: `st.selectbox` [1–6]
+- Area (sqft): `st.number_input` (250–10,000, default 1,000)
+- Listing type: New / Resale
+- Amenities: `st.multiselect` over the 35 `amen_*` columns. Empty = "not recorded" (`amenities_known = 0`), like ~70% of the data
 
 **On submit:**
-1. Build a feature vector matching the 28 model features
-   - Compute `amenity_score` = len(selected_amenities)
-   - Compute `floor_ratio` = floor / total_floors
-   - Compute `is_top_floor`, `is_ground_floor` = boolean flags
-   - Geocode locality → lat, lng (from `feature_engineer._LOCALITY_COORDS`)
-   - Compute `dist_to_cbd` using haversine
-   - Compute `locality_encoded`, `builder_encoded` with the saved train-only encoder (`models/artifacts/target_encoder.json`); builder is encoded as "Unknown"
-   - Set city one-hot, property_type one-hot (assume Apartment), furnishing ordinal
-   - Set `listing_age_days` = 0 (new listing)
-   - `age_years` = slider value
-2. Run `predict_price(model, features)` (from `models/features.py`)
-3. Display predicted price in big formatted text: "₹ 1.05 Cr"
-4. Display confidence range: ±10% heuristic
-5. Render SHAP waterfall plot via `app.components.shap_plots.render_shap_waterfall()`
-6. Generate natural language breakdown via `models.explain.generate_explanation_text()`
-
-**Key challenge:** Building the feature vector correctly to match the 28 training features (see `models/artifacts/feature_names.json`). The order and names must match exactly.
+1. `build_feature_vector()` builds the 49 model features in `feature_names.json` order:
+   - `lat`, `lng`, `geo_known`, `dist_to_cbd` from the locality's rows in the data (city centre if unknown)
+   - `locality_encoded` from the saved train-only encoder for `"<city>|<locality>"`; unseen localities get the city mean
+   - amenity flags, `amenities_known`, `amenity_score`, `resale`, city one-hot
+2. `predict_price(model, X)` (from `models/features.py`)
+3. Big formatted price, ±15% heuristic range, price/sqft, and how many listings the locality has
+4. SHAP % breakdown via `render_shap_waterfall()` and text via `generate_explanation_text()`
 
 ### 3. `app/pages/03_yield.py` — Rental Yield Estimator
 

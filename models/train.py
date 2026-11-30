@@ -24,8 +24,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from config.settings import MODEL_CONFIG
 from models.evaluate import evaluate_model, evaluate_model_from_preds, plot_residuals, plot_error_by_city, plot_error_by_price_bracket, plot_learning_curve
 from models.explain import create_explainer, global_explanations
-from models.features import base_feature_names, build_features, predict_price, to_model_target
-from pipeline.target_encoder import TargetEncoder
+from models.features import base_feature_names, build_features, make_encoder, predict_price, to_model_target
 
 warnings.filterwarnings("ignore", category=UserWarning)
 optuna.logging.set_verbosity(optuna.logging.WARNING)
@@ -41,7 +40,7 @@ TARGET = MODEL_CONFIG["target_column"]
 TEST_SIZE = MODEL_CONFIG["test_size"]
 CV_FOLDS = MODEL_CONFIG["cv_folds"]
 RANDOM_STATE = MODEL_CONFIG["random_state"]
-OPTUNA_TRIALS = 50  # may be lowered to 30 if too slow
+OPTUNA_TRIALS = int(os.environ.get("OPTUNA_TRIALS", 50))
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
@@ -65,7 +64,7 @@ def _load_data():
     print(f"  → {df.shape[0]} rows, {df.shape[1]} columns")
 
     base_cols = base_feature_names(df)
-    encoder = TargetEncoder()
+    encoder = make_encoder(df)
     feature_names = base_cols + encoder.encoded_names
 
     df_train, df_test = train_test_split(
@@ -96,7 +95,7 @@ def _crossfit(df, template_model, feature_names):
     oof = pd.Series(np.nan, index=df.index)
     for k, (fit_idx, out_idx) in enumerate(skf.split(df, df["city"])):
         df_fit, df_out = df.iloc[fit_idx], df.iloc[out_idx]
-        enc = TargetEncoder()
+        enc = make_encoder(df)
         X_fit = _encoded_matrix(df_fit, base_cols, enc)[feature_names]
         model = clone(template_model).fit(X_fit, to_model_target(df_fit[TARGET]))
         oof.iloc[out_idx] = predict_price(model, build_features(df_out, enc, feature_names))
@@ -241,10 +240,10 @@ def main():
     print("\n" + "=" * 72)
     print("MODEL COMPARISON")
     print("=" * 72)
-    print(f"{'Model':<22} {'RMSE':>14} {'MAE':>14} {'MAPE':>8} {'R²':>8}")
+    print(f"{'Model':<22} {'RMSE':>14} {'MAE':>14} {'MAPE':>8} {'MdAPE':>8} {'R²':>8} {'R²log':>8}")
     print("-" * 72)
     for name, m in results.items():
-        print(f"{name:<22} {m['rmse']:>14,.0f} {m['mae']:>14,.0f} {m['mape']:>7.2f}% {m['r2']:>7.4f}")
+        print(f"{name:<22} {m['rmse']:>14,.0f} {m['mae']:>14,.0f} {m['mape']:>7.2f}% {m['median_ape']:>7.2f}% {m['r2']:>7.4f} {m['r2_log']:>7.4f}")
     print("-" * 72)
 
     # ── Determine best model ─────────────────────────────────────────────
@@ -264,7 +263,7 @@ def main():
 
     # ── Save best model ──────────────────────────────────────────────────
     model_path = os.path.join(ARTIFACTS_DIR, "best_model.pkl")
-    joblib.dump(best_model, model_path)
+    joblib.dump(best_model, model_path, compress=3)
     print(f"  → saved best model to {model_path}")
 
     # ── Save comparison JSON ─────────────────────────────────────────────
@@ -328,7 +327,7 @@ def main():
     print("\n── Cross-fitting out-of-fold predictions ──")
     bundle, oof = _crossfit(df, shap_model, feature_names)
     crossfit_path = os.path.join(ARTIFACTS_DIR, "crossfit.pkl")
-    joblib.dump(bundle, crossfit_path)
+    joblib.dump(bundle, crossfit_path, compress=3)
     print(f"  → saved {len(bundle['models'])} fold models to {crossfit_path}")
 
     oof_metrics = evaluate_model_from_preds(df[TARGET].values, oof.values)
@@ -345,6 +344,7 @@ def _print_metrics(name, m):
     print(f"  RMSE  = {m['rmse']:>14,.0f}")
     print(f"  MAE   = {m['mae']:>14,.0f}")
     print(f"  MAPE  = {m['mape']:>7.2f}%")
+    print(f"  MdAPE = {m['median_ape']:>7.2f}%")
     print(f"  R²    = {m['r2']:>7.4f}")
 
 

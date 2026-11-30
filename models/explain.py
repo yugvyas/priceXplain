@@ -24,6 +24,10 @@ def create_explainer(model, X_train):
 def global_explanations(explainer, X_test, save_dir):
     """Generate global SHAP plots and save to *save_dir*."""
     os.makedirs(save_dir, exist_ok=True)
+    # Dependence plots are per top feature, so clear the previous model's set.
+    for old in os.listdir(save_dir):
+        if old.startswith("shap_dep_") and old.endswith(".png"):
+            os.remove(os.path.join(save_dir, old))
     print("Computing SHAP values (this may take a minute)…")
     shap_values = explainer.shap_values(X_test)
 
@@ -166,6 +170,9 @@ def generate_explanation_text(shap_data, listing_info):
 
 def _pretty_feature(name):
     """Human-readable feature name."""
+    if name.startswith("amen_"):
+        from scrapers.metro_housing import amenity_label
+        return amenity_label(name).lower()
     if name.startswith("city_"):
         return f"city ({name[5:]})"
     if name.startswith("property_type_"):
@@ -194,6 +201,9 @@ def _pretty_feature(name):
         "floor_num": "floor level",
         "amenity_score": "amenities",
         "listing_age_days": "days on market",
+        "resale": "resale (vs new)",
+        "amenities_known": "amenities recorded",
+        "geo_known": "location precision",
         "lat": "latitude",
         "lng": "longitude",
         "locality_encoded": "locality premium",

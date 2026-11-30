@@ -1,8 +1,12 @@
 """
-End-to-end data pipeline: load → clean → impute → engineer → save.
+End-to-end data pipeline.
 
 Usage:
-    python -m pipeline.pipeline
+    python -m pipeline.pipeline                    # real listings (default)
+    python -m pipeline.pipeline --source synthetic # synthetic test data
+
+Real:      data/raw/metro_housing/*.csv → data/processed/listings_processed.csv
+Synthetic: data/raw/synthetic_listings.csv → data/processed/synthetic_processed.csv
 """
 
 import logging
@@ -18,12 +22,40 @@ from pipeline.feature_engineer import engineer_features
 logger = logging.getLogger(__name__)
 
 
-def run_pipeline(
-    input_path: str | Path = "data/raw/synthetic_listings.csv",
+def run_real_pipeline(
     output_path: str | Path = "data/processed/listings_processed.csv",
 ) -> pd.DataFrame:
+    """Real listings: load → clean → features → save. Needs the geocode cache."""
+    from scrapers.metro_housing import load_metro_housing
+    from pipeline.real_pipeline import clean_real, add_features, EXCLUDED_CITIES
+    from pipeline.geocode import load_cache, CACHE_PATH
+
+    df = load_metro_housing()
+    logger.info("Loaded %d real listings (after exact-duplicate removal).", len(df))
+    df = df[~df["city"].isin(EXCLUDED_CITIES)].reset_index(drop=True)
+    logger.info("Excluded %s (unreliable source data): %d listings remain.",
+                ", ".join(sorted(EXCLUDED_CITIES)), len(df))
+    df = clean_real(df)
+    coords = load_cache()
+    if coords.empty:
+        logger.warning("No geocode cache at %s — run `python -m pipeline.geocode` first. "
+                       "Using city-centre coordinates for every listing.", CACHE_PATH)
+    df = add_features(df, coords)
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(output_path, index=False)
+    print(f"\n✅ Real-data pipeline complete: {len(df)} rows, {len(df.columns)} cols → {output_path}")
+    print(f"   Geocoded listings: {df['geo_known'].mean():.0%}")
+    return df
+
+
+def run_pipeline(
+    input_path: str | Path = "data/raw/synthetic_listings.csv",
+    output_path: str | Path = "data/processed/synthetic_processed.csv",
+) -> pd.DataFrame:
     """
-    Run the full data pipeline and save the result.
+    Run the synthetic-data pipeline and save the result.
 
     Parameters
     ----------
@@ -61,6 +93,7 @@ def run_pipeline(
     # Stable row key (listing URLs aren't unique) used to match listings
     # with their cross-fitted predictions in models/artifacts/crossfit.pkl.
     df.insert(0, "listing_id", range(len(df)))
+    df["locality_key"] = df["city"] + "|" + df["locality"]
 
     # ---- Save ------------------------------------------------------------ #
     df.to_csv(output_path, index=False)
@@ -82,4 +115,7 @@ if __name__ == "__main__":
         level=logging.INFO,
         format="%(asctime)s  %(name)-28s  %(levelname)-8s  %(message)s",
     )
-    run_pipeline()
+    if "--source" in sys.argv and sys.argv[sys.argv.index("--source") + 1] == "synthetic":
+        run_pipeline()
+    else:
+        run_real_pipeline()

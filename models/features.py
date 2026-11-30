@@ -43,6 +43,13 @@ def base_feature_names(df: pd.DataFrame) -> list[str]:
     return [c for c in numeric if c not in LEAKY_OR_ID_COLUMNS]
 
 
+def make_encoder(df: pd.DataFrame) -> TargetEncoder:
+    """Encoder for whichever categorical columns this dataset has."""
+    candidates = {"locality_key": "locality_encoded", "builder": "builder_encoded"}
+    columns = {c: name for c, name in candidates.items() if c in df.columns}
+    return TargetEncoder(columns, prior_col="city" if "city" in df.columns else None)
+
+
 def build_features(df: pd.DataFrame, encoder: TargetEncoder, feature_names: list[str]) -> pd.DataFrame:
     """Model input matrix for ``df`` using a fitted encoder, in ``feature_names`` order."""
     X = pd.concat([df, encoder.transform(df)], axis=1)

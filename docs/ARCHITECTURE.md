@@ -5,8 +5,9 @@
 ```
 priceXplain/
 ├── README.md                        # Project intro, setup instructions
-├── requirements.txt                 # 19 Python dependencies
-├── .gitignore                       # Python, data/raw/, models/artifacts/, etc.
+├── requirements.txt                 # Exact pinned versions (Python 3.12+)
+├── .gitignore                       # Python, data/raw/, pickles outside models/artifacts/
+├── .streamlit/config.toml           # Theme for local + Streamlit Cloud
 │
 ├── config/
 │   └── settings.py                  # Centralized config (cities, scraper, model, app)
@@ -15,15 +16,18 @@ priceXplain/
 │   ├── base_scraper.py              # Abstract base class for all scrapers
 │   ├── magicbricks_scraper.py       # MagicBricks scraper (framework, needs real selectors)
 │   ├── housing_scraper.py           # Housing.com scraper (framework, needs real selectors)
-│   ├── synthetic_generator.py       # ✅ WORKING — generates 5,500 realistic listings
+│   ├── metro_housing.py             # ✅ Loader for the real Kaggle dataset (CC0)
+│   ├── synthetic_generator.py       # ✅ Synthetic test data (5,500 listings, messy strings)
 │   └── utils.py                     # Rate limiting, session setup, checkpoint helpers
 │
 ├── pipeline/
 │   ├── cleaner.py                   # ✅ Parse ₹ prices, areas, BHK, age, floor strings
 │   ├── imputer.py                   # ✅ KNN imputation (never uses price), mode fill, categorical fills
-│   ├── target_encoder.py            # ✅ Leak-free locality/builder encoding (fit on train folds only)
+│   ├── real_pipeline.py             # ✅ Real data: city exclusion, outlier cleaning, features
+│   ├── geocode.py                   # ✅ OpenStreetMap geocoding of localities (cached, run once)
+│   ├── target_encoder.py            # ✅ Leak-free locality encoding, city-level prior (fit on train folds only)
 │   ├── feature_engineer.py          # ✅ 20+ engineered features (geo, encoding, etc.)
-│   └── pipeline.py                  # ✅ Orchestrates: load → clean → impute → engineer → save
+│   └── pipeline.py                  # ✅ Entry point: real (default) or --source synthetic
 │
 ├── models/
 │   ├── train.py                     # ✅ Trains 5 models, Optuna tunes XGB+LGBM, saves best
@@ -31,10 +35,10 @@ priceXplain/
 │   ├── explain.py                   # ✅ SHAP TreeExplainer, global+local explanations
 │   ├── features.py                  # ✅ Leak-free feature selection + cross-fitted predictions
 │   └── artifacts/                   # ✅ Saved model, explainer, plots, metrics JSON
-│       ├── best_model.pkl           # XGBoost (1.2 MB)
+│       ├── best_model.pkl           # XGBoost on log(price)
 │       ├── model_comparison.json    # All 5 model metrics
-│       ├── feature_names.json       # 27 feature names (ordered)
-│       ├── target_encoder.json      # Train-fitted locality/builder encoder (Valuation tab)
+│       ├── feature_names.json       # 49 feature names (ordered)
+│       ├── target_encoder.json      # Train-fitted locality encoder (Valuation tab)
 │       ├── crossfit.pkl             # 5 fold models + encoders → out-of-fold prices (Deal Finder)
 │       ├── residuals.png            # Residual scatter plot
 │       ├── error_by_city.png        # MAE by city bar chart
@@ -54,22 +58,26 @@ priceXplain/
 │   │   ├── artifacts.py             # ✅ Cached loaders for model, encoder, crossfit, data
 │   │   ├── filters.py               # ✅ Sidebar filter widgets + apply logic
 │   │   ├── charts.py                # ✅ Plotly map, deal table, yield benchmark, KPI cards
-│   │   └── shap_plots.py            # ✅ SHAP waterfall + force plot rendering
+│   │   └── shap_plots.py            # ✅ SHAP % breakdown chart + top-factor text
 │   └── assets/
 │       └── style.css                # ✅ Custom CSS theme (blue accents, card style)
 │
 ├── data/
-│   ├── raw/
-│   │   └── synthetic_listings.csv   # ✅ 5,500 rows, 17 columns (raw format)
+│   ├── raw/                         # git-ignored
+│   │   ├── metro_housing/*.csv      # Real dataset from Kaggle (download separately)
+│   │   └── synthetic_listings.csv   # Synthetic test data
+│   ├── reference/
+│   │   └── locality_coords.csv      # ✅ Geocode cache (committed)
 │   ├── processed/
-│   │   └── listings_processed.csv   # ✅ 5,500 rows, 43 columns (feature-engineered)
+│   │   └── listings_processed.csv   # ✅ 14,372 real listings, 55 columns (committed)
 │   └── sample/                      # Empty (for small demo datasets)
 │
 ├── notebooks/                       # Empty (for EDA/modeling Jupyter notebooks)
 │
 ├── tests/
 │   ├── test_app.py                  # ✅ App logic + headless app run
-│   └── test_leakage.py              # ✅ Target-leakage guards
+│   ├── test_leakage.py              # ✅ Target-leakage guards
+│   └── test_real_data.py            # ✅ Real-data loader, cleaning, features, encoder priors
 │
 └── docs/                            # ← YOU ARE HERE
     ├── PROJECT_OVERVIEW.md
@@ -83,51 +91,38 @@ priceXplain/
 ## Data Flow
 
 ```
-┌─────────────────────┐
-│  synthetic_generator │  (or future: magicbricks/housing scrapers)
-│  5,500 raw listings  │
-└──────────┬──────────┘
-           ▼
-┌─────────────────────┐
-│  pipeline/cleaner    │  Parse ₹ prices, areas, BHK, age, floor strings
-│  5,500 → 5,500 rows │
-└──────────┬──────────┘
-           ▼
-┌─────────────────────┐
-│  pipeline/imputer    │  KNN impute area/age, mode fill bath, fill categoricals
-│  5,500 → 5,500 rows │
-└──────────┬──────────┘
-           ▼
-┌─────────────────────┐
-│  pipeline/engineer   │  +21 columns: price/sqft, geo, one-hot, ordinal; + listing_id
-│  21 cols → 43 cols   │
-└──────────┬──────────┘
-           ▼
-┌─────────────────────┐
-│  models/train.py     │  5 models trained, Optuna tunes XGB+LGBM (50 trials each)
-│  Best: XGBoost R²=.967
-└──────────┬──────────┘
-           ▼
-┌─────────────────────┐
-│  models/explain.py   │  SHAP TreeExplainer → global plots + local explanations
-└──────────┬──────────┘
-           ▼
-┌─────────────────────┐
-│  app/app.py          │  Streamlit: 3 tabs, sidebar filters, SHAP visualizations
-│                      │
-└─────────────────────┘
+┌──────────────────────────┐
+│ scrapers/metro_housing   │  6 Kaggle CSVs → 29,135 listings (duplicates dropped)
+└────────────┬─────────────┘
+             ▼
+┌──────────────────────────┐
+│ pipeline/real_pipeline   │  Exclude Mumbai & Kolkata → 15,935
+│   clean_real             │  Bounds + ₹1,500/sqft floor + locality outliers → 14,372
+│   add_features           │  Amenities, coords (geocode cache), dist to centre, one-hot
+└────────────┬─────────────┘
+             ▼
+┌──────────────────────────┐
+│ models/train.py          │  log(price); fold-fitted locality encoder; 5 models,
+│                          │  Optuna tunes XGB + LGBM; cross-fit 5 fold models
+└────────────┬─────────────┘
+             ▼
+┌──────────────────────────┐
+│ app/app.py               │  Deal Finder (cross-fitted prices), Valuation, Yield;
+│                          │  SHAP % breakdowns
+└──────────────────────────┘
 ```
 
 ## Key Config (config/settings.py)
 
 ```python
-CITIES = {
+CITIES = {   # city-centre coordinates; Mumbai/Pune/Kolkata kept for the synthetic data and geocoder
     "Bangalore": {"lat": 12.9716, "lng": 77.5946},
     "Mumbai":    {"lat": 19.0760, "lng": 72.8777},
     "Pune":      {"lat": 18.5204, "lng": 73.8567},
     "Hyderabad": {"lat": 17.3850, "lng": 78.4867},
     "Delhi NCR": {"lat": 28.6139, "lng": 77.2090},
     "Chennai":   {"lat": 13.0827, "lng": 80.2707},
+    "Kolkata":   {"lat": 22.5726, "lng": 88.3639},
 }
 
 MODEL_CONFIG = {
@@ -140,7 +135,7 @@ MODEL_CONFIG = {
 APP_CONFIG = {
     "page_title": "PriceXplain",
     "page_icon": "🏠",
-    "default_threshold_pct": 10,
+    "default_threshold_pct": 25,
 }
 
 PRICE_MULTIPLIERS = {"Cr": 10_000_000, "Lac": 100_000, "L": 100_000, "K": 1_000}

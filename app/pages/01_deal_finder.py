@@ -1,100 +1,193 @@
 """
-Deal Finder — highlights underpriced properties where predicted > listed price.
+Deal Finder — listings priced below the model's fair value.
+
+Site plan (map) and Area Statement (ranked schedule) share one selection: the
+plot chosen in the schedule is drawn in focus violet on the map, and its
+dimension-string explanation opens beneath.
 """
 
 import numpy as np
 import pandas as pd
 import streamlit as st
 
-from app.components.artifacts import load_crossfit, load_fold_explainers
-from app.components.charts import create_deal_map, create_deal_table, create_kpi_cards
-from app.components.shap_plots import render_shap_waterfall, get_top_shap_reason
-from models.features import crossfit_predict
+from config.settings import APP_CONFIG
+from models.explain import _fmt_price
+from app.components.artifacts import fold_shap, scored_listings
+from app.components.charts import site_plan
+from app.components import plan
+
+# Gaps this large are more often data errors (mistyped price/area) than
+# bargains; flag them rather than present them as the best deals.
+VERIFY_GAP_PCT = 50
+MAX_ROWS = 200
+ALL = "All cities"
+BUDGET_STEPS = [20, 30, 40, 50, 75, 100, 150, 200, 300, 500, 1000, 100000]  # ₹ lakhs
+
+
+def _budget_label(lakhs: int) -> str:
+    if lakhs >= 100000:
+        return "No limit"
+    return f"₹{lakhs / 100:g} Cr" if lakhs >= 100 else f"₹{lakhs}L"
+
+
+def _short(text: str, n: int = 24) -> str:
+    return text if len(text) <= n else text[: n - 1].rstrip() + "…"
+
+
+def plot_no(listing_id: int) -> str:
+    return f"P-{int(listing_id):05d}"
+
+
+def _filters(cities: list[str]):
+    c1, c2, c3 = st.columns([2.2, 1.5, 1.9], gap="medium")
+    with c1:
+        # Lead with one legible city sheet; "All cities" draws four small sheets.
+        default = "Bangalore" if "Bangalore" in cities else ALL
+        city = st.segmented_control("City", cities + [ALL], default=default, key="df_city") or ALL
+    with c2:
+        threshold = st.slider("Below fair value by at least", 10, 60,
+                              APP_CONFIG["default_threshold_pct"], step=5, format="%d%%", key="df_threshold")
+    with c3:
+        bhk = st.pills("Bedrooms (BHK) — any if none selected", [1, 2, 3, 4, 5, 6],
+                       selection_mode="multi", key="df_bhk")
+    with st.expander("Budget and data-quality filters"):
+        b1, b2 = st.columns([3, 2], gap="medium")
+        with b1:
+            budget = st.select_slider("Listed price", options=BUDGET_STEPS, value=(BUDGET_STEPS[0], BUDGET_STEPS[-1]),
+                                      format_func=_budget_label, key="df_budget")
+        with b2:
+            show_verify = st.toggle(f"Include gaps of {VERIFY_GAP_PCT}%+ (likely data errors)",
+                                    value=True, key="df_verify")
+    return city, threshold, bhk, budget, show_verify
 
 
 def render(df, model, explainer, feature_names):
-    """Render the Deal Finder tab."""
+    """Render the Deal Finder sheet."""
+    scored, X = scored_listings()
+    cities = sorted(scored["city"].unique().tolist())
 
-    st.markdown("### 🔍 Deal Finder")
-    st.caption(
-        "Properties priced below our model's fair market value. Each listing is "
-        "priced by a model that never saw it during training."
+    st.markdown(
+        '<p class="lede">Each listing is priced by a model that never saw it in training, so the gap '
+        'between its asking price and fair value is real, not an echo. Prices are 2020 asking prices; '
+        'a deal is cheap <i>relative to similar listings</i>.</p>',
+        unsafe_allow_html=True,
     )
+    city, threshold, bhk, budget, show_verify = _filters(cities)
 
-    # ── Threshold slider ────────────────────────────────────────────────
-    threshold = st.slider(
-        "Minimum discount (% below predicted price)",
-        min_value=0,
-        max_value=50,
-        value=10,
-        step=1,
-        key="deal_threshold",
-    )
+    d = scored[scored["gap_pct"] >= threshold]
+    if city != ALL:
+        d = d[d["city"] == city]
+    if bhk:
+        d = d[d["bedrooms"].isin(bhk)]
+    lo, hi = budget
+    d = d[(d["price"] >= lo * 1e5) & (d["price"] <= hi * 1e5)]
+    if not show_verify:
+        d = d[d["gap_pct"] < VERIFY_GAP_PCT]
+    # Credible deals first; likely data errors (50%+ gaps) follow, still listed.
+    d = d.assign(_verify=d["gap_pct"] >= VERIFY_GAP_PCT).sort_values(
+        ["_verify", "gap_pct"], ascending=[True, False])
 
-    # ── Compute predictions ─────────────────────────────────────────────
-    # Out-of-fold ("cross-fitted") predictions: a model scoring listings it
-    # was trained on mostly echoes their listed price, hiding real gaps.
-    if df.empty:
-        st.info("No listings match the current filters.")
+    n_verify = int((d["gap_pct"] >= VERIFY_GAP_PCT).sum())
+    if d.empty:
+        st.markdown(plan.empty(
+            f"No plots are {threshold}% or more below fair value with these filters. "
+            "<b>Lower the threshold</b>, clear the bedroom filter, or widen the budget."
+        ), unsafe_allow_html=True)
         return
-    X, predictions, folds = crossfit_predict(df, load_crossfit(), feature_names)
-    fold_explainers = load_fold_explainers() if explainer is not None else None
 
-    df = df.copy()
-    df["predicted_price"] = predictions
-    df["gap"] = df["predicted_price"] - df["price"]
-    df["gap_pct"] = (df["gap"] / df["predicted_price"]) * 100
+    shown = d.head(MAX_ROWS)  # keeps scored's index: row → feature matrix
 
-    # ── Filter deals ────────────────────────────────────────────────────
-    deals = df[df["gap_pct"] >= threshold].sort_values("gap_pct", ascending=False)
+    # Selection lives in the schedule; read it first so the site plan can focus it.
+    sel_rows = (st.session_state.get("deal_schedule") or {}).get("selection", {}).get("rows", [])
+    sel_pos = sel_rows[0] if sel_rows and sel_rows[0] < len(shown) else 0
+    selected = shown.iloc[sel_pos]
 
-    # Add top SHAP reason for each deal (sample for performance)
-    if not deals.empty and fold_explainers is not None:
-        sample_size = min(100, len(deals))
-        sample_idx = deals.head(sample_size).index
-        reasons = []
-        for idx in sample_idx:
-            reason = get_top_shap_reason(fold_explainers[folds[idx]], X.loc[idx].values, feature_names)
-            reasons.append(reason)
-        deals.loc[sample_idx[:len(reasons)], "top_shap_reason"] = reasons
+    aside = (f"<b>{len(d):,}</b> plots ≥{threshold}% below fair value · median gap "
+             f"<b>{d['gap_pct'].median():.0f}%</b>"
+             + (f" · <b>{n_verify:,}</b> to verify" if n_verify else ""))
 
-    # ── KPI Cards ───────────────────────────────────────────────────────
-    create_kpi_cards(deals)
+    left, right = st.columns([7, 5], gap="medium")
+    with left:
+        where = city if city != ALL else "4 cities"
+        st.markdown(plan.sheet_head(f"Site plan — {where}", aside), unsafe_allow_html=True)
+        st.plotly_chart(
+            site_plan(d.head(4000), None if city == ALL else city, int(selected["listing_id"]), VERIFY_GAP_PCT),
+            width="stretch", config={"displayModeBar": False, "scrollZoom": True}, key="site_plan",
+        )
+        st.markdown(plan.plan_key(VERIFY_GAP_PCT), unsafe_allow_html=True)
 
-    st.markdown("---")
-
-    # ── Map + Table layout ──────────────────────────────────────────────
-    view = st.radio("View", ["🗺 Map", "📋 Table", "Both"], horizontal=True, key="deal_view")
-
-    if view in ("🗺 Map", "Both"):
-        st.plotly_chart(create_deal_map(deals), use_container_width=True)
-
-    if view in ("📋 Table", "Both"):
-        display_df = create_deal_table(deals)
+    with right:
+        more = f" · top {MAX_ROWS} shown" if len(d) > MAX_ROWS else ""
+        st.markdown(plan.sheet_head("Area statement", f"Ranked by gap, verify last{more} · select a row"),
+                    unsafe_allow_html=True)
+        shap_map = fold_shap((int(selected["listing_id"]),))
+        # Fixed columns, narrow enough for 5/12 and 390px: no sideways scroll.
+        # Gap is floored so nothing under the verify line reads "50%".
+        table = pd.DataFrame({
+            "Plot": shown["listing_id"].map(plot_no).values,
+            "Below": np.floor(shown["gap_pct"]).astype(int).values,
+            "Listed": (shown["price"] / 1e5).values,
+            "Fair value": (shown["predicted_price"] / 1e5).values,
+            "Locality": [_short(v) for v in (shown["locality"] + np.where(city == ALL, ", " + shown["city"], ""))],
+        })
+        verify_rows = shown["gap_pct"].values >= VERIFY_GAP_PCT
+        styled = (table.style
+                  .format({"Below": "{:d}%", "Listed": "{:.1f}L", "Fair value": "{:.1f}L"})
+                  .apply(lambda col: [f"color: {plan.VERIFY if v else plan.BELOW}; font-weight: 650"
+                                      for v in verify_rows], subset=["Below"]))
         st.dataframe(
-            display_df,
-            use_container_width=True,
-            height=400,
+            styled, key="deal_schedule", on_select="rerun", selection_mode="single-row",
+            hide_index=True, width="stretch", height=478,
+            column_config={
+                "Plot": st.column_config.TextColumn(width=72),
+                "Below": st.column_config.TextColumn("Below", width=52),
+                "Listed": st.column_config.TextColumn("Listed ₹", width=60),
+                "Fair value": st.column_config.TextColumn("Fair ₹", width=62),
+                "Locality": st.column_config.TextColumn(width="medium"),
+            },
         )
 
-    # ── Detail expanders for top 5 deals ────────────────────────────────
-    if not deals.empty and fold_explainers is not None:
-        st.markdown("### 🔬 Top Deal Breakdowns")
-        for i, (idx, row) in enumerate(deals.head(5).iterrows()):
-            title = row.get("title", f"Property {i+1}")
-            gap_pct = row.get("gap_pct", 0)
-            with st.expander(f"#{i+1} — {title} (↓ {gap_pct:.1f}% below prediction)"):
-                col1, col2, col3 = st.columns(3)
-                with col1:
-                    st.metric("Listed Price", f"₹{row['price']/1e5:.1f}L")
-                with col2:
-                    st.metric("Predicted Price", f"₹{row['predicted_price']/1e5:.1f}L")
-                with col3:
-                    st.metric("You Save", f"₹{row['gap']/1e5:.1f}L")
+    _detail(selected, X, scored, shap_map, feature_names)
 
-                details_cols = ["city", "locality", "bedrooms", "area_sqft", "furnishing", "age_years"]
-                detail_data = {c.replace("_", " ").title(): row.get(c, "N/A") for c in details_cols if c in row.index}
-                st.table(pd.DataFrame(detail_data, index=["Value"]).T.astype(str))
 
-                st.markdown("**SHAP Explanation:**")
-                render_shap_waterfall(fold_explainers[folds[idx]], X.loc[idx].values, feature_names)
+def _detail(s: pd.Series, X: pd.DataFrame, scored: pd.DataFrame, shap_map: dict, feature_names):
+    lid = int(s["listing_id"])
+    verify = s["gap_pct"] >= VERIFY_GAP_PCT
+    st.markdown(plan.sheet_head(f"{plot_no(lid)} · {s['title']}",
+                                "Priced by a model that never saw this listing", cls="detail"),
+                unsafe_allow_html=True)
+    a, b = st.columns([4, 8], gap="large")
+    loc_rows = scored[(scored["city"] == s["city"]) & (scored["locality"] == s["locality"])]
+    with a:
+        st.markdown(
+            plan.stamp("verify" if verify else "below",
+                       "Verify — likely data error" if verify else "Below fair value",
+                       f"{int(np.floor(s['gap_pct']))}%"),
+            unsafe_allow_html=True,
+        )
+        st.markdown(plan.statement([
+            ("Listed price", _fmt_price(s["price"]), ""),
+            ("Fair value", _fmt_price(s["predicted_price"]), "model estimate, ±15% typical error"),
+            ("Difference", _fmt_price(s["predicted_price"] - s["price"]), ""),
+            ("Carpet area", f"{s['area_sqft']:,.0f} sq ft", f"{int(s['bedrooms'])} BHK · "
+             f"{'resale' if s['resale'] else 'new construction'}"),
+            ("Listed price / sq ft", f"₹{s['price_per_sqft']:,.0f}", ""),
+            (f"Median in {s['locality']}", f"₹{loc_rows['price_per_sqft'].median():,.0f}",
+             f"{len(loc_rows):,} listings"),
+        ], head=("Statement", "₹"), emphasize={1}), unsafe_allow_html=True)
+        if verify:
+            st.markdown(
+                '<p class="dim-note">A gap this large usually means the price or area was mistyped in the '
+                'source listing. Check the original before treating it as a bargain.</p>',
+                unsafe_allow_html=True,
+            )
+    with b:
+        if lid in shap_map:
+            sv, base = shap_map[lid]
+            sv = np.array(sv)
+            x = dict(zip(feature_names, X.loc[s.name].values))
+            st.markdown(plan.dimension_string(sv, base, feature_names, x, s["locality"], s["city"],
+                                              listed=float(s["price"])), unsafe_allow_html=True)
+            st.markdown(f'<p class="dim-note">{plan.explanation_sentence(sv, feature_names)} Each line '
+                        'scales the running price by its effect; the chain closes exactly on the fair value.</p>',
+                        unsafe_allow_html=True)

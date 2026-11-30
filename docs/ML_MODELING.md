@@ -2,19 +2,22 @@
 
 ## Overview
 
-Five models are trained and compared on **log(price)**. XGBoost and LightGBM get Optuna hyperparameter tuning (50 trials each). The best model (by test MAPE) is saved along with SHAP explanations, a train-only target encoder, and 5 cross-fitted fold models for the Deal Finder.
+Five models are trained on **log(price)** using 14,372 real listings (see
+`DATA_PIPELINE.md`). XGBoost and LightGBM get Optuna tuning (50 trials each).
+The best model (by test MAPE) is saved with a train-only locality encoder and
+5 cross-fitted fold models for the Deal Finder.
 
-**Run training:**
+**Run training** (~15 min):
 ```bash
-cd priceXplain
 python -m models.train
+OPTUNA_TRIALS=2 python -m models.train   # quick smoke run
 ```
 
-**Output artifacts** (all saved to `models/artifacts/`):
-- `best_model.pkl` — serialized best model (joblib); predicts log(price)
+**Output artifacts** (`models/artifacts/`, committed; pickles compressed):
+- `best_model.pkl` — best model (joblib); predicts log(price)
 - `model_comparison.json` — metrics for all 5 models + out-of-fold (`crossfit_oof`)
-- `feature_names.json` — ordered list of 27 feature names
-- `target_encoder.json` — locality/builder encoder fitted on training rows only
+- `feature_names.json` — ordered list of 49 feature names
+- `target_encoder.json` — locality encoder fitted on training rows only
 - `crossfit.pkl` — 5 fold models + their encoders + listing→fold map
 - `*.png` — evaluation and SHAP plots
 
@@ -24,50 +27,69 @@ Always predict with `models.features.predict_price(model, X)` — it applies `ex
 
 ## Model Comparison Results
 
-Test set (20% held out), metrics in ₹:
+Test set (20% held out, 2,875 listings):
 
-| Model | RMSE | MAE | MAPE | R² |
-|-------|------|-----|------|----|
-| Linear Regression | ₹134.6L | ₹43.1L | 21.84% | 0.592 |
-| Ridge Regression | ₹138.3L | ₹43.6L | 21.87% | 0.569 |
-| Random Forest (n=200) | ₹86.2L | ₹32.0L | 15.98% | 0.833 |
-| **XGBoost (Optuna)** | **₹55.3L** | **₹24.6L** | **12.85%** | **0.931** |
-| LightGBM (Optuna) | ₹67.7L | ₹26.4L | 13.48% | 0.897 |
+| Model | Typical error (MdAPE) | MAPE | R² (log price) | R² (₹) | MAE |
+|-------|----------------------|------|----------------|--------|-----|
+| Linear Regression | 22.8% | 35.2% | 0.603 | 0.530 | ₹36.5L |
+| Ridge Regression | 22.9% | 35.2% | 0.604 | 0.529 | ₹36.5L |
+| Random Forest (n=200) | 14.4% | 29.1% | 0.680 | 0.691 | ₹28.1L |
+| **XGBoost (Optuna)** | **15.3%** | **26.6%** | **0.714** | **0.593** | **₹28.2L** |
+| LightGBM (Optuna) | 15.7% | 27.1% | 0.710 | 0.615 | ₹28.5L |
 
-**🏆 Winner: XGBoost** — best on every metric.
+**🏆 Winner: XGBoost** — best MAPE and log R². Random Forest has a slightly
+lower median error but a worse tail.
 
-Out-of-fold predictions over all 5,500 listings (what the Deal Finder uses): MAPE 13.5%, R² 0.936.
+**How to read these.** Median absolute % error (MdAPE) is the *typical* miss:
+half of predictions are within 15.3% of the asking price. MAPE is pulled up by a
+long tail of listings with odd asking prices. R² in ₹ is dominated by a few
+very expensive listings; R² on log price is what the model optimises and the
+fairer summary.
 
-### Why these are lower than the old numbers (R² 0.967, MAPE 3.5%)
+**Out-of-fold, all 14,372 listings** (what the Deal Finder uses): MdAPE 15.3%,
+MAPE 27.6%, R² (log) 0.702.
 
-The old model leaked the target: `price_per_sqft` (= price / area) was an input,
-and locality/builder encodings were averaged over every listing including the
-row itself. The model was mostly reading the price back out of its inputs.
-The synthetic generator multiplies every price by `Normal(1, 0.15)` noise, so
-~12–13% MAPE is close to the floor any model can reach — 3.5% was only
-possible because of the leak. See `docs/DATA_PIPELINE.md` → Target Leakage.
+| City | Typical error (MdAPE) | MAPE |
+|------|----------------------|------|
+| Hyderabad | 10.0% | 14.9% |
+| Chennai | 14.3% | 24.6% |
+| Delhi NCR | 15.8% | 34.1% |
+| Bangalore | 19.1% | 29.9% |
+
+### Known limitation: pull toward the middle
+
+The model over-predicts cheap listings and under-predicts expensive ones
+(median signed error: +18.5% under ₹30L, −16.7% above ₹1.5 Cr). Cheap listings
+are therefore more likely to show up as "deals". The source data also drops
+everything under ₹20L, which makes the cheap end harder to learn.
+
+### Why these numbers are lower than the synthetic ones (R² 0.93)
+
+The synthetic data had clean ±15% noise. Real asking prices vary for reasons
+the data doesn't record (floor, age, condition, view, negotiability) and
+include entry errors. ~15% typical error is reasonable for asking-price models
+built on listing attributes alone.
 
 ### Why log(price)
 
-Prices are built multiplicatively (area × rate × premiums × noise) and span
-₹11L–₹28 Cr. Trained on raw ₹ with squared error, the model ignored cheap
-homes (44% MAPE under ₹30L) and predicted negative prices for some. On
-log(price) that band drops to ~17% and every prediction is positive.
+Prices are multiplicative (area × rate × premiums) and span ₹20L to ₹30 Cr+.
+Trained on raw ₹ with squared error, models neglect cheap homes and can
+predict negative prices. On log(price) every prediction is positive and the
+loss tracks relative error.
 
 ---
 
 ## Training Details
 
 ### Data Split
-- **80/20** train/test split
-- **Stratified by city** (ensures proportional representation)
-- Random state = 42 for reproducibility
+- **80/20** train/test split, **stratified by city**, random state 42
 
-### Feature Selection
-- 27 features (see `feature_names.json`): 25 numeric columns from the pipeline
-  plus `locality_encoded` / `builder_encoded` from the fold-fitted `TargetEncoder`
-- Excluded: `price`, `price_per_sqft`, `listing_id`, and non-numeric metadata
-  (title, url, posted_date, listing_type, builder, locality, city, amenities, age_bucket, property_type)
+### Features (49)
+- 48 numeric columns from the pipeline (area, bedrooms, new/resale, 35
+  amenity flags, amenities_known, amenity_score, lat/lng, geo_known,
+  dist_to_cbd, 4 city one-hots) plus `locality_encoded` from the fold-fitted
+  `TargetEncoder` (smoothed toward the city mean)
+- Excluded: `price`, `price_per_sqft`, `listing_id`, text columns
 - Target: `log(price)`
 
 ### Cross-fitted predictions (Deal Finder)
@@ -94,8 +116,7 @@ min_child_weight: [1, 10]
 
 - **50 trials**, TPE sampler, 5-fold CV
 - Objective: minimize CV RMSE of log(price) (≈ relative error)
-- XGBoost Optuna took ~5 minutes
-- LightGBM Optuna took ~3 minutes
+- XGBoost Optuna took ~6 minutes, LightGBM ~7 minutes
 
 ---
 
@@ -122,9 +143,9 @@ Three levels of explanation:
 - **Dependence plots** for top 5 features:
   - `area_sqft`
   - `locality_encoded`
-  - `age_years`
-  - `lng`
-  - `property_type_Villa`
+  - `lat`
+  - `dist_to_cbd`
+  - `amenities_known`
 
 SHAP values are in log-price units (the model's output).
 
@@ -133,7 +154,7 @@ For a single property, returns:
 ```python
 {
     "shap_values": [0.11, -0.27, ...],        # per-feature, log-price units
-    "base_value": 16.3,                         # mean log(price) ≈ ₹1.2 Cr
+    "base_value": 15.81,                        # mean log(price) ≈ ₹74L
     "feature_contributions": [                  # sorted by |magnitude|
         ("locality_encoded", -0.27),            # e^-0.27 − 1 = −24%
         ("area_sqft", 0.11),                    # +12%
@@ -144,7 +165,7 @@ For a single property, returns:
 
 #### 3. Natural Language Explanation (`generate_explanation_text()`)
 Produces human-readable text like:
-> "This 3BHK in Banashankari, Bangalore has a predicted fair value of ₹85.1L. Key factors driving the prediction higher: city (Bangalore) (+3%), building age (+2%). Factors pulling the price down: locality premium (-24%), furnishing level (-4%)."
+> "This 2BHK in Kondapur, Hyderabad has a predicted fair value of ₹54.4L. Key factors driving the prediction higher: locality premium (+8%), distance to CBD (+1%). Factors pulling the price down: floor area (-27%), amenities recorded (-3%)."
 
 Effects are multiplicative (e^shap − 1), so they compound rather than add.
 
@@ -153,7 +174,8 @@ Effects are multiplicative (e^shap − 1), so they compound rather than add.
 The `_pretty_feature()` function maps internal names to readable labels:
 ```python
 "area_sqft"           → "floor area"
-"city_Mumbai"         → "city (Mumbai)"
+"city_Chennai"        → "city (Chennai)"
+"amen_lift_available" → "lift"
 "dist_to_cbd"         → "distance to CBD"
 "furnishing_encoded"  → "furnishing level"
 "locality_encoded"    → "locality premium"

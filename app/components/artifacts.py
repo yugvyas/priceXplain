@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import joblib
+import numpy as np
 import pandas as pd
 import shap
 import streamlit as st
@@ -79,3 +80,35 @@ def load_model_metrics() -> dict:
 @st.cache_data
 def load_data() -> pd.DataFrame:
     return pd.read_csv(DATA_PATH)
+
+
+@st.cache_data(show_spinner="Pricing every listing…")
+def scored_listings() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    Every listing priced by the fold model that never saw it (cross-fitted),
+    plus the feature matrix each was priced from. Computed once per session.
+    """
+    from models.features import crossfit_predict
+
+    df = load_data()
+    X, preds, folds = crossfit_predict(df, load_crossfit(), load_feature_names())
+    df = df.assign(predicted_price=preds.values, fold=folds.values)
+    df["gap_pct"] = (df["predicted_price"] - df["price"]) / df["predicted_price"] * 100
+    return df, X.astype(float)
+
+
+@st.cache_data(show_spinner=False, max_entries=64)
+def fold_shap(listing_ids: tuple[int, ...]) -> dict[int, tuple[list[float], float]]:
+    """SHAP values (log-price units) and base value per listing, from its own
+    fold model, so explanations always match the price shown."""
+    df, X = scored_listings()
+    explainers = load_fold_explainers()
+    rows = df[df["listing_id"].isin(listing_ids)]
+    out: dict[int, tuple[list[float], float]] = {}
+    for fold, part in rows.groupby("fold"):
+        exp = explainers[int(fold)]
+        sv = exp.shap_values(X.loc[part.index].values)
+        base = float(np.ravel(exp.expected_value)[0])
+        for lid, row_sv in zip(part["listing_id"], np.atleast_2d(sv)):
+            out[int(lid)] = (row_sv.tolist(), base)
+    return out

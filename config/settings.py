@@ -12,6 +12,7 @@ CITIES = {
     "Hyderabad": {"lat": 17.3850, "lng": 78.4867},
     "Delhi NCR": {"lat": 28.6139, "lng": 77.2090},
     "Chennai": {"lat": 13.0827, "lng": 80.2707},
+    "Kolkata": {"lat": 22.5726, "lng": 88.3639},
 }
 
 # ---------------------------------------------------------------------------
@@ -39,7 +40,7 @@ MODEL_CONFIG = {
 APP_CONFIG = {
     "page_title": "PriceXplain",
     "page_icon": "🏠",
-    "default_threshold_pct": 10,
+    "default_threshold_pct": 25,  # ~1.5× the model's typical error
     "github_url": "https://github.com/yugvyas/priceXplain",
 }
 

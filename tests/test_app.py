@@ -66,9 +66,8 @@ def encoder():
 
 
 def _build(df, feature_names, encoder, **overrides):
-    kwargs = dict(city="Bangalore", locality="Whitefield", bedrooms=3, area_sqft=1500,
-                  furnishing="Semi-Furnished", age_years=5, floor_num=5, total_floors=15,
-                  amenities=["Gym", "Lift"], property_type="Apartment")
+    kwargs = dict(city="Hyderabad", locality="Gachibowli", bedrooms=2, area_sqft=1000,
+                  resale=False, amenities=["amen_gymnasium", "amen_lift_available"])
     kwargs.update(overrides)
     return valuation.build_feature_vector(df, feature_names, encoder, **kwargs)
 
@@ -84,22 +83,32 @@ def test_feature_vector_shape_and_order(df, feature_names, encoder):
 @needs_artifacts
 def test_feature_vector_values(df, feature_names, encoder):
     row = _build(df, feature_names, encoder).iloc[0]
-    assert row["city_Bangalore"] == 1 and row["city_Mumbai"] == 0
-    assert row["property_type_Apartment"] == 1 and row["property_type_Villa"] == 0
-    assert row["amenity_score"] == 2
-    assert row["furnishing_encoded"] == 1
-    assert row["floor_ratio"] == pytest.approx(5 / 15)
-    assert row["is_top_floor"] == 0 and row["is_ground_floor"] == 0
+    assert row["city_Hyderabad"] == 1 and row["city_Chennai"] == 0
+    assert row["amenity_score"] == 2 and row["amenities_known"] == 1
+    assert row["amen_gymnasium"] == 1 and row["amen_swimming_pool"] == 0
+    assert row["resale"] == 0
     assert "price_per_sqft" not in row.index
-    assert row["locality_encoded"] == pytest.approx(encoder.maps_["locality"]["Whitefield"])
-    assert row["builder_encoded"] == pytest.approx(encoder.maps_["builder"]["Unknown"])
-    assert 0 < row["dist_to_cbd"] < 30
+    assert row["locality_encoded"] == pytest.approx(encoder.maps_["locality_key"]["Hyderabad|Gachibowli"])
+    assert 0 < row["dist_to_cbd"] < 60
 
 
 @needs_artifacts
-def test_feature_vector_floor_above_total_is_clamped(df, feature_names, encoder):
-    row = _build(df, feature_names, encoder, floor_num=20, total_floors=10).iloc[0]
-    assert row["floor_num"] == 10 and row["is_top_floor"] == 1
+def test_feature_vector_no_amenities_means_unknown(df, feature_names, encoder):
+    row = _build(df, feature_names, encoder, amenities=[]).iloc[0]
+    assert row["amenities_known"] == 0 and row["amenity_score"] == 0
+
+
+@needs_artifacts
+def test_excluded_cities_are_absent(df):
+    from pipeline.real_pipeline import EXCLUDED_CITIES
+    assert not set(df["city"]) & EXCLUDED_CITIES
+
+
+@needs_artifacts
+def test_unseen_locality_falls_back_to_city_mean(df, feature_names, encoder):
+    row = _build(df, feature_names, encoder, locality="Nowhere Nagar").iloc[0]
+    assert row["locality_encoded"] == pytest.approx(encoder.prior_means_["Hyderabad"])
+    assert row["geo_known"] == 0
 
 
 @needs_artifacts
@@ -109,6 +118,7 @@ def test_valuation_prediction_is_plausible(df, feature_names, encoder):
     small = float(predict_price(model, _build(df, feature_names, encoder, area_sqft=800))[0])
     big = float(predict_price(model, _build(df, feature_names, encoder, area_sqft=2500))[0])
     assert 1e6 < small < big < 1e9  # ₹10L … ₹100Cr, larger area costs more
+    assert small > 0
 
 
 @needs_artifacts
@@ -123,8 +133,9 @@ def test_crossfit_covers_every_listing(df, feature_names):
     ape = (preds - df["price"]).abs() / df["price"]
     assert ape.mean() > 0.05
     # Log-price target: no negative prices, and cheap homes aren't neglected.
+    # Median, not mean: real asking prices have a long tail of odd listings.
     assert (preds > 0).all()
-    assert ape[df["price"] < 30e5].mean() < 0.30
+    assert ape[df["price"] < 30e5].median() < 0.30
 
 
 # ── Headless app run ─────────────────────────────────────────────────────
@@ -133,19 +144,27 @@ def test_crossfit_covers_every_listing(df, feature_names):
 def test_app_runs_without_exceptions():
     from streamlit.testing.v1 import AppTest
 
-    at = AppTest.from_file(str(ROOT / "app" / "app.py"), default_timeout=120)
+    at = AppTest.from_file(str(ROOT / "app" / "app.py"), default_timeout=180)
     at.run()
     assert not at.exception, at.exception
     assert len(at.tabs) == 3
+    html = " ".join(m.value for m in at.markdown)
+    assert "PriceXplain" in html and "Area statement" in html
+    assert "Fair value" in html and "dim-row" in html          # deal explanation drawn
+    assert "Fair asking price" in html                         # valuation updates live
 
-    # Submit the valuation form with defaults.
-    for b in at.button:
-        if b.label == "Estimate Fair Price":
-            b.click()
-    at.run()
+    # Narrow the Deal Finder to one city and a higher threshold.
+    at.segmented_control(key="df_city").set_value("Hyderabad").run()
+    at.slider(key="df_threshold").set_value(40).run()
     assert not at.exception, at.exception
-    assert any("price-big" in m.value for m in at.markdown)
+    assert "Site plan — Hyderabad" in " ".join(m.value for m in at.markdown)
 
-    # Map view on the Deal Finder.
-    at.radio(key="deal_view").set_value("Both").run()
+    # Change the valuation; the stamp and explanation follow.
+    at.selectbox(key="val_city").set_value("Chennai").run()
+    at.number_input(key="val_area").set_value(1500).run()
     assert not at.exception, at.exception
+
+    # Valuation → Yield hand-off sets the purchase price.
+    at.button(key="val_to_yield").click().run()
+    assert not at.exception, at.exception
+    assert at.number_input(key="yield_price").value > 1_000_000

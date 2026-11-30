@@ -4,31 +4,44 @@
 
 ## What It Does
 
-PriceXplain is a tool for people buying a home or investing in property in six major Indian cities: Bangalore, Mumbai, Pune, Hyderabad, Delhi NCR and Chennai. It answers three questions that are normally hard to answer without a broker's gut feeling: "Is this property a good deal?", "What should a home like this actually cost?" and "Will renting it out make me money?" The **Deal Finder** looks at thousands of listings, estimates what each one should be worth, and points out the ones priced well below that, on a map and in a table. The **Valuation Calculator** lets you describe any home (city, neighbourhood, size, age, floor, furnishing, amenities) and gives you a fair price with a reasonable range. The **Yield Estimator** takes a purchase price, the expected rent and the running costs, and tells you your yearly return, how many years until the property pays for itself, and how that compares with typical returns in that city. What makes it trustworthy rather than a black box is that every price comes with plain-English reasons, such as "the neighbourhood pulls the price down 24%" or "being a villa adds 12%", so buyers can understand and challenge the number instead of taking it on faith. That helps them avoid overpaying, negotiate with evidence and judge whether a property makes sense as an investment. One caveat: today it runs on 5,500 realistic but made-up listings, so it shows the idea working rather than real current prices. On the technical side, it's an end-to-end Python machine-learning project. A synthetic data generator stands in for the MagicBricks and Housing.com scrapers, which exist as frameworks but still need real page selectors. Its listings have messy Indian price and area text like "₹ 1.25 Cr" or "111.5 sq. m.". A pandas pipeline parses those into numbers, fills in missing values without ever using price, and builds 27 model inputs, including distance to the city centre and one-hot city and property-type columns. Neighbourhood and builder price levels are worked out only from training data, so no listing's own price leaks into its inputs. Five models (linear, ridge, random forest, XGBoost and LightGBM) are trained on log price, with Optuna tuning the two boosting models over 50 trials each using 5-fold cross-validation. XGBoost wins with R² 0.931 and 12.9% average error on held-out listings, close to the best possible given the ±15% random noise built into the data. The Deal Finder uses "cross-fitted" predictions, meaning each listing is priced by a model that never saw it during training, so the gaps it finds are genuine rather than the model echoing back prices it memorised. SHAP turns each prediction into percentage effects per feature, shown as charts and generated sentences. The dashboard is built in Streamlit with Plotly charts, covered by pytest tests that include leakage checks and a headless run of the whole app, and committed to GitHub with its trained models and exact library versions so it can be deployed to Streamlit Community Cloud as is.
+PriceXplain is a tool for people buying a home or investing in property in four major Indian cities: Bangalore, Chennai, Delhi NCR and Hyderabad. It answers three questions that are normally hard to answer without a broker's gut feeling: "Is this property a good deal?", "What should a home like this actually cost?" and "Will renting it out make me money?" The **Deal Finder** looks at over 14,000 real listings, estimates what each one should be worth, and points out the ones priced well below that, on a map and in a table, flagging gaps so large they're more likely a data error than a bargain. The **Valuation Calculator** lets you describe any home (city, neighbourhood, size, bedrooms, new or resale, amenities) and gives you a fair price with a reasonable range. The **Yield Estimator** takes a purchase price, the expected rent and the running costs, and tells you your yearly return, how many years until the property pays for itself, and how that compares with typical returns in that city. What makes it trustworthy rather than a black box is that every price comes with plain-English reasons, such as "this neighbourhood adds 8%" or "the smaller floor area takes off 27%", so buyers can understand and challenge the number instead of taking it on faith. That helps them avoid overpaying, negotiate with evidence and judge whether a property makes sense as an investment. One caveat: the listings are 2020 asking prices, so it shows how the market was priced then, not what homes sell for today. On the technical side, it's an end-to-end Python machine-learning project built on a public CC0 dataset of about 33,000 scraped listings. A pandas pipeline removes duplicates, drops two cities (Mumbai and Kolkata) whose prices barely relate to flat size, which points to scraping errors, and filters mistyped prices by comparing each listing with its own neighbourhood. It then geocodes over 1,000 neighbourhoods with OpenStreetMap and builds 49 model inputs, including distance to the city centre, new versus resale and 35 amenity flags. Neighbourhood price levels are worked out only from training data, so no listing's own price leaks into its inputs. Five models (linear, ridge, random forest, XGBoost and LightGBM) are trained on log price, with Optuna tuning the two boosting models over 50 trials each using 5-fold cross-validation. XGBoost wins: its typical error is 15% (10% in Hyderabad) and it explains 71% of the variation in log price. That's in line with what listing attributes alone can predict, since nothing records floor, age or condition. The Deal Finder uses "cross-fitted" predictions, meaning each listing is priced by a model that never saw it during training, so the gaps it finds are genuine rather than the model echoing back prices it memorised. SHAP turns each prediction into percentage effects per feature, shown as charts and generated sentences. The dashboard is built in Streamlit with Plotly charts, covered by pytest tests that include leakage checks and a headless run of the whole app, and committed to GitHub with its trained models and exact library versions so it can be deployed to Streamlit Community Cloud as is.
 
 ---
 
 ## Features
 
-- 🔍 **Deal Finder** — Find properties priced below ML-predicted fair value, with map visualization
+- 🔍 **Deal Finder** — Find properties priced below ML-predicted fair value, with map visualization and data-error flags
 - 📊 **Valuation Calculator** — Input any property specs → get predicted fair price + SHAP breakdown
 - 💰 **Yield Estimator** — Calculate rental yield and compare against city benchmarks
 - 🧠 **Explainable AI** — SHAP % breakdowns and natural language explanations for every prediction
-- 🏙 **6 Indian Cities** — Bangalore, Mumbai, Pune, Hyderabad, Delhi NCR, Chennai (75 localities)
+- 🏙 **Real data** — 14,372 listings, 1,027 geocoded localities across Bangalore, Chennai, Delhi NCR and Hyderabad
 
 ## Model Performance
 
-| Model | RMSE | MAE | MAPE | R² |
-|-------|------|-----|------|----|
-| Linear Regression | ₹134.6L | ₹43.1L | 21.84% | 0.592 |
-| Ridge Regression | ₹138.3L | ₹43.6L | 21.87% | 0.569 |
-| Random Forest (n=200) | ₹86.2L | ₹32.0L | 15.98% | 0.833 |
-| **XGBoost (Optuna)** | **₹55.3L** | **₹24.6L** | **12.85%** | **0.931** |
-| LightGBM (Optuna) | ₹67.7L | ₹26.4L | 13.48% | 0.897 |
+Test set (20% held out, 2,875 real listings), models trained on log(price):
 
-Test set, 20% held out. Models predict log(price) and use no price-derived inputs
-(see `docs/DATA_PIPELINE.md` → Target Leakage). The synthetic data has ±15% random
-price noise, so ~12–13% MAPE is close to the best any model can do.
+| Model | Typical error (MdAPE) | MAPE | R² (log price) | R² (₹) |
+|-------|----------------------|------|----------------|--------|
+| Linear Regression | 22.8% | 35.2% | 0.603 | 0.530 |
+| Random Forest | 14.4% | 29.1% | 0.680 | 0.691 |
+| **XGBoost (Optuna)** | **15.3%** | **26.6%** | **0.714** | **0.593** |
+| LightGBM (Optuna) | 15.7% | 27.1% | 0.710 | 0.615 |
+
+Typical error by city: Hyderabad 10%, Chennai 14%, Delhi NCR 16%, Bangalore 19%.
+Median error is the fairer headline: a long tail of odd asking prices inflates
+MAPE and a few very expensive homes dominate R² in ₹. No price-derived inputs
+are used (see `docs/DATA_PIPELINE.md` → Target Leakage), and the model tends to
+over-value cheap listings and under-value expensive ones (`docs/ML_MODELING.md`).
+
+## Data
+
+[Housing Prices in Metropolitan Areas of India](https://www.kaggle.com/datasets/ruchi798/housing-prices-in-metropolitan-areas-of-india)
+by ruchi798 on Kaggle, **CC0 public domain**, ~2020 asking prices. The processed
+data (`data/processed/listings_processed.csv`) and geocoded localities
+(`data/reference/locality_coords.csv`, © OpenStreetMap contributors, ODbL) are
+committed. Mumbai and Kolkata are excluded because their source data is
+unreliable. A synthetic generator (`scrapers/synthetic_generator.py`) is kept as
+test data for the string parsers.
 
 ## Quick Start
 
@@ -38,13 +51,13 @@ git clone https://github.com/yugvyas/priceXplain.git
 cd priceXplain
 pip install -r requirements.txt
 
-# Run the dashboard — trained models are committed, no training needed
+# Run the dashboard — processed data and trained models are committed
 streamlit run app/app.py
 
-# Optional: regenerate data and retrain (~10 min), then commit models/artifacts/
-python -m scrapers.synthetic_generator
-python -m pipeline.pipeline
-python -m models.train
+# Optional: rebuild from the raw dataset (~15 min training)
+#   1. Download the Kaggle zip (link above) and unzip into data/raw/metro_housing/
+python -m pipeline.pipeline          # clean + features (uses committed geocode cache)
+python -m models.train               # retrain, then commit models/artifacts/
 ```
 
 ## Project Structure
@@ -53,14 +66,16 @@ python -m models.train
 priceXplain/
 ├── config/settings.py           # Centralized config
 ├── scrapers/
-│   ├── synthetic_generator.py   # Generates 5,500 realistic listings
+│   ├── metro_housing.py         # Loader for the real Kaggle dataset
+│   ├── synthetic_generator.py   # Synthetic test data (5,500 listings)
 │   ├── base_scraper.py          # Abstract scraper base class
 │   └── magicbricks_scraper.py   # MagicBricks scraper framework
 ├── pipeline/
-│   ├── cleaner.py               # Parse ₹ prices, areas, BHK strings
-│   ├── imputer.py               # KNN + mode imputation
-│   ├── feature_engineer.py      # 20+ engineered features
-│   └── pipeline.py              # Orchestrator
+│   ├── real_pipeline.py         # Real data: city exclusion, outlier cleaning, features
+│   ├── geocode.py               # OpenStreetMap geocoding (cached)
+│   ├── target_encoder.py        # Leak-free locality price level
+│   ├── cleaner.py / imputer.py / feature_engineer.py   # Synthetic-data path
+│   └── pipeline.py              # Entry point (real by default)
 ├── models/
 │   ├── train.py                 # Train 5 models with Optuna tuning
 │   ├── evaluate.py              # Metrics and diagnostic plots
@@ -97,9 +112,9 @@ Detailed documentation is in the [`docs/`](docs/) directory:
 
 - **[Project Overview](docs/PROJECT_OVERVIEW.md)** — What this project is, why it stands out
 - **[Architecture](docs/ARCHITECTURE.md)** — Directory structure, data flow, import relationships
-- **[Data Pipeline](docs/DATA_PIPELINE.md)** — Synthetic data generation, cleaning rules, feature engineering
+- **[Data Pipeline](docs/DATA_PIPELINE.md)** — Real data source, city exclusion, cleaning rules, geocoding, features
 - **[ML Modeling](docs/ML_MODELING.md)** — Model comparison, Optuna tuning, SHAP explainability details
-- **[Streamlit App](docs/STREAMLIT_APP.md)** — App layout, component APIs, what needs building
+- **[Streamlit App](docs/STREAMLIT_APP.md)** — App layout, component APIs
 - **[Current Status](docs/CURRENT_STATUS.md)** — What's done, what's left, how to run
 
 ## License
