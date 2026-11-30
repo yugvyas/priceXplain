@@ -45,7 +45,7 @@ st.set_page_config(page_title="PriceXplain", page_icon="🏠", layout="wide")
 **Responsibilities:**
 - Load CSS from `app/assets/style.css` via `st.markdown(..., unsafe_allow_html=True)`
 - Load model from `models/artifacts/best_model.pkl` using `@st.cache_resource`
-- Load SHAP explainer from `models/artifacts/shap_explainer.pkl` using `@st.cache_resource`
+- Build the SHAP explainer with `shap.TreeExplainer(model)` using `@st.cache_resource` (not saved to disk)
 - Load feature names from `models/artifacts/feature_names.json`
 - Load processed data from `data/processed/listings_processed.csv` using `@st.cache_data`
 - Render sidebar filters using `app.components.filters.render_sidebar_filters(df)`

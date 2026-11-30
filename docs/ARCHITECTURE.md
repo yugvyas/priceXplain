@@ -32,7 +32,6 @@ priceXplain/
 │   ├── features.py                  # ✅ Leak-free feature selection + cross-fitted predictions
 │   └── artifacts/                   # ✅ Saved model, explainer, plots, metrics JSON
 │       ├── best_model.pkl           # XGBoost (1.2 MB)
-│       ├── shap_explainer.pkl       # TreeExplainer (2.9 MB)
 │       ├── model_comparison.json    # All 5 model metrics
 │       ├── feature_names.json       # 27 feature names (ordered)
 │       ├── target_encoder.json      # Train-fitted locality/builder encoder (Valuation tab)

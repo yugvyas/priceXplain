@@ -32,7 +32,6 @@
 - [x] `models/explain.py` — SHAP global + local + natural language
 - [x] `models/artifacts/best_model.pkl` — XGBoost on log(price), R²=0.931, MAPE=12.9% (leak-free) ✅ SAVED
 - [x] `models/artifacts/target_encoder.json`, `crossfit.pkl` — train-only encoder, 5 fold models for the Deal Finder ✅ SAVED
-- [x] `models/artifacts/shap_explainer.pkl` — TreeExplainer ✅ SAVED
 - [x] `models/artifacts/model_comparison.json` — all 5 model metrics ✅ SAVED
 - [x] `models/artifacts/feature_names.json` — 27 feature names ✅ SAVED
 - [x] 11 evaluation/SHAP PNG plots ✅ SAVED
@@ -81,7 +80,7 @@
 
 6. **Deployment** — Deploy to Streamlit Community Cloud
    - Add `.streamlit/config.toml` with theme
-   - Ensure model/data files are committed (or use Git LFS)
+   - Model/data files are committed and versions pinned ✅ — pick Python 3.12+ in the Cloud app settings
 
 ---
 
@@ -101,7 +100,7 @@ python -m pipeline.pipeline
 
 # 4. Train models (takes ~8 minutes with Optuna)
 python -m models.train
-# → models/artifacts/best_model.pkl + shap_explainer.pkl + plots
+# → models/artifacts/best_model.pkl + crossfit.pkl + target_encoder.json + plots
 
 # 5. Run the Streamlit app
 streamlit run app/app.py

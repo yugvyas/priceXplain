@@ -18,10 +18,11 @@ ENV/
 # Environment variables
 .env
 
-# Model artifacts
+# Model artifacts — pickles are ignored except the trained models the app
+# loads, which are committed so the app runs without retraining.
 *.pkl
 *.joblib
-models/artifacts/
+!models/artifacts/*.pkl
 
 # Raw data (too large for git)
 data/raw/

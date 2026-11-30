@@ -31,18 +31,18 @@ price noise, so ~12–13% MAPE is close to the best any model can do.
 ## Quick Start
 
 ```bash
-# Clone and install
-git clone <repo-url>
+# Clone and install (Python 3.12+)
+git clone https://github.com/yugvyas/priceXplain.git
 cd priceXplain
 pip install -r requirements.txt
 
-# Generate data + train model (one-time, ~10 min)
+# Run the dashboard — trained models are committed, no training needed
+streamlit run app/app.py
+
+# Optional: regenerate data and retrain (~10 min), then commit models/artifacts/
 python -m scrapers.synthetic_generator
 python -m pipeline.pipeline
 python -m models.train
-
-# Run the dashboard
-streamlit run app/app.py
 ```
 
 ## Project Structure

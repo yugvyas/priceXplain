@@ -12,7 +12,6 @@ python -m models.train
 
 **Output artifacts** (all saved to `models/artifacts/`):
 - `best_model.pkl` — serialized best model (joblib); predicts log(price)
-- `shap_explainer.pkl` — SHAP TreeExplainer (joblib)
 - `model_comparison.json` — metrics for all 5 models + out-of-fold (`crossfit_oof`)
 - `feature_names.json` — ordered list of 27 feature names
 - `target_encoder.json` — locality/builder encoder fitted on training rows only
@@ -196,7 +195,8 @@ with open("models/artifacts/feature_names.json") as f:
     feature_names = json.load(f)
 
 # Load explainer
-explainer = joblib.load("models/artifacts/shap_explainer.pkl")
+import shap
+explainer = shap.TreeExplainer(model)  # rebuilt from the model, not saved
 
 # Predict (build_features adds the locality/builder encodings)
 from models.features import build_features, predict_price

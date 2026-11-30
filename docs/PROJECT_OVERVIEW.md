@@ -33,7 +33,7 @@ Indian home buyers and real estate investors who want to:
 
 | Layer | Technology |
 |-------|-----------|
-| Language | Python 3.10+ |
+| Language | Python 3.12+ |
 | Data | pandas, numpy, scikit-learn |
 | Scraping | requests, BeautifulSoup4, fake-useragent |
 | ML | XGBoost, LightGBM, Optuna |

@@ -309,10 +309,8 @@ def main():
     explainer = create_explainer(shap_model, X_train)
     global_explanations(explainer, X_test, ARTIFACTS_DIR)
 
-    # Save explainer
-    explainer_path = os.path.join(ARTIFACTS_DIR, "shap_explainer.pkl")
-    joblib.dump(explainer, explainer_path)
-    print(f"  → saved SHAP explainer to {explainer_path}")
+    # The explainer isn't saved: the app rebuilds it with
+    # shap.TreeExplainer(best_model), which is identical and avoids pickling it.
 
     # Save feature names for the app
     feature_names_path = os.path.join(ARTIFACTS_DIR, "feature_names.json")

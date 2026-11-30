@@ -36,8 +36,13 @@ def load_model():
 
 @st.cache_resource
 def load_explainer():
-    path = ARTIFACTS / "shap_explainer.pkl"
-    return joblib.load(path) if path.exists() else None
+    # Rebuilt from the model (about a second) rather than unpickled: one less
+    # version-fragile artifact, and identical to what training creates.
+    # None if the best model isn't tree-based; the tabs then skip SHAP.
+    try:
+        return shap.TreeExplainer(load_model())
+    except Exception:
+        return None
 
 
 @st.cache_resource
