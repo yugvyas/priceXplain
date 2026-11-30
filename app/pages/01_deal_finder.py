@@ -30,7 +30,7 @@ def _budget_label(lakhs: int) -> str:
     return f"₹{lakhs / 100:g} Cr" if lakhs >= 100 else f"₹{lakhs}L"
 
 
-def _short(text: str, n: int = 24) -> str:
+def _short(text: str, n: int = 16) -> str:
     return text if len(text) <= n else text[: n - 1].rstrip() + "…"
 
 
@@ -121,15 +121,19 @@ def render(df, model, explainer, feature_names):
         st.markdown(plan.sheet_head("Area statement", f"Ranked by gap, verify last{more} · select a row"),
                     unsafe_allow_html=True)
         shap_map = fold_shap((int(selected["listing_id"]),))
-        # Fixed columns, narrow enough for 5/12 and 390px: no sideways scroll.
+        # Fixed-width columns. Locality leads so it stays readable on phones:
+        # Locality + Below + Listed + Fair fit a 390px screen; Plot (also on the
+        # map pins and the detail heading) and City follow behind a scroll there.
         # Gap is floored so nothing under the verify line reads "50%".
         table = pd.DataFrame({
-            "Plot": shown["listing_id"].map(plot_no).values,
+            "Locality": [_short(v) for v in shown["locality"]],
             "Below": np.floor(shown["gap_pct"]).astype(int).values,
             "Listed": (shown["price"] / 1e5).values,
             "Fair value": (shown["predicted_price"] / 1e5).values,
-            "Locality": [_short(v) for v in (shown["locality"] + np.where(city == ALL, ", " + shown["city"], ""))],
+            "Plot": shown["listing_id"].map(plot_no).values,
         })
+        if city == ALL:
+            table["City"] = shown["city"].values
         verify_rows = shown["gap_pct"].values >= VERIFY_GAP_PCT
         styled = (table.style
                   .format({"Below": "{:d}%", "Listed": "{:.1f}L", "Fair value": "{:.1f}L"})
@@ -139,11 +143,12 @@ def render(df, model, explainer, feature_names):
             styled, key="deal_schedule", on_select="rerun", selection_mode="single-row",
             hide_index=True, width="stretch", height=478,
             column_config={
-                "Plot": st.column_config.TextColumn(width=72),
+                "Locality": st.column_config.TextColumn(width=122),
                 "Below": st.column_config.TextColumn("Below", width=52),
                 "Listed": st.column_config.TextColumn("Listed ₹", width=60),
                 "Fair value": st.column_config.TextColumn("Fair ₹", width=62),
-                "Locality": st.column_config.TextColumn(width="medium"),
+                "Plot": st.column_config.TextColumn(width=72),
+                "City": st.column_config.TextColumn(width=80),
             },
         )
 

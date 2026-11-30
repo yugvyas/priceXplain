@@ -95,7 +95,7 @@ def local_explanation(explainer, X_single, feature_names):
 
 def _fmt_price(val):
     """Format an Indian-style price string."""
-    sign = "-" if val < 0 else ""
+    sign = "−" if val < 0 else ""  # true minus
     abs_val = abs(val)
     if abs_val >= 1e7:
         return f"{sign}₹{abs_val/1e7:.2f} Cr"

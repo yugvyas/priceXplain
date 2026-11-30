@@ -223,7 +223,7 @@ A cool blueline print: near-neutral blue-grey paper, one blue-violet line ink wi
 ### Named Rules
 **The One Face Rule.** Archivo only. Change width or weight to change role; never add a second family.
 
-**The Locked Figures Rule.** Every number renders with tabular figures and sits right-aligned in its column, so a running total reads down a straight edge. Rupee figures use Indian grouping for full values and L/Cr short forms elsewhere.
+**The Locked Figures Rule.** Every number renders with tabular figures and sits right-aligned in its column, so a running total reads down a straight edge. Rupee figures use Indian grouping for full values and L/Cr short forms elsewhere. Negative figures use the true minus sign (−, U+2212), never a hyphen; positive effects carry an explicit +.
 
 ## Layout
 
@@ -239,7 +239,7 @@ The page is a sheet set on a drafting table: blueline paper with a 24px grid (1p
 
 **Responsive.**
 - At 900px and below, the title block folds to two columns with the wordmark spanning the top.
-- At 640px and below, Streamlit columns stack; the City control scrolls in one row rather than orphaning a city; the site plan is cropped to its 4:3 sheet (`max-height: calc(75vw − 8px)`); dimension strings drop their tracks and keep factor, effect and running total in three columns. The Area Statement keeps fixed narrow columns with no sideways scroll, so its Locality column clips on phones; this is an accepted trade-off, since the full locality appears in the selected plot's heading.
+- At 640px and below, Streamlit columns stack; the City control scrolls in one row rather than orphaning a city; the site plan is cropped to its 4:3 sheet (`max-height: calc(75vw − 8px)`); dimension strings drop their tracks and keep factor, effect and running total in three columns. The Area Statement leads with Locality (truncated to 16 characters with an ellipsis) so that Locality, Below, Listed and Fair fit a 390px screen; Plot (and City, in the all-cities view) follow behind a horizontal scroll, since plot numbers also label the map pins and the selected plot's heading.
 
 ## Elevation & Depth
 
@@ -289,7 +289,7 @@ Drawn in Plotly over the paper, no tiles. A 1.5px ink frame on a 55% raised-pape
 A boxed drawing key under the site plan: rule border on raised paper, "KEY" in condensed ink caps, swatches for below fair value, verify, selected plot and plot-number pin, and a full-width source line disclosing the ring spread and OpenStreetMap credit.
 
 ### Area Statement
-The ranked schedule, a Streamlit dataframe framed in 1.5px ink on raised paper with fixed narrow columns (Plot, Below, Listed ₹, Fair ₹, Locality). Gap figures are floored and coloured green or red pencil at weight 650. Single-row selection drives the focused plot and the detail sheet.
+The ranked schedule, a Streamlit dataframe framed in 1.5px ink on raised paper with fixed-width columns (Locality, Below, Listed ₹, Fair ₹, Plot, plus City in the all-cities view). Gap figures are floored and coloured green or red pencil at weight 650. Single-row selection drives the focused plot and the detail sheet.
 
 ### Empty State
 A dashed 1.5px rule box with secondary text and the remedy in bold ink.

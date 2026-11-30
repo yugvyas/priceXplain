@@ -107,9 +107,10 @@ def fmt_pct(log_effect: float) -> str:
     v = pct(log_effect)
     if abs(v) < 0.05:
         return "0%"
+    sign = "+" if v > 0 else "−"  # true minus, matching the gap row
     if abs(v) < 1:
-        return f"{v:+.1f}%"
-    return f"{round(v):+d}%"
+        return f"{sign}{abs(v):.1f}%"
+    return f"{sign}{abs(round(v))}%"
 
 
 def top_factor(sv_row: np.ndarray, feature_names: list[str]) -> str:
